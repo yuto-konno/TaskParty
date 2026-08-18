@@ -1,0 +1,40 @@
+/* ===== Logo Base ===== */
+.logo_base {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  font-weight: 800;
+  text-decoration: none;
+  user-select: none;
+  line-height: 1;
+  cursor: default;
+  letter-spacing: -0.01em;
+}
+
+a.logo_base {
+  cursor: pointer;
+}
+
+a.logo_base:hover {
+  opacity: 0.9;
+}
+
+.logo_task {
+  color: var(--color-text);
+}
+
+.logo_party {
+  color: var(--color-accent);
+}
+
+.logo_sm {
+  font-size: 18px;
+}
+
+.logo_md {
+  font-size: 22px;
+}
+
+.logo_lg {
+  font-size: 30px;
+}

@@ -1,69 +1,149 @@
+/* ============================================================
+   TaskParty — Global CSS Variables + Reset
+   Normal mode: dark purple theme
+   Contrast mode (.contrast on <html>): pure black + bright yellow
+   ============================================================ */
+
 :root {
+  /* --- Brand palette --- */
+  --color-bg: #1a0f3c;
+  --color-bg-card: #2e1f6e;
+  --color-bg-card-alt: #251760;
+  --color-bg-input: #2e1f6e;
+  --color-bg-reward: #3a2800;
+  --color-bg-overlay: rgba(26, 15, 60, 0.85);
+
+  --color-border: rgba(255, 255, 255, 0.2);
+  --color-border-card: rgba(255, 255, 255, 0.15);
+  --color-border-focus: rgba(255, 255, 255, 0.7);
+
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.6);
+  --color-text-dim: rgba(255, 255, 255, 0.35);
+
+  --color-accent: #f5c518;
+  --color-accent-hover: #e0b010;
+  --color-accent-dark: #c9a00e;
+  --color-accent-text: #1a0f3c; /* text ON yellow bg */
+
+  --color-teal: #3ddbc8;
+  --color-error: #ff4d4d;
+  --color-success: #3ddbc8;
+
+  --color-primary-btn-bg: #f5c518;
+  --color-primary-btn-text: #1a0f3c;
+  --color-secondary-btn-border: rgba(255, 255, 255, 0.5);
+
+  --color-nav-active-bg: #f5c518;
+  --color-nav-active-text: #1a0f3c;
+  --color-nav-text: #ffffff;
+
+  /* --- Radius & spacing --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* --- Typography --- */
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* ============================================================
+   HIGH CONTRAST MODE — triggered by .contrast on <html>
+   Pure black background, bright yellow (#f5c518) on black
+   ============================================================ */
+html.contrast {
+  --color-bg: #000000;
+  --color-bg-card: #000000;
+  --color-bg-card-alt: #000000;
+  --color-bg-input: #000000;
+  --color-bg-reward: #000000;
+  --color-bg-overlay: rgba(0, 0, 0, 0.92);
+
+  --color-border: #f5c518;
+  --color-border-card: #f5c518;
+  --color-border-focus: #ffffff;
+
+  --color-text: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.8);
+  --color-text-dim: rgba(255, 255, 255, 0.5);
+
+  --color-accent: #f5c518;
+  --color-accent-hover: #ffe033;
+  --color-accent-dark: #f5c518;
+  --color-accent-text: #000000;
+
+  --color-teal: #f5c518;
+  --color-error: #ff6b6b;
+  --color-success: #f5c518;
+
+  --color-primary-btn-bg: #f5c518;
+  --color-primary-btn-text: #000000;
+  --color-secondary-btn-border: #ffffff;
+
+  --color-nav-active-bg: #f5c518;
+  --color-nav-active-text: #000000;
+  --color-nav-text: #ffffff;
 }
-a:hover {
-  color: #535bf2;
+
+/* ============================================================
+   Reset / base
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  display: block; /* override vite default flex */
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.85;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* Scrollbar (webkit) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-pill);
 }

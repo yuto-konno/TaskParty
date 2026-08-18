@@ -1,0 +1,63 @@
+/* ===== Checkbox Wrapper ===== */
+.chk_wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chk_input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.chk_box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--color-border);
+  background-color: transparent;
+  flex-shrink: 0;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.chk_wrapper:hover .chk_box {
+  border-color: var(--color-border-focus);
+}
+
+.chk_checked .chk_box {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-text);
+}
+
+.chk_tick {
+  width: 12px;
+  height: 10px;
+}
+
+.chk_label {
+  font-size: 15px;
+  color: var(--color-text);
+  transition: opacity 0.15s ease;
+}
+
+.chk_completed .chk_label {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.chk_disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}

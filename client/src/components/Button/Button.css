@@ -1,0 +1,87 @@
+/* ===== Button Base ===== */
+.btn_base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    opacity 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* ===== Sizes ===== */
+.btn_sm {
+  padding: 8px 16px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+}
+
+.btn_md {
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+.btn_lg {
+  padding: 16px 32px;
+  font-size: 17px;
+}
+
+/* ===== Variants ===== */
+.btn_primary {
+  background-color: var(--color-primary-btn-bg);
+  color: var(--color-primary-btn-text);
+  border: 2px solid transparent;
+}
+
+.btn_primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.btn_primary:active:not(:disabled) {
+  background-color: var(--color-accent-dark);
+}
+
+.btn_secondary {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 2px solid var(--color-secondary-btn-border);
+}
+
+.btn_secondary:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn_secondary:active:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn_danger {
+  background-color: transparent;
+  color: var(--color-error);
+  border: 2px solid var(--color-error);
+}
+
+.btn_danger:hover:not(:disabled) {
+  background-color: rgba(255, 77, 77, 0.1);
+}
+
+.btn_danger:active:not(:disabled) {
+  background-color: rgba(255, 77, 77, 0.2);
+}
+
+/* ===== Disabled ===== */
+.btn_disabled,
+.btn_base:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
