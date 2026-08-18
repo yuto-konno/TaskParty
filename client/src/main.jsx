@@ -14,7 +14,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <ContrastProvider>
         <Routes>
           {/* Root — original App (API test page), untouched */}
-          <Route path='/' element={<App />} />
+          <Route path='/demo' element={<App />} />
 
           {/* ── Parties ── */}
           <Route path='/parties' element={<YourParties />} />
