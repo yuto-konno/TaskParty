@@ -1,0 +1,70 @@
+/* ===== Badge Base ===== */
+.badge_base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  line-height: 1;
+}
+
+.badge_sm {
+  padding: 3px 8px;
+  font-size: 11px;
+  border-radius: var(--radius-sm);
+}
+
+.badge_md {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+/* LV badge — yellow outlined */
+.badge_level {
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+/* XP badge — yellow outlined */
+.badge_xp {
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+/* Member badge — white outlined pill */
+.badge_member {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 2px solid var(--color-secondary-btn-border);
+  border-radius: var(--radius-pill);
+}
+
+/* Invited badge — white outlined pill */
+.badge_invited {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 2px solid var(--color-secondary-btn-border);
+  border-radius: var(--radius-pill);
+}
+
+/* Party leader badge — yellow outlined pill */
+.badge_leader {
+  background-color: transparent;
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+/* Generic outline */
+.badge_outline {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+}

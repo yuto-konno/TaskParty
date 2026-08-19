@@ -1,0 +1,94 @@
+/* ===== Input Wrapper ===== */
+.input_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+/* ===== Label ===== */
+.input_label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ===== Hint ===== */
+.input_hint {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: -2px;
+}
+
+/* ===== Field ===== */
+.input_field {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: var(--color-bg-input);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.input_field::placeholder {
+  color: var(--color-text-dim);
+}
+
+.input_field:focus {
+  border-color: var(--color-border-focus);
+}
+
+/* ===== Error state ===== */
+.input_field.input_error {
+  border-color: var(--color-error);
+}
+
+.input_field.input_error:focus {
+  border-color: var(--color-error);
+}
+
+/* ===== Error message ===== */
+.input_error_msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.input_error_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--color-error);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ===== Disabled ===== */
+.input_disabled .input_field {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.input_disabled .input_label,
+.input_disabled .input_hint {
+  opacity: 0.4;
+}
+
+/* ===== Date input calendar icon ===== */
+.input_field[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) opacity(0.6);
+  cursor: pointer;
+}

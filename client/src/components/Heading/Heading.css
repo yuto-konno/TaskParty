@@ -1,0 +1,34 @@
+/* ===== Heading Base ===== */
+.hdg_base {
+  font-family: inherit;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.hdg_xl {
+  font-size: 42px;
+}
+.hdg_lg {
+  font-size: 28px;
+}
+.hdg_md {
+  font-size: 20px;
+}
+.hdg_sm {
+  font-size: 16px;
+}
+
+.hdg_accent {
+  color: var(--color-accent);
+}
+
+@media (max-width: 600px) {
+  .hdg_xl {
+    font-size: 30px;
+  }
+  .hdg_lg {
+    font-size: 22px;
+  }
+}

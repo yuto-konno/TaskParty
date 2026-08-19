@@ -1,0 +1,97 @@
+/* ===== Header Root ===== */
+.header_root {
+  width: 100%;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border-card);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===== Inner layout ===== */
+.header_inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 56px;
+}
+
+/* ===== Logo ===== */
+.header_logo {
+  flex-shrink: 0;
+}
+
+/* ===== Nav ===== */
+.header_nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+/* ===== Nav link (default) ===== */
+.header_navlink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-nav-text);
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.header_navlink:hover {
+  color: var(--color-text);
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+/* ===== Active nav link ===== */
+.header_navlink_active {
+  background-color: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+  border-color: var(--color-nav-active-bg);
+}
+
+.header_navlink_active:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-text);
+}
+
+/* ===== Right slot ===== */
+.header_right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ===== Avatar in header ===== */
+.header_avatar {
+  cursor: pointer;
+}
+
+.header_avatar:hover {
+  opacity: 0.85;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .header_inner {
+    padding: 0 16px;
+    gap: 12px;
+  }
+
+  .header_navlink {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
