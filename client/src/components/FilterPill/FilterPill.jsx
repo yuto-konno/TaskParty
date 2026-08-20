@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./FilterPill.css";
+import PropTypes from "prop-types";
 
 /**
  * FilterPill component - Filter button / navigation tab
@@ -9,26 +10,14 @@ import "./FilterPill.css";
  * @param {string} label - text content
  * @param {number|string} count - optional count shown after label (e.g. "All · 5")
  * @param {string} className
- * @param {function} onClick
  */
 const FilterPill = forwardRef(function FilterPill(
-  {
-    active = false,
-    label,
-    count,
-    className,
-    onClick,
-    children,
-    type = "button",
-    ...props
-  },
+  { active = false, label, count, className, children, ...props },
   ref,
 ) {
   return (
     <button
       ref={ref}
-      type={type}
-      onClick={onClick}
       aria-pressed={active}
       className={clsx("fpill_base", active && "fpill_active", className)}
       {...props}
@@ -42,5 +31,13 @@ const FilterPill = forwardRef(function FilterPill(
     </button>
   );
 });
+
+FilterPill.propTypes = {
+  active: PropTypes.bool,
+  label: PropTypes.string,
+  count: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  className: PropTypes.string,
+  children: PropTypes.node,
+};
 
 export default FilterPill;

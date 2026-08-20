@@ -10,32 +10,47 @@ import PartyDetail from "./pages/party/detail/index.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter
+      future={{
+        v7_relativeSplatPath: true,
+        v7_startTransition: true,
+      }}
+    >
       <ContrastProvider>
         <Routes>
-          {/* Root — original App (API test page), untouched */}
           <Route path='/demo' element={<App />} />
 
-          {/* ── Parties ── */}
-          <Route path='/parties' element={<YourParties />} />
-          <Route path='/party/detail/:partyId' element={<PartyDetail />} />
+          <Route path='home'>
+            <Route index element={<div>Sign in / Sign up (coming soon)</div>} />
+          </Route>
 
-          {/* Placeholder routes — replace with real pages as built */}
-          <Route
-            path='/parties/create'
-            element={<div>Create a party (coming soon)</div>}
-          />
-          <Route
-            path='/parties/join'
-            element={<div>Join a party (coming soon)</div>}
-          />
-          <Route path='/activity' element={<div>Activity (coming soon)</div>} />
-          <Route path='/manual' element={<div>Manual (coming soon)</div>} />
-          <Route path='/setting' element={<div>Setting (coming soon)</div>} />
           <Route path='/archive' element={<div>Archive (coming soon)</div>} />
 
-          {/* 404 fallback */}
-          <Route path='*' element={<Navigate to='/parties' replace />} />
+          <Route path='party'>
+            <Route index element={<YourParties />} />
+            <Route
+              path='create'
+              element={<div>Create a party (coming soon)</div>}
+            />
+            <Route path='detail/:partyId' element={<PartyDetail />} />
+            <Route
+              path='detail/:partyId/member'
+              element={<div>Member (coming soon)</div>}
+            />
+            <Route
+              path='detail/:partyId/setting'
+              element={<div>Party Settings (coming soon)</div>}
+            />
+          </Route>
+
+          <Route path='/manual' element={<div>Manual (coming soon)</div>} />
+          <Route
+            path='/accessibility'
+            element={<div>Accessibility Settings (coming soon)</div>}
+          />
+
+          {/* 404 */}
+          <Route path='*' element={<Navigate to='/demo' replace />} />
         </Routes>
       </ContrastProvider>
     </BrowserRouter>

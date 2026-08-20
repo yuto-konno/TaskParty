@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Badge.css";
+import PropTypes from "prop-types";
 
 /**
  * Badge component - Highlighted label (LV, XP, Member, Invited, Party leader)
@@ -29,5 +30,19 @@ const Badge = forwardRef(function Badge(
     </span>
   );
 });
+
+Badge.propTypes = {
+  variant: PropTypes.oneOf([
+    "level",
+    "xp",
+    "member",
+    "invited",
+    "leader",
+    "outline",
+  ]),
+  size: PropTypes.oneOf(["sm", "md"]),
+  className: PropTypes.string,
+  children: PropTypes.node.isRequired,
+};
 
 export default Badge;

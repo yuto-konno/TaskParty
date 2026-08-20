@@ -1,4 +1,5 @@
-import { forwardRef } from "react";
+import React, { forwardRef } from "react";
+import PropTypes from 'prop-types';
 import clsx from "clsx";
 import "./Button.css";
 
@@ -9,7 +10,6 @@ import "./Button.css";
  * @param {string} size - 'sm' | 'md' | 'lg' (default: 'md')
  * @param {boolean} disabled
  * @param {string} className
- * @param {function} onClick
  * @param {React.ReactNode} children
  */
 const Button = forwardRef(function Button(
@@ -19,8 +19,6 @@ const Button = forwardRef(function Button(
     disabled = false,
     className,
     children,
-    type = "button",
-    onClick,
     ...props
   },
   ref,
@@ -28,9 +26,7 @@ const Button = forwardRef(function Button(
   return (
     <button
       ref={ref}
-      type={type}
       disabled={disabled}
-      onClick={onClick}
       className={clsx(
         "btn_base",
         `btn_${variant}`,
@@ -44,5 +40,15 @@ const Button = forwardRef(function Button(
     </button>
   );
 });
+
+Button.propTypes = {
+  variant: PropTypes.oneOf(['primary', 'secondary', 'danger']),
+  size: PropTypes.oneOf(['sm', 'md', 'lg']),
+  disabled: PropTypes.bool,
+  className: PropTypes.string,
+  children: PropTypes.node.isRequired,
+  type: PropTypes.oneOf(['button', 'submit', 'reset']),
+  props: PropTypes.object,
+};
 
 export default Button;
