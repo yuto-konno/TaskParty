@@ -1,26 +1,23 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Input.css";
+import PropTypes from "prop-types";
 
 /**
  * Input component - text, email, password, date
  *
- * @param {string} type - 'text' | 'email' | 'password' | 'date' (default: 'text')
  * @param {string} label - visible label above the input
  * @param {string} hint - helper text below the label
  * @param {string} error - error message (renders error state)
- * @param {string} placeholder
  * @param {boolean} disabled
  * @param {string} className - applied to the wrapper
  * @param {string} inputClassName - applied directly to the <input>
  */
 const Input = forwardRef(function Input(
   {
-    type = "text",
     label,
     hint,
     error,
-    placeholder,
     disabled = false,
     className,
     inputClassName,
@@ -45,8 +42,6 @@ const Input = forwardRef(function Input(
       <input
         ref={ref}
         id={inputId}
-        type={type}
-        placeholder={placeholder}
         disabled={disabled}
         aria-invalid={!!error}
         aria-describedby={error ? `${inputId}-error` : undefined}
@@ -64,5 +59,16 @@ const Input = forwardRef(function Input(
     </div>
   );
 });
+
+Input.propTypes = {
+  type: PropTypes.oneOf(["text", "email", "password", "date"]),
+  label: PropTypes.string,
+  hint: PropTypes.string,
+  error: PropTypes.string,
+  disabled: PropTypes.bool,
+  className: PropTypes.string,
+  inputClassName: PropTypes.string,
+  id: PropTypes.string,
+};
 
 export default Input;

@@ -1,11 +1,12 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./PieChart.css";
+import PropTypes from "prop-types";
 
 /**
  * PieChart component - Donut chart showing contribution percentage
  *
- * @param {number} percentage - 0 to 100, the "YOU" slice
+ * @param {number} percentage - 0 to 100
  * @param {string} centerLabel - text shown in the center (default: percentage + '%')
  * @param {string} centerSublabel - small text below center label (default: 'YOU')
  * @param {number} size - diameter in px (default: 160)
@@ -90,5 +91,14 @@ const PieChart = forwardRef(function PieChart(
     </div>
   );
 });
+
+PieChart.propTypes = {
+  percentage: PropTypes.number,
+  centerLabel: PropTypes.string,
+  centerSublabel: PropTypes.string,
+  size: PropTypes.number,
+  thickness: PropTypes.number,
+  className: PropTypes.string,
+};
 
 export default PieChart;

@@ -4,6 +4,7 @@ import clsx from "clsx";
 import Logo from "../Logo/Logo";
 import Avatar from "../Avatar/Avatar";
 import "./Header.css";
+import PropTypes from "prop-types";
 
 /**
  * Header component — top navigation bar used across all screens.
@@ -50,7 +51,7 @@ const Header = forwardRef(function Header(
           </nav>
         )}
 
-        {/* Right — avatar or custom slot */}
+        {/* Right — avatar */}
         <div className='header_right'>
           {rightSlot ??
             (userInitials && (
@@ -66,5 +67,13 @@ const Header = forwardRef(function Header(
     </header>
   );
 });
+
+Header.propTypes = {
+  navItems: PropTypes.array,
+  userInitials: PropTypes.string,
+  logoHref: PropTypes.string,
+  className: PropTypes.string,
+  rightSlot: PropTypes.node,
+};
 
 export default Header;

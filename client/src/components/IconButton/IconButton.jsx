@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./IconButton.css";
+import PropTypes from "prop-types";
 
 /**
  * IconButton component - Square/circle button containing only an icon
@@ -21,8 +22,6 @@ const IconButton = forwardRef(function IconButton(
     disabled = false,
     className,
     children,
-    type = "button",
-    onClick,
     "aria-label": ariaLabel,
     ...props
   },
@@ -31,9 +30,7 @@ const IconButton = forwardRef(function IconButton(
   return (
     <button
       ref={ref}
-      type={type}
       disabled={disabled}
-      onClick={onClick}
       aria-label={ariaLabel}
       className={clsx(
         "iconbtn_base",
@@ -50,4 +47,13 @@ const IconButton = forwardRef(function IconButton(
   );
 });
 
+IconButton.propTypes = {
+  variant: PropTypes.oneOf(["default", "outlined", "ghost"]),
+  size: PropTypes.oneOf(["sm", "md", "lg"]),
+  shape: PropTypes.oneOf(["square", "circle"]),
+  disabled: PropTypes.bool,
+  className: PropTypes.string,
+  children: PropTypes.node.isRequired,
+  "aria-label": PropTypes.string.isRequired,
+};
 export default IconButton;

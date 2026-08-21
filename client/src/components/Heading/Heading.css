@@ -20,10 +20,6 @@
   font-size: 16px;
 }
 
-.hdg_accent {
-  color: var(--color-accent);
-}
-
 @media (max-width: 600px) {
   .hdg_xl {
     font-size: 30px;

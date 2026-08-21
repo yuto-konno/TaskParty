@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./ProgressBar.css";
+import PropTypes from "prop-types";
 
 /**
  * ProgressBar component - Horizontal bar showing XP / level progress
@@ -51,5 +52,15 @@ const ProgressBar = forwardRef(function ProgressBar(
     </div>
   );
 });
+
+ProgressBar.propTypes = {
+  value: PropTypes.number.isRequired,
+  max: PropTypes.number,
+  variant: PropTypes.oneOf(["xp", "archive"]),
+  showLabels: PropTypes.bool,
+  minLabel: PropTypes.string,
+  maxLabel: PropTypes.string,
+  className: PropTypes.string,
+};
 
 export default ProgressBar;
