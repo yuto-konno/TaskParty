@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./BoxButton.css";
+import PropTypes from "prop-types";
 
 /**
  * BoxButton component - Large rectangular selection card (XP size, Contrast)
@@ -10,7 +11,6 @@ import "./BoxButton.css";
  * @param {string} label - primary large text (e.g. "50")
  * @param {string} sublabel - secondary small text below (e.g. "Solid")
  * @param {string} className
- * @param {function} onClick
  * @param {React.ReactNode} children - override label/sublabel completely
  */
 const BoxButton = forwardRef(function BoxButton(
@@ -20,9 +20,7 @@ const BoxButton = forwardRef(function BoxButton(
     label,
     sublabel,
     className,
-    onClick,
     children,
-    type = "button",
     ...props
   },
   ref,
@@ -32,7 +30,6 @@ const BoxButton = forwardRef(function BoxButton(
       ref={ref}
       type={type}
       disabled={disabled}
-      onClick={onClick}
       aria-pressed={selected}
       className={clsx(
         "boxbtn_base",
@@ -53,5 +50,14 @@ const BoxButton = forwardRef(function BoxButton(
     </button>
   );
 });
+
+BoxButton.propTypes = {
+  selected: PropTypes.bool,
+  disabled: PropTypes.bool,
+  label: PropTypes.string,
+  sublabel: PropTypes.string,
+  className: PropTypes.string,
+  children: PropTypes.node,
+};  
 
 export default BoxButton;

@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Toggle.css";
+import PropTypes from "prop-types";
 
 /**
  * Toggle component - On/Off switch
@@ -10,7 +11,6 @@ import "./Toggle.css";
  * @param {string} label - accessible label (also shown as text)
  * @param {boolean} showLabel - show "On"/"Off" text inside the toggle (default: true)
  * @param {string} className - applied to the wrapper
- * @param {function} onChange
  */
 const Toggle = forwardRef(function Toggle(
   {
@@ -19,15 +19,11 @@ const Toggle = forwardRef(function Toggle(
     label,
     showLabel = true,
     className,
-    onChange,
-    id,
     ...props
   },
   ref,
 ) {
-  const toggleId =
-    id ||
-    (label ? `toggle-${label.toLowerCase().replace(/\s+/g, "-")}` : undefined);
+  const toggleId = `toggle-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
   return (
     <label
@@ -43,7 +39,6 @@ const Toggle = forwardRef(function Toggle(
           role='switch'
           checked={checked}
           disabled={disabled}
-          onChange={onChange}
           className='tgl_input'
           aria-checked={checked}
           {...props}
@@ -62,4 +57,11 @@ const Toggle = forwardRef(function Toggle(
   );
 });
 
+Toggle.propTypes = {
+  checked: PropTypes.bool,
+  disabled: PropTypes.bool,
+  label: PropTypes.string.isRequired,
+  showLabel: PropTypes.bool,
+  className: PropTypes.string,
+};
 export default Toggle;

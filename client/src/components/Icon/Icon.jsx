@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Icon.css";
+import PropTypes from "prop-types";
 
 /**
  * Icon component - Inline SVG icon wrapper
@@ -277,7 +278,6 @@ const Icon = forwardRef(function Icon(
       aria-hidden={isDecorative ? "true" : undefined}
       role={isDecorative ? undefined : "img"}
       className={clsx("icon_base", `icon_${size}`, className)}
-      style={{ color, ...style }}
       {...props}
     >
       {name && ICONS[name] ? ICONS[name] : children}
@@ -285,4 +285,12 @@ const Icon = forwardRef(function Icon(
   );
 });
 
+Icon.propTypes = {
+  name: PropTypes.oneOf(Object.keys(ICONS)),
+  size: PropTypes.oneOf(["xs", "sm", "md", "lg"]),
+  color: PropTypes.string,
+  className: PropTypes.string,
+  "aria-label": PropTypes.string,
+  children: PropTypes.node,
+};
 export default Icon;

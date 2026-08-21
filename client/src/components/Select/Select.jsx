@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Select.css";
+import PropTypes from "prop-types";
 
 /**
  * Select component - Dropdown for selecting a value
@@ -87,5 +88,17 @@ const Select = forwardRef(function Select(
     </div>
   );
 });
+
+Select.propTypes = {
+  label: PropTypes.string,
+  hint: PropTypes.string,
+  error: PropTypes.string,
+  options: PropTypes.array,
+  disabled: PropTypes.bool,
+  className: PropTypes.string,
+  selectClassName: PropTypes.string,
+  placeholder: PropTypes.string,
+  id: PropTypes.string,
+};
 
 export default Select;

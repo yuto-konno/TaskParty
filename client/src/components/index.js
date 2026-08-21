@@ -17,6 +17,7 @@ export { default as Slider } from "./Slider/Slider";
 export { default as Logo } from "./Logo/Logo";
 export { default as Link } from "./Link/Link";
 export { default as Heading } from "./Heading/Heading";
+export { default as SubHeading } from "./Heading/SubHeading";
 export { default as Text } from "./Text/Text";
 export { default as Icon } from "./Icon/Icon";
 export { default as Header } from "./Header/Header";

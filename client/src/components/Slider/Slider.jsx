@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Slider.css";
+import PropTypes from "prop-types";
 
 /**
  * Slider component - Range slider (e.g. Volume control)
@@ -25,7 +26,6 @@ const Slider = forwardRef(function Slider(
     unit = "%",
     showValue = true,
     className,
-    onChange,
     disabled = false,
     id,
     ...props
@@ -61,7 +61,6 @@ const Slider = forwardRef(function Slider(
             step={step}
             value={value}
             disabled={disabled}
-            onChange={onChange}
             className='slider_input'
             style={{
               background: `linear-gradient(to right, #f5c518 0%, #f5c518 ${pct}%, rgba(255,255,255,0.15) ${pct}%, rgba(255,255,255,0.15) 100%)`,
@@ -79,5 +78,18 @@ const Slider = forwardRef(function Slider(
     </div>
   );
 });
+
+Slider.propTypes = {
+  value: PropTypes.number.isRequired,
+  min: PropTypes.number,
+  max: PropTypes.number,
+  step: PropTypes.number,
+  label: PropTypes.string,
+  unit: PropTypes.string,
+  showValue: PropTypes.bool,
+  className: PropTypes.string,
+  disabled: PropTypes.bool,
+  id: PropTypes.string,
+};
 
 export default Slider;

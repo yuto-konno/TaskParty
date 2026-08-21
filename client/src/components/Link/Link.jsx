@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Link.css";
+import PropTypes from "prop-types";
 
 /**
  * Link component - Navigation link with yellow style, underline / icon
@@ -68,5 +69,15 @@ const Link = forwardRef(function Link(
     </button>
   );
 });
+
+Link.propTypes = {
+  href: PropTypes.string,
+  external: PropTypes.bool,
+  showArrow: PropTypes.bool,
+  variant: PropTypes.oneOf(["default", "subtle"]),
+  className: PropTypes.string,
+  children: PropTypes.node.isRequired,
+  onClick: PropTypes.func,
+};
 
 export default Link;

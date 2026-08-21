@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Checkbox.css";
+import PropTypes from "prop-types";
 
 /**
  * Checkbox component - Mark quest as done / select item
@@ -10,7 +11,6 @@ import "./Checkbox.css";
  * @param {string} label - accessible label (can be visually hidden)
  * @param {string} variant - 'default' | 'completed' (default: 'default')
  * @param {string} className - applied to the wrapper
- * @param {function} onChange
  */
 const Checkbox = forwardRef(function Checkbox(
   {
@@ -19,17 +19,11 @@ const Checkbox = forwardRef(function Checkbox(
     label,
     variant = "default",
     className,
-    onChange,
-    id,
     ...props
   },
   ref,
 ) {
-  const checkboxId =
-    id ||
-    (label
-      ? `checkbox-${label.toLowerCase().replace(/\s+/g, "-")}`
-      : undefined);
+  const checkboxId = `checkbox-${label.toLowerCase().replace(/\s+/g, "-")}`;
 
   return (
     <label
@@ -48,7 +42,6 @@ const Checkbox = forwardRef(function Checkbox(
         type='checkbox'
         checked={checked}
         disabled={disabled}
-        onChange={onChange}
         className='chk_input'
         {...props}
       />
@@ -74,5 +67,13 @@ const Checkbox = forwardRef(function Checkbox(
     </label>
   );
 });
+
+Checkbox.propTypes = {
+  checked: PropTypes.bool,
+  disabled: PropTypes.bool,
+  label: PropTypes.string,
+  variant: PropTypes.oneOf(["default", "completed"]),
+  className: PropTypes.string,
+};
 
 export default Checkbox;

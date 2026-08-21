@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Text.css";
+import PropTypes from "prop-types";
 
 /**
  * Text component - Body copy, descriptions, helper text, small labels
@@ -40,5 +41,14 @@ const Text = forwardRef(function Text(
     </Tag>
   );
 });
+
+Text.propTypes = {
+  as: PropTypes.oneOf(["p", "span", "li", "label", "div"]),
+  size: PropTypes.oneOf(["xs", "sm", "md", "lg"]),
+  variant: PropTypes.oneOf(["default", "muted", "accent", "error", "success"]),
+  bold: PropTypes.bool,
+  className: PropTypes.string,
+  children: PropTypes.node.isRequired,
+};
 
 export default Text;

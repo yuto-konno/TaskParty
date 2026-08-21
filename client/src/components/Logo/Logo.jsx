@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import clsx from "clsx";
 import "./Logo.css";
+import PropTypes from "prop-types";
 
 /**
  * Logo component - "TaskParty" brand mark
@@ -10,7 +11,7 @@ import "./Logo.css";
  * @param {string} className
  */
 const Logo = forwardRef(function Logo(
-  { size = "md", href, className, onClick, ...props },
+  { size = "md", href, className, ...props },
   ref,
 ) {
   const content = (
@@ -24,8 +25,6 @@ const Logo = forwardRef(function Logo(
     return (
       <a
         ref={ref}
-        href={href}
-        onClick={onClick}
         className={clsx("logo_base", `logo_${size}`, className)}
         aria-label='TaskParty home'
         {...props}
@@ -38,7 +37,6 @@ const Logo = forwardRef(function Logo(
   return (
     <span
       ref={ref}
-      onClick={onClick}
       className={clsx("logo_base", `logo_${size}`, className)}
       {...props}
     >
@@ -47,4 +45,9 @@ const Logo = forwardRef(function Logo(
   );
 });
 
+Logo.propTypes = {
+  size: PropTypes.oneOf(["sm", "md", "lg"]),
+  href: PropTypes.string,
+  className: PropTypes.string,
+};
 export default Logo;
