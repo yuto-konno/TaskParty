@@ -7,7 +7,7 @@ import "./index.css";
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
 import PartyDetail from "./pages/party/detail/index.jsx";
-
+import Activity from "./pages/activity/index.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter
@@ -42,7 +42,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
               element={<div>Party Settings (coming soon)</div>}
             />
           </Route>
-
+        <Route path="/activity/:partyId" element={<Activity />}></Route>
           <Route path='/manual' element={<div>Manual (coming soon)</div>} />
           <Route
             path='/accessibility'

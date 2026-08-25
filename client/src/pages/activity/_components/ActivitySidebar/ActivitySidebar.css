@@ -1,0 +1,87 @@
+/* ===== Activity Sidebar ===== */
+.asb_root {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 260px;
+  flex-shrink: 0;
+  padding:2em 1.5em;
+}
+
+/* ===== Card ===== */
+.asb_card {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+/* ===== Level card ===== */
+.asb_level_row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.asb_card > .pbar_wrapper {
+  margin-bottom: 16px;
+}
+
+.asb_reward {
+  background-color: var(--color-bg-reward);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.asb_reward_label {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ===== Section label (outside card) ===== */
+.asb_section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.asb_section_label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+/* ===== Your contribution ===== */
+.asb_contribution_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.asb_contribution_text {
+  margin: 0;
+}
+
+/* ===== Recent activity ===== */
+.asb_activity_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.asb_activity_item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

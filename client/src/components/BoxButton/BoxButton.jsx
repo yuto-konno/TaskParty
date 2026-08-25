@@ -15,6 +15,7 @@ import PropTypes from "prop-types";
  */
 const BoxButton = forwardRef(function BoxButton(
   {
+    type = "button",
     selected = false,
     disabled = false,
     label,
@@ -52,6 +53,7 @@ const BoxButton = forwardRef(function BoxButton(
 });
 
 BoxButton.propTypes = {
+  type: PropTypes.string,
   selected: PropTypes.bool,
   disabled: PropTypes.bool,
   label: PropTypes.string,
