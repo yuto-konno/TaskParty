@@ -2,10 +2,10 @@
 .asb_root {
   display: flex;
   flex-direction: column;
-  gap: 28px;
   width: 260px;
   flex-shrink: 0;
   padding:2em 1.5em;
+  gap:1em;
 }
 
 /* ===== Card ===== */

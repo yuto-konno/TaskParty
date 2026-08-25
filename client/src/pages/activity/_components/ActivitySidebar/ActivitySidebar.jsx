@@ -35,10 +35,10 @@ const ActivitySidebar = ({
         />
 
         <div className='asb_reward'>
-          <Text size='xs' variant='muted' bold className='asb_reward_label'>
+          <Text size='xs'  bold className='asb_reward_label'>
             Reward at level {currentLevel + 1}
           </Text>
-          <Text size='sm' bold>
+          <Text size='sm' bold variant='muted'>
             {rewardAtNextLevel}
           </Text>
         </div>
@@ -55,7 +55,7 @@ const ActivitySidebar = ({
           Your contribution
         </Text>
         <div className='asb_card asb_contribution_card'>
-          <PieChart percentage={myXp} />
+          <PieChart percentage={myXp} avgPercentage={avgXp} />
           <Text size='sm' variant='muted' className='asb_contribution_text'>
             You&rsquo;ve added{" "}
             <Text as='span' size='sm' variant='accent' bold>
