@@ -15,7 +15,6 @@ import PropTypes from "prop-types";
  */
 const BoxButton = forwardRef(function BoxButton(
   {
-    type = "button",
     selected = false,
     disabled = false,
     label,
@@ -42,9 +41,9 @@ const BoxButton = forwardRef(function BoxButton(
     >
       {children || (
         <>
-          {label != null && <span className='boxbtn_label'>{label}</span>}
+          {label != null && <span className="boxbtn_label">{label}</span>}
           {sublabel != null && (
-            <span className='boxbtn_sublabel'>{sublabel}</span>
+            <span className="boxbtn_sublabel">{sublabel}</span>
           )}
         </>
       )}
@@ -53,13 +52,12 @@ const BoxButton = forwardRef(function BoxButton(
 });
 
 BoxButton.propTypes = {
-  type: PropTypes.string,
   selected: PropTypes.bool,
   disabled: PropTypes.bool,
   label: PropTypes.string,
   sublabel: PropTypes.string,
   className: PropTypes.string,
   children: PropTypes.node,
-};  
+};
 
 export default BoxButton;
