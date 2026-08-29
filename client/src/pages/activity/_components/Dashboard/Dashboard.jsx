@@ -25,8 +25,8 @@ const Dashboard = ({ partyData }) => {
       <Text className="dsb_secondary_text">
         {party.memberCount} members · created {formattedDate}
       </Text>
-      <div className="quest_summary_wrapper">
-        <section>
+      <nav className="dsb_quest_nav">
+        <div className="dsb_quest_left">
           {Object.entries(questsSummary).map(([questType, count], index) => {
             return (
               <Button
@@ -39,11 +39,11 @@ const Dashboard = ({ partyData }) => {
               </Button>
             );
           })}
-        </section>
-        <Button>+ New Quest</Button>
-      </div>
+        </div>
+        <Button className="dsb_new_quest">+ New Quest</Button>
+      </nav>
       <ul className="dsb_ul">
-        {selectedQuests.content.map((quest, userData) => (
+        {selectedQuests.content.map((quest) => (
           <QuestCard key={quest._id} quest={quest} userData={userData} />
         ))}
       </ul>

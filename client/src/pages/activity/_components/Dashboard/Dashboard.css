@@ -8,11 +8,26 @@
 }
 .dsb_secondary_text {
   color: var(--color-text-muted);
-}
-.quest_summary_wrapper {
-  display: flex;
-  justify-content: space-between;
+  margin-bottom: 1em;
 }
 .dsb_ul {
   list-style-type: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.dsb_quest_nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 2em;
+}
+.dsb_quest_left {
+  display: flex;
+  gap: 1em;
+}
+.dsh_new_quest {
+  margin-left: auto;
+  margin-right: 0;
 }
