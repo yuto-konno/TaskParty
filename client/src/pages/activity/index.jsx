@@ -1,7 +1,5 @@
+import { Outlet } from "react-router-dom";
 import { Header } from "../../components";
-import ActivitySidebar from "./_components/ActivitySidebar/ActivitySidebar.jsx";
-import LeftNav from "./_components/LeftNav/LeftNav.jsx";
-import Dashboard from "./_components/Dashboard/Dashboard.jsx";
 import "./index.css";
 
 const partyDummyData = {
@@ -111,23 +109,13 @@ const NAV_ITEMS = [
   { label: "Accessibility", to: "/accessibility" },
 ];
 
-const Activity = () => {
-  const { party, userContribution, recentActivity } = partyDummyData;
-
+const ActivityLayout = () => {
   return (
     <>
       <Header navItems={NAV_ITEMS} userInitials="LT" />
-      <div className="activity_body">
-        <LeftNav />
-        <Dashboard partyData={partyDummyData} />
-        <ActivitySidebar
-          levelInfo={party.levelInfo}
-          userContribution={userContribution}
-          recentActivity={recentActivity}
-          memberCount={party.memberCount}
-        />
-      </div>
+      <Outlet context={partyDummyData} />
     </>
   );
 };
-export default Activity;
+
+export default ActivityLayout;
