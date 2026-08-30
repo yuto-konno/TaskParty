@@ -1,8 +1,18 @@
 import { useOutletContext } from "react-router-dom";
 import { Avatar, Text } from "../../../../components";
+import KebabMenu from "../KebabMenu/KebabMenu";
 import "./MemberList.css";
+
 const MemberList = () => {
   const { member } = useOutletContext().party;
+
+  function handlePromote(person) {
+    console.log("promote member", person._id);
+  }
+  function handleRemove(person) {
+    console.log("remove member", person._id);
+  }
+
   return (
     <ul className="mbr_ul">
       {member.map((person) => {
@@ -21,6 +31,19 @@ const MemberList = () => {
             </div>
             <div className="mbr_list_right">
               {person.isCurrentUser ? "Party Leader" : "Just a member"}
+              <KebabMenu
+                ariaLabel={`Options for ${person.name}`}
+                items={[
+                  {
+                    label: "Promote to leader",
+                    onClick: () => handlePromote(person),
+                  },
+                  {
+                    label: "Remove from party",
+                    onClick: () => handleRemove(person),
+                  },
+                ]}
+              />
             </div>
           </div>
         );
