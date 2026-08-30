@@ -1,0 +1,23 @@
+.mbr_ul {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.mbr_card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-bg-card);
+  padding: 1em 0.5em;
+  border-radius: 10px;
+  border: 1px var(--color-border-card);
+}
+.mbr_list_left {
+  display: flex;
+  align-items: center;
+}
+.mbr_list_text {
+  display: flex;
+  flex-direction: column;
+}

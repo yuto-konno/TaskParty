@@ -6,7 +6,6 @@ import Dashboard from "./_components/Dashboard/Dashboard.jsx";
 const Activity = () => {
   const partyData = useOutletContext();
   const { party, userContribution, recentActivity } = partyData;
-
   return (
     <div className="activity_body">
       <LeftNav />
