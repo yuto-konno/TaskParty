@@ -1,5 +1,5 @@
 import { useOutletContext } from "react-router-dom";
-import { Avatar, Button, Text } from "../../../../components";
+import { Avatar, Button, Text, Badge } from "../../../../components";
 import KebabMenu from "../KebabMenu/KebabMenu";
 import "./MemberList.css";
 const MemberList = () => {
@@ -41,9 +41,11 @@ const MemberList = () => {
                 </div>
               </div>
               <div className="mbr_list_right">
-                <Button variant="secondary">
-                  {person.isCurrentUser ? "Party Leader" : "Member"}
-                </Button>
+                {person.role == "leader" ? (
+                  <Badge variant="leader">Party Leader</Badge>
+                ) : (
+                  <Badge variant="member">Member</Badge>
+                )}
                 {!person.isCurrentUser && (
                   <KebabMenu
                     ariaLabel={`Options for ${person.name}`}
