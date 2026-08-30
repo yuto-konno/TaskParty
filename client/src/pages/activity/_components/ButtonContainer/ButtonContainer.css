@@ -1,0 +1,9 @@
+.mbr_btn_container {
+  display: flex;
+  gap: 1em;
+  align-self: center;
+  > button {
+    flex-grow: 1;
+    flex-basis: 0;
+  }
+}

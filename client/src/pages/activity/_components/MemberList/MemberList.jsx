@@ -1,9 +1,11 @@
 import { useOutletContext } from "react-router-dom";
-import { Avatar, Text } from "../../../../components";
+import { Avatar, Button, Text } from "../../../../components";
 import KebabMenu from "../KebabMenu/KebabMenu";
 import "./MemberList.css";
-
 const MemberList = () => {
+  const partyData = useOutletContext();
+  const { party } = partyData;
+
   const { member } = useOutletContext().party;
 
   function handlePromote(person) {
@@ -14,41 +16,55 @@ const MemberList = () => {
   }
 
   return (
-    <ul className="mbr_ul">
-      {member.map((person) => {
-        return (
-          <div className="mbr_card" key={person._id}>
-            <div className="mbr_list_left">
-              <Avatar initials={person.initials}></Avatar>
-              <div className="mbr_list_text">
-                <Text as="div" bold={true} size="lg">
-                  {person.name} {person.isCurrentUser && "(you)"}
-                </Text>
-                <Text className="dsb_secondary_text">
-                  {person.joinedLabel} • {person.xpContributed} XP contributed
-                </Text>
+    <>
+      <div className="mbr_header">
+        <Text as="div" bold={true} className="dsb_header">
+          Member
+        </Text>
+        <Text className="dsb_secondary_text">
+          {party.name} • {party.memberCount} members
+        </Text>
+      </div>
+      <ul className="mbr_ul">
+        {member.map((person) => {
+          return (
+            <div className="mbr_card" key={person._id}>
+              <div className="mbr_list_left">
+                <Avatar initials={person.initials}></Avatar>
+                <div className="mbr_list_text">
+                  <Text as="div" bold={true} size="lg">
+                    {person.name} {person.isCurrentUser && "(you)"}
+                  </Text>
+                  <Text className="dsb_secondary_text">
+                    {person.joinedLabel} • {person.xpContributed} XP contributed
+                  </Text>
+                </div>
+              </div>
+              <div className="mbr_list_right">
+                <Button variant="secondary">
+                  {person.isCurrentUser ? "Party Leader" : "Member"}
+                </Button>
+                {!person.isCurrentUser && (
+                  <KebabMenu
+                    ariaLabel={`Options for ${person.name}`}
+                    items={[
+                      {
+                        label: "Promote to leader",
+                        onClick: () => handlePromote(person),
+                      },
+                      {
+                        label: "Remove from party",
+                        onClick: () => handleRemove(person),
+                      },
+                    ]}
+                  />
+                )}
               </div>
             </div>
-            <div className="mbr_list_right">
-              {person.isCurrentUser ? "Party Leader" : "Just a member"}
-              <KebabMenu
-                ariaLabel={`Options for ${person.name}`}
-                items={[
-                  {
-                    label: "Promote to leader",
-                    onClick: () => handlePromote(person),
-                  },
-                  {
-                    label: "Remove from party",
-                    onClick: () => handleRemove(person),
-                  },
-                ]}
-              />
-            </div>
-          </div>
-        );
-      })}
-    </ul>
+          );
+        })}
+      </ul>
+    </>
   );
 };
 

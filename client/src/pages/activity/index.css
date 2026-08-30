@@ -9,5 +9,8 @@
 .mbr_body {
   display: grid;
   grid-template-columns: 2fr 1fr;
+  grid-template-rows: 5em 1fr;
   background-color: var(--color-bg);
+  padding: 1em 3em;
+  gap: 3em;
 }
