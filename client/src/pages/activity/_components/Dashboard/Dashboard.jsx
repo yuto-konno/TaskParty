@@ -32,15 +32,19 @@ const Dashboard = ({ partyData }) => {
       });
     }
   }
+  function handleEditQuest(quest) {
+    // TODO: open the quest edit flow
+    console.log("edit quest", quest._id);
+  }
+  function handleDeleteQuest(quest) {
+    // TODO: call the delete-quest API and refresh the list
+    console.log("delete quest", quest._id);
+  }
   const date = new Date(party.createdAt);
   const formattedDate = date.toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
   });
-  const myQuests = quests.filter((quest) => quest.assignedTo == userData.id);
-  const unclaimed = quests.filter((quest) => quest.assignedTo == null);
-  const doneQuests = quests.filter((quest) => quest.status == "completed");
-
   return (
     <div className="dsb_wrapper">
       <Text as="div" bold={true} className="dsb_header">
@@ -69,7 +73,13 @@ const Dashboard = ({ partyData }) => {
       </nav>
       <ul className="dsb_ul">
         {selectedQuests.content.map((quest) => (
-          <QuestCard key={quest._id} quest={quest} userData={userData} />
+          <QuestCard
+            key={quest._id}
+            quest={quest}
+            userData={userData}
+            onEdit={handleEditQuest}
+            onDelete={handleDeleteQuest}
+          />
         ))}
       </ul>
     </div>
