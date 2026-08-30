@@ -9,6 +9,29 @@ const Dashboard = ({ partyData }) => {
     content: quests,
     type: "all",
   });
+  function handleClick(questType) {
+    if (questType == "done") {
+      useSelectedQuests({
+        content: quests.filter((quest) => quest.status == "completed"),
+        type: "done",
+      });
+    } else if (questType === "mine") {
+      useSelectedQuests({
+        content: quests.filter((quest) => quest.assignedTo == userData.id),
+        type: "mine",
+      });
+    } else if (questType == "unclaimed") {
+      useSelectedQuests({
+        content: quests.filter((quest) => quest.assignedTo == null),
+        type: "unclaimed",
+      });
+    } else {
+      useSelectedQuests({
+        content: quests,
+        type: "all",
+      });
+    }
+  }
   const date = new Date(party.createdAt);
   const formattedDate = date.toLocaleDateString("en-GB", {
     day: "numeric",
@@ -17,6 +40,7 @@ const Dashboard = ({ partyData }) => {
   const myQuests = quests.filter((quest) => quest.assignedTo == userData.id);
   const unclaimed = quests.filter((quest) => quest.assignedTo == null);
   const doneQuests = quests.filter((quest) => quest.status == "completed");
+
   return (
     <div className="dsb_wrapper">
       <Text as="div" bold={true} className="dsb_header">
@@ -34,6 +58,7 @@ const Dashboard = ({ partyData }) => {
                   selectedQuests.type == questType ? "primary" : "secondary"
                 }
                 key={index}
+                onClick={() => handleClick(questType)}
               >
                 {questType} · {count}
               </Button>
