@@ -1,3 +1,8 @@
+.mbr_invite_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
 .mbr_invite_code {
   background-color: var(--color-bg-card);
   text-align: center;
