@@ -1,5 +1,5 @@
 import React, { forwardRef } from "react";
-import PropTypes from 'prop-types';
+import PropTypes from "prop-types";
 import clsx from "clsx";
 import "./Button.css";
 
@@ -42,12 +42,12 @@ const Button = forwardRef(function Button(
 });
 
 Button.propTypes = {
-  variant: PropTypes.oneOf(['primary', 'secondary', 'danger']),
-  size: PropTypes.oneOf(['sm', 'md', 'lg']),
+  variant: PropTypes.oneOf(["primary", "secondary", "danger"]),
+  size: PropTypes.oneOf(["sm", "md", "lg"]),
   disabled: PropTypes.bool,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,
-  type: PropTypes.oneOf(['button', 'submit', 'reset']),
+  type: PropTypes.oneOf(["button", "submit", "reset"]),
   props: PropTypes.object,
 };
 
