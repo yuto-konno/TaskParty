@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Header, Heading, Text, Toggle, Button } from "../../components";
+import { Header, Heading, Text, Toggle, Button, Slider } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import mockData from "./mockData.json";
 import "./styles.css";
@@ -31,6 +31,21 @@ const Accessibility = () => {
         <div className="ac_columns">
           <section className="ac_panel">
             <Heading as="h2" size="sm" className="ac_panelTitle">Sound</Heading>
+
+                <div className="ac_row">
+                  <div className="ac_rowText">
+                    <Text bold className="ac_rowLabel">Play sound cues</Text>
+                    <Text variant="muted" size="sm" className="ac_rowDesc">
+                      Turns every cue below on or off.
+                    </Text>
+                  </div>
+                  <Toggle
+                    label="Play sound cues"
+                    checked={sound.enabled}
+                    onChange={(e) => setSound({ ...sound, enabled: e.target.checked })}
+                  />
+                </div>
+
               <div className="ac_row">
                 <div className="ac_rowText">
                    <Text bold className="ac_rowLabel">Quest completed</Text>
@@ -38,19 +53,19 @@ const Accessibility = () => {
                 </div>
                 <div className="ac_rowControls">
                    <Button
-                     variant="secondary"
-                     size="sm"
-                     className="ac_testBtn"
-                     onClick={() => { /* audio added later */ }}
-                     disabled={!sound.enabled}
+                      variant="secondary"
+                      size="sm"
+                      className="ac_testBtn"
+                      onClick={() => { /* audio added later */ }}
+                      disabled={!sound.enabled}
                     >
                      Test
                     </Button>
                     <Toggle
-                     label="Quest completed"
-                     checked={sound.questCompleted}
-                     disabled={!sound.enabled}
-                     onChange={(e) => setSound({ ...sound, questCompleted: e.target.checked })}
+                      label="Quest completed"
+                      checked={sound.questCompleted}
+                      disabled={!sound.enabled}
+                      onChange={(e) => setSound({ ...sound, questCompleted: e.target.checked })}
                     />
                   </div>
                 </div>
@@ -62,19 +77,19 @@ const Accessibility = () => {
                   </div>
                   <div className="ac_rowControls">
                     <Button
-                     variant="secondary"
-                     size="sm"
-                     className="ac_testBtn"
-                     onClick={() => { /* audio added later */ }}
-                     disabled={!sound.enabled}
+                      variant="secondary"
+                      size="sm"
+                      className="ac_testBtn"
+                      onClick={() => { /* audio added later */ }}
+                      disabled={!sound.enabled}
                     >
                      Test
                     </Button>
                     <Toggle
-                     label="Quest deleted"
-                     checked={sound.questDeleted}
-                     disabled={!sound.enabled}
-                     onChange={(e) => setSound({ ...sound, questDeleted: e.target.checked })}
+                      label="Quest deleted"
+                      checked={sound.questDeleted}
+                      disabled={!sound.enabled}
+                      onChange={(e) => setSound({ ...sound, questDeleted: e.target.checked })}
                     />
                   </div>
                 </div>
@@ -86,21 +101,37 @@ const Accessibility = () => {
                 </div>
                 <div className="ac_rowControls">
                     <Button
-                     variant="secondary"
-                     size="sm"
-                     className="ac_testBtn"
-                     onClick={() => { /* audio added later */ }}
-                     disabled={!sound.enabled}
+                      variant="secondary"
+                      size="sm"
+                      className="ac_testBtn"
+                      onClick={() => { /* audio added later */ }}
+                      disabled={!sound.enabled}
                     >
                      Test
                     </Button>
                     <Toggle
-                     label="Party levelled up"
-                     checked={sound.partyLevelUp}
-                     disabled={!sound.enabled}
-                     onChange={(e) => setSound({ ...sound, partyLevelUp: e.target.checked })}
+                      label="Party levelled up"
+                      checked={sound.partyLevelUp}
+                      disabled={!sound.enabled}
+                      onChange={(e) => setSound({ ...sound, partyLevelUp: e.target.checked })}
                     />
                   </div>
+                </div>
+                <div className="ac_row ac_row_column">
+                  <div className="ac_rowText">
+                    <Text bold className="ac_rowLabel">Cue volume</Text>
+                    <Text variant="muted" size="sm" className="ac_rowDesc">
+                      Set separately from your device volume, so cues stay audible when everything else is quiet.
+                    </Text>
+                </div>
+                <Slider
+                  label="Cue volume"
+                  value={sound.volume}
+                  unit="%"
+                  disabled={!sound.enabled}
+                  onChange={(e) => setSound({ ...sound, volume: Number(e.target.value) })}
+                  className="ac_slider"
+                />
                 </div>
           </section>
 
