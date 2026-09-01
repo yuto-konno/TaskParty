@@ -28,7 +28,6 @@ const BoxButton = forwardRef(function BoxButton(
   return (
     <button
       ref={ref}
-      type={type}
       disabled={disabled}
       aria-pressed={selected}
       className={clsx(
@@ -58,6 +57,6 @@ BoxButton.propTypes = {
   sublabel: PropTypes.string,
   className: PropTypes.string,
   children: PropTypes.node,
-};  
+};
 
 export default BoxButton;
