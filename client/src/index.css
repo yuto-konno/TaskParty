@@ -34,8 +34,8 @@
   --color-primary-btn-text: #1a0f3c;
   --color-secondary-btn-border: rgba(255, 255, 255, 0.5);
 
-  --color-nav-active-bg: #f5c518;
-  --color-nav-active-text: #1a0f3c;
+  --color-nav-active-bg: #2e1f6e;      /* purple, matches design — use the design's real hex */
+  --color-nav-active-text: #ffffff;     /* white text on purple */
   --color-nav-text: #ffffff;
 
   /* --- Radius & spacing --- */
