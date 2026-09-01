@@ -116,10 +116,13 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
     const s1 = pasted.slice(0, 3);
     const s2 = pasted.slice(3, 6);
     const s3 = pasted.slice(6, 9);
-    console.log("clipboa", s1, s2, s3);
     setValue("segment1", s1, { shouldValidate: true });
     setValue("segment2", s2, { shouldValidate: true });
     setValue("segment3", s3, { shouldValidate: true });
+
+    if (input1Ref.current) input1Ref.current.value = s1;
+    if (input2Ref.current) input2Ref.current.value = s2;
+    if (input3Ref.current) input3Ref.current.value = s3;
 
     if (s3.length > 0) input3Ref.current?.focus();
     else if (s2.length > 0) input2Ref.current?.focus();
