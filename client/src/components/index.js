@@ -21,3 +21,4 @@ export { default as SubHeading } from "./Heading/SubHeading";
 export { default as Text } from "./Text/Text";
 export { default as Icon } from "./Icon/Icon";
 export { default as Header } from "./Header/Header";
+export { default as Modal } from "./Modal/Modal";
