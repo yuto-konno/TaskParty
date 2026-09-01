@@ -76,6 +76,12 @@
   margin-top: 0px;
 }
 
+.ac_boxGroup {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
 /* hiding component labels (toggle, slider) so the titles wont be duplicated */
 .ac_row .tgl_label_text {
   position: absolute;

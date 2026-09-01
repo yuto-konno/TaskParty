@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Header, Heading, Text, Toggle, Button, Slider } from "../../components";
+import { Header, Heading, Text, Toggle, Button, Slider, BoxButton } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import mockData from "./mockData.json";
 import "./styles.css";
@@ -14,8 +14,10 @@ const NAV_ITEMS = [
 const Accessibility = () => {
   usePageTitle("Accessibility");
   const prefs = mockData.user.accessibilityPreferences;
-  const [sound, setSound] = useState(prefs.sound);
-  const [screenReader, setScreenReader] = useState(prefs.screenReader);
+  const [sound, setSound] = useState(prefs.sound); //1st panel
+  const [contrast, setContrast] = useState(prefs.display.contrast); //2nd panel
+  const [largerText, setLargerText] = useState(prefs.display.largerText); //2nd panel
+  const [screenReader, setScreenReader] = useState(prefs.screenReader); //3rd panel
 
   return (
     <>
@@ -138,6 +140,22 @@ const Accessibility = () => {
 
           <section className="ac_panel">
             <Heading as="h2" size="sm" className="ac_panelTitle">Display</Heading>
+
+            
+            
+            <div className="ac_row">
+              <div className="ac_rowText">
+                <Text bold className="ac_rowLabel">Larger text</Text>
+                <Text variant="muted" size="sm" className="ac_rowDesc">
+                  Scales the whole interface, not just body copy.
+                </Text>
+              </div>
+              <Toggle
+                label="Larger text"
+                checked={largerText}
+                onChange={(e) => setLargerText(e.target.checked)}
+              />
+            </div>
           </section>
 
           <section className="ac_panel">
