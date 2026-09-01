@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Button, Header, Heading, Link, SubHeading } from "../../components";
+import { Button, Header, Heading, SubHeading } from "../../components";
 import { useContrast } from "../../hooks/useContrast";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
+import NewQuestModal from "./_components/NewQuestModal/NewQuestModal";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },
@@ -20,6 +21,9 @@ const DemoModal = () => {
 
   // Join party modal state
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
+
+  // New quest modal state
+  const [isNewQuestOpen, setIsNewQuestOpen] = useState(false);
 
   const handleOnJoin = (payload, party) => {
     console.log("Joined party:", payload, party);
@@ -44,11 +48,23 @@ const DemoModal = () => {
         Join with a code modal
       </Button>
 
+      {/* New quest */}
+      <Button variant='secondary' onClick={() => setIsNewQuestOpen(true)}>
+        New quest modal
+      </Button>
+
       {/* Join Party Modal */}
       <JoinPartyModal
         isOpen={isJoinModalOpen}
         onClose={() => setIsJoinModalOpen(false)}
         onClick={handleOnJoin}
+      />
+
+      {/* New Quest Modal */}
+      <NewQuestModal
+        isOpen={isNewQuestOpen}
+        onClose={() => setIsNewQuestOpen(false)}
+        onCreate={(payload) => console.log("Quest created:", payload)}
       />
     </>
   );
