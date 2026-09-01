@@ -1,0 +1,152 @@
+/* ===== Description ===== */
+.jpm_description {
+  margin: 0 0 16px;
+}
+
+/* ===== Invite code label ===== */
+.jpm_code_label {
+  margin: 0 0 10px;
+}
+
+/* ===== 3-segment inputs row ===== */
+.jpm_inputs_row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* ===== Segment input ─────────────────────────────────────────
+   Input is in simple mode (no label/hint/error/disabled),
+   so className is applied directly to the <input> element.
+────────────────────────────────────────────────────────────── */
+.jpm_seg_input {
+  width: 96px;
+  height: 56px;
+  padding: 0;
+  background-color: var(--color-bg-card-alt);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+  outline: none;
+  caret-color: var(--color-accent);
+  transition: border-color 0.15s ease;
+}
+
+/* Yellow focus border — matches design */
+.jpm_seg_input:focus {
+  border-color: var(--color-accent);
+}
+
+/* Error border when party not found */
+.jpm_seg_input.jpm_seg_error {
+  border-color: var(--color-error);
+}
+
+/* ===== Dash separator (Text component) ===== */
+.jpm_dash {
+  color: var(--color-text-muted);
+  user-select: none;
+  flex-shrink: 0;
+  line-height: 56px;
+}
+
+/* ===== Status messages ===== */
+.jpm_status_msg {
+  margin: 0 0 14px;
+  text-align: center;
+}
+
+/* ===== Not-found inline error box ===== */
+.jpm_not_found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+/* ===== Party result card ===== */
+.jpm_party_card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  background-color: var(--color-bg-card-alt);
+  border: 2px solid var(--color-teal);
+  border-radius: var(--radius-lg);
+  margin-bottom: 12px;
+}
+
+.jpm_party_badge {
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.jpm_party_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.jpm_party_name {
+  margin: 0;
+}
+
+/* ===== Privacy notice ===== */
+.jpm_notice {
+  padding: 14px 16px;
+  background-color: var(--color-bg-reward);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.jpm_notice p {
+  margin: 0;
+}
+
+/* ===== Action buttons row ===== */
+.jpm_actions {
+  display: flex;
+  gap: 12px;
+}
+
+.jpm_btn_cancel {
+  flex: 1;
+}
+
+.jpm_btn_join {
+  flex: 1;
+}
+
+/* ===== Contrast overrides ===== */
+html.contrast .jpm_seg_input {
+  background-color: #000;
+  border-color: var(--color-border);
+}
+
+html.contrast .jpm_seg_input:focus {
+  border-color: var(--color-accent);
+}
+
+html.contrast .jpm_party_card {
+  background-color: #000;
+  border-color: var(--color-accent);
+}
+
+html.contrast .jpm_notice {
+  background-color: #000;
+  border-color: var(--color-accent);
+}

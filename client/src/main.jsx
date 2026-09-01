@@ -7,6 +7,7 @@ import "./index.css";
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
 import PartyDetail from "./pages/party/detail/index.jsx";
+import DemoModal from "./pages/demomodal/index.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -48,7 +49,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             path='/accessibility'
             element={<div>Accessibility Settings (coming soon)</div>}
           />
-
+          <Route path='/demomodal' element={<DemoModal />} />
           {/* 404 */}
           <Route path='*' element={<Navigate to='/demo' replace />} />
         </Routes>
