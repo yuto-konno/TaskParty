@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Header, Heading, Text } from "../../components";
+import { Header, Heading, Text, Toggle } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import mockData from "./mockData.json";
 import "./styles.css";
@@ -13,6 +13,8 @@ const NAV_ITEMS = [
 
 const Accessibility = () => {
   usePageTitle("Accessibility");
+  const prefs = mockData.user.accessibilityPreferences;
+  const [sound, setSound] = useState(prefs.sound);
 
   return (
     <>
@@ -29,6 +31,19 @@ const Accessibility = () => {
         <div className="ac_columns">
           <section className="ac_panel">
             <Heading as="h2" size="sm" className="ac_panelTitle">Sound</Heading>
+              <div className="ac_row">
+                <div className="ac_rowText">
+                    <Text bold className="ac_rowLabel">Play sound cues</Text>
+                    <Text variant="muted" size="sm" className="ac_rowDesc">
+                        Turns every cue below on or off.
+                    </Text>
+                </div>
+                <Toggle
+                    label="Play sound cues"
+                    checked={sound.enabled}
+                    onChange={(e) => setSound({ ...sound, enabled: e.target.checked })}
+                />
+            </div>
           </section>
 
           <section className="ac_panel">
