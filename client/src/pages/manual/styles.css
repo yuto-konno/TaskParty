@@ -70,12 +70,12 @@
 }
 
 /* Yes / No cells */
-.mn_yes {
+.mn_table td.mn_yes {
   color: var(--color-teal);
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.mn_no {
+.mn_table td.mn_no {
   color: var(--color-text-muted);
 }
 
