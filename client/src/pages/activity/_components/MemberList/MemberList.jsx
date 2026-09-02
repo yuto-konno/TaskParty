@@ -1,11 +1,10 @@
 import { useOutletContext } from "react-router-dom";
-import { Avatar, Button, Text, Badge } from "../../../../components";
+import { Avatar, Text, Badge } from "../../../../components";
 import KebabMenu from "../KebabMenu/KebabMenu";
 import "./MemberList.css";
 const MemberList = () => {
   const partyData = useOutletContext();
   const { party } = partyData;
-
   const { member } = useOutletContext().party;
 
   function handlePromote(person) {
