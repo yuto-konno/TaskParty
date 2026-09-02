@@ -6,10 +6,39 @@ import AuthSection from "./_components/AuthSection";
 import "./styles.css";
 
 const Home = () => {
-  usePageTitle("Sign in");
-
   const [activeSection, setActiveSection] = useState("signin");
   const [showSignInPassword, setShowSignInPassword] = useState(false);
+  const [showSignUpPassword, setShowSignUpPassword] = useState(false);
+
+  const [signInForm, setSignInForm] = useState({
+    email: "",
+    password: "",
+  });
+
+  const [signUpForm, setSignUpForm] = useState({
+    email: "",
+    password: "",
+  });
+
+  const handleSignInChange = (event) => {
+    const { name, value } = event.target;
+
+    setSignInForm((currentForm) => ({
+      ...currentForm,
+      [name]: value,
+    }));
+  };
+
+  const handleSignUpChange = (event) => {
+    const { name, value } = event.target;
+
+    setSignUpForm((currentForm) => ({
+      ...currentForm,
+      [name]: value,
+    }));
+  };
+
+  usePageTitle(activeSection === "signin" ? "Sign in" : "Sign up");
   return (
     <>
       <Header
@@ -58,7 +87,8 @@ const Home = () => {
                     id="signin-email"
                     name="email"
                     type="email"
-                    defaultValue="lukas@flinders.edu"
+                    value={signInForm.email}
+                    onChange={handleSignInChange}
                     error="Unknown email"
                   />
 
@@ -87,7 +117,8 @@ const Home = () => {
                     id="signin-password"
                     name="password"
                     type={showSignInPassword ? "text" : "password"}
-                    defaultValue="password123456"
+                    value={signInForm.password}
+                    onChange={handleSignInChange}
                   />
 
                   <Button
@@ -113,14 +144,66 @@ const Home = () => {
 
             <AuthSection
               step="2"
-              title="Create an account"
+              title={
+                activeSection === "signup" ? "Sign up" : "Create an account"
+              }
               description="Get your name on the list and start a party yourself."
               isOpen={activeSection === "signup"}
               onToggle={() => setActiveSection("signup")}
             >
-              <div className="auth_signup_placeholder">
-                <Text>Create account form will go here.</Text>
-              </div>
+              <form className="auth_form">
+                <div className="auth_field">
+                  <label htmlFor="signup-email" className="auth_label">
+                    Email address
+                  </label>
+
+                  <Text size="sm" variant="muted">
+                    Knock! Knock! Who are you?
+                  </Text>
+
+                  <Input
+                    id="signup-email"
+                    name="email"
+                    type="email"
+                    value={signUpForm.email}
+                    onChange={handleSignUpChange}
+                  />
+                </div>
+
+                <div className="auth_field">
+                  <label htmlFor="signup-password" className="auth_label">
+                    Password
+                  </label>
+
+                  <Text size="sm" variant="muted">
+                    At least 12 characters.
+                  </Text>
+
+                  <Input
+                    id="signup-password"
+                    name="password"
+                    type={showSignUpPassword ? "text" : "password"}
+                    value={signUpForm.password}
+                    onChange={handleSignUpChange}
+                  />
+
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    className="auth_show_password"
+                    aria-pressed={showSignUpPassword}
+                    onClick={() => setShowSignUpPassword(!showSignUpPassword)}
+                  >
+                    {showSignUpPassword ? "Hide password" : "Show password"}
+                  </Button>
+                </div>
+
+                <div className="auth_actions">
+                  <Button type="button" size="lg" className="auth_submit">
+                    Create an account
+                  </Button>
+                </div>
+              </form>
             </AuthSection>
           </div>
 
