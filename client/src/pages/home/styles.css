@@ -1,0 +1,232 @@
+/* ============================================================
+   Home / Authentication page
+   Prefix: auth_
+   ============================================================ */
+
+.auth_page {
+  flex: 1;
+  min-height: calc(100vh - 56px);
+  background-color: var(--color-bg);
+}
+
+.auth_content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 32px 70px;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+
+.auth_hero {
+  padding-top: 4px;
+}
+
+.auth_title {
+  margin-bottom: 26px;
+}
+
+.auth_title_accent {
+  color: var(--color-accent);
+}
+
+.auth_subtitle {
+  max-width: 760px;
+}
+
+/* ============================================================
+   Accordion sections
+   ============================================================ */
+
+.auth_sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 46px;
+}
+
+.auth_section {
+  overflow: hidden;
+  border: 2px solid var(--color-border-focus);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-card-alt);
+}
+
+.auth_section_open {
+  border-color: var(--color-accent);
+}
+
+.auth_section_header {
+  display: flex;
+  align-items: center;
+  min-height: 96px;
+  padding: 18px 22px;
+  gap: 24px;
+}
+
+.auth_step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.auth_section_intro {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth_section_title {
+  font-size: 20px;
+}
+
+/* ============================================================
+   Expanded form
+   ============================================================ */
+
+.auth_section_body {
+  border-top: 1px solid var(--color-border);
+  padding: 28px 22px 26px;
+}
+
+.auth_form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(220px, 0.8fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.auth_field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.auth_label {
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.auth_error {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.auth_error_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-error);
+  border-radius: 50%;
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.auth_show_password {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.auth_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding-top: 28px;
+}
+
+.auth_submit {
+  width: 100%;
+}
+
+/* ============================================================
+   Bottom line from mock-up
+   ============================================================ */
+
+.auth_bottom_rule {
+  height: 1px;
+  margin-top: 160px;
+  background-color: var(--color-border-focus);
+  opacity: 0.55;
+}
+
+/* ============================================================
+   Tablet
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .auth_form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .auth_actions {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .auth_submit {
+    max-width: 280px;
+  }
+}
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .auth_content {
+    padding: 24px 16px 50px;
+  }
+
+  .auth_sections {
+    margin-top: 32px;
+    gap: 20px;
+  }
+
+  .auth_section_header {
+    min-height: 86px;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .auth_step {
+    width: 38px;
+    height: 38px;
+  }
+
+  .auth_section_body {
+    padding: 22px 16px;
+  }
+
+  .auth_form {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .auth_actions {
+    grid-column: auto;
+  }
+
+  .auth_submit {
+    max-width: none;
+  }
+
+  .auth_bottom_rule {
+    margin-top: 90px;
+  }
+}

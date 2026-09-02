@@ -7,6 +7,7 @@ import "./index.css";
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
 import PartyDetail from "./pages/party/detail/index.jsx";
+import Home from "./pages/home/index.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -21,7 +22,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path='/demo' element={<App />} />
 
           <Route path='home'>
-            <Route index element={<div>Sign in / Sign up (coming soon)</div>} />
+            <Route index element={<Home />} />
           </Route>
 
           <Route path='/archive' element={<div>Archive (coming soon)</div>} />
