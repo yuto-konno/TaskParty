@@ -32,6 +32,30 @@ const Home = () => {
       ...currentForm,
       [name]: value,
     }));
+    setSignInError("");
+  };
+
+  const handleSignInSubmit = (event) => {
+    event.preventDefault();
+
+    const normalizedEmail = signInForm.email.trim().toLowerCase();
+
+    const matchedUser = mockData.users.find(
+      (user) => user.email.toLowerCase() === normalizedEmail,
+    );
+
+    if (!matchedUser) {
+      setSignInError("email");
+      return;
+    }
+
+    if (matchedUser.password !== signInForm.password) {
+      setSignInError("password");
+      return;
+    }
+
+    setSignInError("");
+    navigate("/party");
   };
 
   const handleSignUpChange = (event) => {
@@ -78,7 +102,7 @@ const Home = () => {
               isOpen={activeSection === "signin"}
               onToggle={() => setActiveSection("signin")}
             >
-              <form className="auth_form">
+              <form className="auth_form" onSubmit={handleSignInSubmit}>
                 <div className="auth_field">
                   <label htmlFor="signin-email" className="auth_label">
                     Email address
@@ -94,19 +118,23 @@ const Home = () => {
                     type="email"
                     value={signInForm.email}
                     onChange={handleSignInChange}
-                    error="Unknown email"
+                    error={
+                      signInError === "email" ? "Unknown email" : undefined
+                    }
                   />
 
-                  <div className="auth_error" role="alert">
-                    <span className="auth_error_icon" aria-hidden="true">
-                      !
-                    </span>
+                  {signInError === "email" && (
+                    <div className="auth_error" role="alert">
+                      <span className="auth_error_icon" aria-hidden="true">
+                        !
+                      </span>
 
-                    <Text size="sm" variant="error" bold>
-                      We don't recognise this address. Check again, or create an
-                      account instead.
-                    </Text>
-                  </div>
+                      <Text size="sm" variant="error" bold>
+                        We don't recognise this address. Check again, or create
+                        an account instead.
+                      </Text>
+                    </div>
+                  )}
                 </div>
 
                 <div className="auth_field">
@@ -124,7 +152,24 @@ const Home = () => {
                     type={showSignInPassword ? "text" : "password"}
                     value={signInForm.password}
                     onChange={handleSignInChange}
+                    error={
+                      signInError === "password"
+                        ? "Incorrect password"
+                        : undefined
+                    }
                   />
+
+                  {signInError === "password" && (
+                    <div className="auth_error" role="alert">
+                      <span className="auth_error_icon" aria-hidden="true">
+                        !
+                      </span>
+
+                      <Text size="sm" variant="error" bold>
+                        That password doesn't match this account. Try again.
+                      </Text>
+                    </div>
+                  )}
 
                   <Button
                     type="button"
@@ -138,7 +183,7 @@ const Home = () => {
                 </div>
 
                 <div className="auth_actions">
-                  <Button type="button" size="lg" className="auth_submit">
+                  <Button type="submit" size="lg" className="auth_submit">
                     Sign in
                   </Button>
 
