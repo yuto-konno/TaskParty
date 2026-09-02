@@ -1,0 +1,696 @@
+{
+  "users": [
+    {
+      "_id": "u1",
+      "displayName": "Tai Le",
+      "email": "tai@test.com",
+      "password": "pass1",
+      "accessibilityPreferences": {
+        "sound": {
+          "enabled": true,
+          "questCompleted": true,
+          "questDeleted": true,
+          "partyLevelUp": true,
+          "volume": 70
+        },
+        "display": {
+          "contrast": "standard",
+          "largerText": false,
+          "reduceMotion": false
+        },
+        "screenReader": {
+          "announcementDetail": true,
+          "announceOtherMembersActivity": false
+        }
+      },
+      "createdAt": "2026-07-01T09:15:00Z",
+      "updatedAt": "2026-08-10T14:22:00Z"
+    },
+    {
+      "_id": "u2",
+      "displayName": "Hoang Thach Le",
+      "email": "thach@test.com",
+      "password": "pass2",
+      "accessibilityPreferences": {
+        "sound": {
+          "enabled": false,
+          "questCompleted": false,
+          "questDeleted": false,
+          "partyLevelUp": false,
+          "volume": 0
+        },
+        "display": {
+          "contrast": "high",
+          "largerText": true,
+          "reduceMotion": true
+        },
+        "screenReader": {
+          "announcementDetail": true,
+          "announceOtherMembersActivity": true
+        }
+      },
+      "createdAt": "2026-07-01T09:20:00Z",
+      "updatedAt": "2026-08-15T11:05:00Z"
+    },
+    {
+      "_id": "u3",
+      "displayName": "Malcolm Le",
+      "email": "malcolm@test.com",
+      "password": "pass3",
+      "accessibilityPreferences": {
+        "sound": {
+          "enabled": true,
+          "questCompleted": true,
+          "questDeleted": false,
+          "partyLevelUp": true,
+          "volume": 45
+        },
+        "display": {
+          "contrast": "standard",
+          "largerText": false,
+          "reduceMotion": false
+        },
+        "screenReader": {
+          "announcementDetail": false,
+          "announceOtherMembersActivity": false
+        }
+      },
+      "createdAt": "2026-07-02T08:00:00Z",
+      "updatedAt": "2026-08-01T10:00:00Z"
+    },
+    {
+      "_id": "u4",
+      "displayName": "Yuto Kono",
+      "email": "yuto@test.com",
+      "password": "pass4",
+      "accessibilityPreferences": {
+        "sound": {
+          "enabled": true,
+          "questCompleted": true,
+          "questDeleted": true,
+          "partyLevelUp": false,
+          "volume": 60
+        },
+        "display": {
+          "contrast": "standard",
+          "largerText": false,
+          "reduceMotion": false
+        },
+        "screenReader": {
+          "announcementDetail": true,
+          "announceOtherMembersActivity": true
+        }
+      },
+      "createdAt": "2026-07-03T13:40:00Z",
+      "updatedAt": "2026-08-12T09:30:00Z"
+    },
+    {
+      "_id": "u5",
+      "displayName": "Duy Quan Dao",
+      "email": "quan@test.com",
+      "password": "pass5",
+      "accessibilityPreferences": {
+        "sound": {
+          "enabled": true,
+          "questCompleted": true,
+          "questDeleted": true,
+          "partyLevelUp": true,
+          "volume": 80
+        },
+        "display": {
+          "contrast": "standard",
+          "largerText": false,
+          "reduceMotion": false
+        },
+        "screenReader": {
+          "announcementDetail": false,
+          "announceOtherMembersActivity": false
+        }
+      },
+      "createdAt": "2026-07-03T13:45:00Z",
+      "updatedAt": "2026-08-14T16:50:00Z"
+    },
+    {
+      "_id": "u6",
+      "displayName": "Priya Sharma",
+      "email": "priya@test.com",
+      "password": "pass6",
+      "accessibilityPreferences": {
+        "sound": {
+          "enabled": true,
+          "questCompleted": true,
+          "questDeleted": true,
+          "partyLevelUp": true,
+          "volume": 55
+        },
+        "display": {
+          "contrast": "high",
+          "largerText": true,
+          "reduceMotion": false
+        },
+        "screenReader": {
+          "announcementDetail": true,
+          "announceOtherMembersActivity": true
+        }
+      },
+      "createdAt": "2026-07-05T10:00:00Z",
+      "updatedAt": "2026-08-16T08:10:00Z"
+    }
+  ],
+  "parties": [
+    {
+      "_id": "p1",
+      "name": "COMP8011 Group 08",
+      "partyType": "Study Group",
+      "description": "Assignment 1 collaboration party for COMP8011 Full-Stack Web Development.",
+      "members": [
+        {
+          "userId": "u1",
+          "role": "leader",
+          "joinedAt": "2026-07-10T09:00:00Z",
+          "xpContributed": 180
+        },
+        {
+          "userId": "u2",
+          "role": "member",
+          "joinedAt": "2026-07-10T09:05:00Z",
+          "xpContributed": 220
+        },
+        {
+          "userId": "u3",
+          "role": "member",
+          "joinedAt": "2026-07-10T09:07:00Z",
+          "xpContributed": 150
+        },
+        {
+          "userId": "u4",
+          "role": "member",
+          "joinedAt": "2026-07-10T09:10:00Z",
+          "xpContributed": 200
+        },
+        {
+          "userId": "u5",
+          "role": "member",
+          "joinedAt": "2026-07-10T09:12:00Z",
+          "xpContributed": 190
+        }
+      ],
+      "xpTotal": 940,
+      "levels": [
+        {
+          "level": 2,
+          "xpRequired": 20,
+          "reward": "Team goes out for Pho"
+        },
+        {
+          "level": 3,
+          "xpRequired": 40,
+          "reward": "Team goes out for karaoke"
+        },
+        {
+          "level": 4,
+          "xpRequired": 60,
+          "reward": "Weekend trip to Hahndorf"
+        },
+        {
+          "level": 5,
+          "xpRequired": 100,
+          "reward": "Bubble tea run"
+        },
+        {
+          "level": 6,
+          "xpRequired": 300,
+          "reward": "Team dinner"
+        },
+        {
+          "level": 7,
+          "xpRequired": 600,
+          "reward": "Karaoke night"
+        },
+        {
+          "level": 8,
+          "xpRequired": 1000,
+          "reward": "Movie night"
+        }
+      ],
+      "showContributionToEveryone": true,
+      "inviteCode": "GRP8ASGN1",
+      "inviteCodeExpiresAt": "2026-09-30T00:00:00Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "createdAt": "2026-07-10T09:00:00Z",
+      "updatedAt": "2026-08-16T10:00:00Z"
+    },
+    {
+      "_id": "p2",
+      "name": "Flat 20.01 - The Switch",
+      "partyType": "Household",
+      "description": "Chores and shared responsibilities for the flat.",
+      "members": [
+        {
+          "userId": "u2",
+          "role": "leader",
+          "joinedAt": "2026-06-01T08:00:00Z",
+          "xpContributed": 60
+        },
+        {
+          "userId": "u4",
+          "role": "member",
+          "joinedAt": "2026-06-01T08:05:00Z",
+          "xpContributed": 35
+        }
+      ],
+      "xpTotal": 95,
+      "levels": [
+        {
+          "level": 2,
+          "xpRequired": 20,
+          "reward": "Matcha together after class"
+        },
+        {
+          "level": 3,
+          "xpRequired": 40,
+          "reward": "Bubble tea run"
+        },
+        {
+          "level": 4,
+          "xpRequired": 80,
+          "reward": "Takeout night"
+        }
+      ],
+      "showContributionToEveryone": true,
+      "inviteCode": "SWITCH201",
+      "inviteCodeExpiresAt": "2026-12-31T00:00:00Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "createdAt": "2026-06-01T08:00:00Z",
+      "updatedAt": "2026-08-15T18:20:00Z"
+    },
+    {
+      "_id": "p3",
+      "name": "Barbie Club",
+      "partyType": "Friends",
+      "description": "Weekly catch-up crew, shared errands and event planning.",
+      "members": [
+        {
+          "userId": "u5",
+          "role": "leader",
+          "joinedAt": "2026-05-15T12:00:00Z",
+          "xpContributed": 90
+        },
+        {
+          "userId": "u6",
+          "role": "member",
+          "joinedAt": "2026-05-16T12:00:00Z",
+          "xpContributed": 40
+        },
+        {
+          "userId": "u3",
+          "role": "member",
+          "joinedAt": "2026-05-17T12:00:00Z",
+          "xpContributed": 20
+        }
+      ],
+      "xpTotal": 150,
+      "levels": [
+        {
+          "level": 2,
+          "xpRequired": 25,
+          "reward": "Movie night"
+        },
+        {
+          "level": 3,
+          "xpRequired": 75,
+          "reward": "Picnic day"
+        },
+        {
+          "level": 4,
+          "xpRequired": 150,
+          "reward": "Beach trip"
+        }
+      ],
+      "showContributionToEveryone": false,
+      "inviteCode": "BARBIE007",
+      "inviteCodeExpiresAt": "2026-10-01T00:00:00Z",
+      "isArchived": false,
+      "archivedAt": null,
+      "createdAt": "2026-05-15T12:00:00Z",
+      "updatedAt": "2026-08-16T09:40:00Z"
+    },
+    {
+      "_id": "p4",
+      "name": "COMP7300 Sprint Team",
+      "partyType": "Study Group",
+      "description": "Archived after semester's project completed.",
+      "members": [
+        {
+          "userId": "u1",
+          "role": "leader",
+          "joinedAt": "2026-02-01T09:00:00Z",
+          "xpContributed": 400
+        },
+        {
+          "userId": "u3",
+          "role": "member",
+          "joinedAt": "2026-02-01T09:00:00Z",
+          "xpContributed": 320
+        }
+      ],
+      "xpTotal": 720,
+      "levels": [
+        {
+          "level": 2,
+          "xpRequired": 50,
+          "reward": "Coffee run"
+        },
+        {
+          "level": 3,
+          "xpRequired": 200,
+          "reward": "Team lunch"
+        },
+        {
+          "level": 4,
+          "xpRequired": 500,
+          "reward": "Bowling night"
+        }
+      ],
+      "showContributionToEveryone": true,
+      "inviteCode": "SPRINT730",
+      "inviteCodeExpiresAt": "2026-06-01T00:00:00Z",
+      "isArchived": true,
+      "archivedAt": "2026-06-20T15:00:00Z",
+      "createdAt": "2026-02-01T09:00:00Z",
+      "updatedAt": "2026-06-20T15:00:00Z"
+    }
+  ],
+  "partyDummyData": {
+    "userData": {
+      "id": "userid_1"
+    },
+    "party": {
+      "_id": "60d5f1111...",
+      "name": "COMP8011 Group 08",
+      "member": [
+        {
+          "_id": "userid_1",
+          "name": "Lukas",
+          "initials": "LT",
+          "role": "leader",
+          "status": "joined",
+          "joinedLabel": "Joined 4 March",
+          "xpContributed": 620,
+          "isCurrentUser": true
+        },
+        {
+          "_id": "userid_2",
+          "name": "Yuto",
+          "initials": "PR",
+          "role": "member",
+          "status": "joined",
+          "joinedLabel": "Joined 4 March",
+          "xpContributed": 510,
+          "isCurrentUser": false
+        },
+        {
+          "_id": "userid_3",
+          "name": "Tai",
+          "initials": "JM",
+          "role": "member",
+          "status": "joined",
+          "joinedLabel": "Joined 11 March",
+          "xpContributed": 475,
+          "isCurrentUser": false
+        },
+        {
+          "_id": "userid_4",
+          "name": "Cuong",
+          "initials": "AM",
+          "role": "member",
+          "status": "joined",
+          "joinedLabel": "Joined 19 March",
+          "xpContributed": 235,
+          "isCurrentUser": false
+        },
+        {
+          "_id": "userid_5",
+          "name": "Joey",
+          "initials": "HN",
+          "role": "member",
+          "status": "invited",
+          "joinedLabel": "Invited 2 August · not joined yet",
+          "xpContributed": 0,
+          "isCurrentUser": false
+        }
+      ],
+      "inviteCode": {
+        "value": "HRJ • 4KM • 92T",
+        "expiresLabel": "12 August"
+      },
+      "archiving": {
+        "archiveAtLevel": 10,
+        "archiveOnLabel": "4 March next year"
+      },
+      "createdAt": "2026-08-16",
+      "currentUserId": "userid_1",
+      "levelInfo": {
+        "currentLevel": 7,
+        "currentXP": 95,
+        "nextLevelXP": 140,
+        "rewardAtNextLevel": "Karaoke night"
+      }
+    },
+    "questsSummary": {
+      "all": 5,
+      "mine": 2,
+      "unclaimed": 1,
+      "done": 1
+    },
+    "quests": [
+      {
+        "_id": "task_01",
+        "title": "Create the UX/UI Wireframes",
+        "status": "uncompleted",
+        "assignedTo": "userid_1",
+        "assignedToName": "You",
+        "dueDate": "2026-08-16",
+        "xp": 50
+      },
+      {
+        "_id": "task_02",
+        "title": "Draft the API contract for the quests endpoint",
+        "status": "uncompleted",
+        "assignedTo": "userid_1",
+        "assignedToName": "You",
+        "dueDate": "2026-08-20",
+        "xp": 40
+      },
+      {
+        "_id": "task_03",
+        "title": "Book the room for Thursday",
+        "status": "uncompleted",
+        "assignedTo": null,
+        "assignedToName": null,
+        "dueDate": "2026-08-27",
+        "xp": 15
+      },
+      {
+        "_id": "task_04",
+        "title": "Bring the food to group meeting",
+        "status": "completed",
+        "assignedTo": "userid_2",
+        "assignedToName": "Yuto",
+        "dueDate": "2026-08-18",
+        "xp": 20
+      },
+      {
+        "_id": "task_05",
+        "title": "Summarise the SolarWinds case study",
+        "status": "uncompleted",
+        "assignedTo": "userid_3",
+        "assignedToName": "Tai",
+        "dueDate": "2026-08-22",
+        "xp": 35
+      }
+    ],
+    "userContribution": {
+      "myXp": 28,
+      "avgXp": 20,
+      "totalXp": 100
+    },
+    "recentActivity": [
+      {
+        "_id": "act_01",
+        "userName": "Tai",
+        "action": "completed",
+        "target": "Summarise the SolarWinds case study",
+        "timeLabel": "2 hours ago"
+      },
+      {
+        "_id": "act_02",
+        "userName": "Yuto",
+        "action": "claimed",
+        "target": "Bring the food to group meeting",
+        "timeLabel": "Yesterday"
+      },
+      {
+        "_id": "act_03",
+        "userName": "You",
+        "action": "created",
+        "target": "Book the room for Thursday",
+        "timeLabel": "Monday"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "_id": "t1",
+      "partyId": "p1",
+      "title": "Create the UX/UI Wireframes",
+      "description": "Design the 13-screen wireframe set covering onboarding, parties, and activity views in Figma.",
+      "points": 50,
+      "status": "completed",
+      "createdBy": "u1",
+      "claimedBy": "u2",
+      "claimedAt": "2026-08-05T10:00:00Z",
+      "completedAt": "2026-08-09T17:30:00Z",
+      "dueDate": "2026-08-10T23:59:00Z",
+      "createdAt": "2026-08-01T09:00:00Z",
+      "updatedAt": "2026-08-09T17:30:00Z"
+    },
+    {
+      "_id": "t2",
+      "partyId": "p1",
+      "title": "Write Problem Statement",
+      "description": "Draft the problem statement section citing Dindar et al. (2021) and Riar et al. (2022).",
+      "points": 25,
+      "status": "completed",
+      "createdBy": "u5",
+      "claimedBy": "u5",
+      "claimedAt": "2026-08-02T08:00:00Z",
+      "completedAt": "2026-08-06T20:00:00Z",
+      "dueDate": "2026-08-07T23:59:00Z",
+      "createdAt": "2026-08-01T09:10:00Z",
+      "updatedAt": "2026-08-06T20:00:00Z"
+    },
+    {
+      "_id": "t3",
+      "partyId": "p1",
+      "title": "Design Database Schema",
+      "description": "Model Users, Parties, and Tasks collections with embedded and referenced fields.",
+      "points": 100,
+      "status": "completed",
+      "createdBy": "u3",
+      "claimedBy": "u3",
+      "claimedAt": "2026-08-08T09:00:00Z",
+      "completedAt": "2026-08-13T21:15:00Z",
+      "dueDate": "2026-08-14T23:59:00Z",
+      "createdAt": "2026-08-01T09:15:00Z",
+      "updatedAt": "2026-08-13T21:15:00Z"
+    },
+    {
+      "_id": "t4",
+      "partyId": "p1",
+      "title": "Draft API Route Blueprint",
+      "description": "Document all 22 API endpoints with request/response JSON examples.",
+      "points": 100,
+      "status": "in progress",
+      "createdBy": "u4",
+      "claimedBy": "u4",
+      "claimedAt": "2026-08-12T10:00:00Z",
+      "completedAt": null,
+      "dueDate": "2026-08-17T10:00:00Z",
+      "createdAt": "2026-08-01T09:20:00Z",
+      "updatedAt": "2026-08-15T14:00:00Z"
+    },
+    {
+      "_id": "t5",
+      "partyId": "p1",
+      "title": "Write Accessibility Plan",
+      "description": "Document WCAG 2.1 AA compliance approach, ARIA labelling, and keyboard navigation.",
+      "points": 50,
+      "status": "in progress",
+      "createdBy": "u5",
+      "claimedBy": "u2",
+      "claimedAt": "2026-08-10T11:00:00Z",
+      "completedAt": null,
+      "dueDate": "2026-08-16T23:59:00Z",
+      "createdAt": "2026-08-01T09:25:00Z",
+      "updatedAt": "2026-08-15T19:00:00Z"
+    },
+    {
+      "_id": "t6",
+      "partyId": "p1",
+      "title": "Proofread Final Report",
+      "description": "Final pass over the full document before submission.",
+      "points": 25,
+      "status": "open",
+      "createdBy": "u1",
+      "claimedBy": null,
+      "claimedAt": null,
+      "completedAt": null,
+      "dueDate": "2026-08-17T09:00:00Z",
+      "createdAt": "2026-08-14T08:00:00Z",
+      "updatedAt": "2026-08-14T08:00:00Z"
+    },
+    {
+      "_id": "t7",
+      "partyId": "p2",
+      "title": "Take the bins out",
+      "description": "Weekly bin collection duty.",
+      "points": 10,
+      "status": "open",
+      "createdBy": "u2",
+      "claimedBy": null,
+      "claimedAt": null,
+      "completedAt": null,
+      "dueDate": "2026-08-17T10:00:00Z",
+      "createdAt": "2026-08-14T07:00:00Z",
+      "updatedAt": "2026-08-14T07:00:00Z"
+    },
+    {
+      "_id": "t8",
+      "partyId": "p2",
+      "title": "Clean shared kitchen",
+      "description": "Wipe counters, do dishes, take out recycling.",
+      "points": 25,
+      "status": "completed",
+      "createdBy": "u4",
+      "claimedBy": "u4",
+      "claimedAt": "2026-08-11T18:00:00Z",
+      "completedAt": "2026-08-11T19:30:00Z",
+      "dueDate": "2026-08-11T20:00:00Z",
+      "createdAt": "2026-08-10T09:00:00Z",
+      "updatedAt": "2026-08-11T19:30:00Z"
+    },
+    {
+      "_id": "t9",
+      "partyId": "p3",
+      "title": "Book the picnic venue",
+      "description": "Reserve a spot at the park for Saturday's picnic.",
+      "points": 10,
+      "status": "completed",
+      "createdBy": "u5",
+      "claimedBy": "u6",
+      "claimedAt": "2026-08-13T09:00:00Z",
+      "completedAt": "2026-08-13T15:00:00Z",
+      "dueDate": "2026-08-14T12:00:00Z",
+      "createdAt": "2026-08-12T09:00:00Z",
+      "updatedAt": "2026-08-13T15:00:00Z"
+    },
+    {
+      "_id": "t10",
+      "partyId": "p3",
+      "title": "Bring speaker and snacks",
+      "description": "Pack the portable speaker and snacks for the outing.",
+      "points": 10,
+      "status": "open",
+      "createdBy": "u6",
+      "claimedBy": null,
+      "claimedAt": null,
+      "completedAt": null,
+      "dueDate": "2026-08-17T08:00:00Z",
+      "createdAt": "2026-08-14T10:00:00Z",
+      "updatedAt": "2026-08-14T10:00:00Z"
+    }
+  ]
+}

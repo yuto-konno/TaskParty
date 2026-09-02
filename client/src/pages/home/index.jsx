@@ -1,14 +1,19 @@
 import { Button, Header, Heading, Input, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import mockData from "../../api/mockData.json";
 
 import AuthSection from "./_components/AuthSection";
 import "./styles.css";
 
 const Home = () => {
+  const navigate = useNavigate();
+
   const [activeSection, setActiveSection] = useState("signin");
   const [showSignInPassword, setShowSignInPassword] = useState(false);
   const [showSignUpPassword, setShowSignUpPassword] = useState(false);
+  const [signInError, setSignInError] = useState("");
 
   const [signInForm, setSignInForm] = useState({
     email: "",
