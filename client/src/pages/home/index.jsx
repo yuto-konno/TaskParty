@@ -1,5 +1,6 @@
 import { Button, Header, Heading, Input, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
+import { useState } from "react";
 
 import AuthSection from "./_components/AuthSection";
 import "./styles.css";
@@ -7,6 +8,7 @@ import "./styles.css";
 const Home = () => {
   usePageTitle("Sign in");
 
+  const [activeSection, setActiveSection] = useState("signin");
   return (
     <>
       <Header
@@ -38,7 +40,8 @@ const Home = () => {
               step="1"
               title="Sign in"
               description="Come back to your parties!"
-              isOpen
+              isOpen={activeSection === "signin"}
+              onToggle={() => setActiveSection("signin")}
             >
               <form className="auth_form">
                 <div className="auth_field">
@@ -109,7 +112,13 @@ const Home = () => {
               step="2"
               title="Create an account"
               description="Get your name on the list and start a party yourself."
-            />
+              isOpen={activeSection === "signup"}
+              onToggle={() => setActiveSection("signup")}
+            >
+              <div className="auth_signup_placeholder">
+                <Text>Create account form will go here.</Text>
+              </div>
+            </AuthSection>
           </div>
 
           <div className="auth_bottom_rule" aria-hidden="true" />
