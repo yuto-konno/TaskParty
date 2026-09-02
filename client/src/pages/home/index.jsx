@@ -13,6 +13,9 @@ const Home = () => {
   const [activeSection, setActiveSection] = useState("signin");
   const [showSignInPassword, setShowSignInPassword] = useState(false);
   const [showSignUpPassword, setShowSignUpPassword] = useState(false);
+
+  const [users, setUsers] = useState(mockData.users);
+
   const [signInError, setSignInError] = useState("");
 
   const [signInForm, setSignInForm] = useState({
@@ -40,7 +43,7 @@ const Home = () => {
 
     const normalizedEmail = signInForm.email.trim().toLowerCase();
 
-    const matchedUser = mockData.users.find(
+    const matchedUser = users.find(
       (user) => user.email.toLowerCase() === normalizedEmail,
     );
 
