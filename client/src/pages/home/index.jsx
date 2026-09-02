@@ -1,11 +1,4 @@
-import {
-  Button,
-  Header,
-  Heading,
-  Input,
-  Link,
-  Text,
-} from "../../components";
+import { Button, Header, Heading, Input, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
 import AuthSection from "./_components/AuthSection";
@@ -17,113 +10,109 @@ const Home = () => {
   return (
     <>
       <Header
-        logoHref='/home'
-        rightSlot={
-          <Link href='/accessibility'>
-            Accessibility options
-          </Link>
-        }
+        logoHref="/home"
+        rightSlot={<Link href="/accessibility">Accessibility options</Link>}
       />
 
-      <main className='auth_page'>
-        <div className='auth_content'>
-          <section className='auth_hero' aria-labelledby='auth-main-title'>
+      <main className="auth_page">
+        <div className="auth_content">
+          <section className="auth_hero" aria-labelledby="auth-main-title">
             <Heading
-              as='h1'
-              size='xl'
-              id='auth-main-title'
-              className='auth_title'
+              as="h1"
+              size="xl"
+              id="auth-main-title"
+              className="auth_title"
             >
               Everything is better with a{" "}
-              <span className='auth_title_accent'>party</span>.
+              <span className="auth_title_accent">party</span>.
             </Heading>
 
-            <Text size='lg' variant='muted' className='auth_subtitle'>
+            <Text size="lg" variant="muted" className="auth_subtitle">
               Share a task list with your peers to earn XP to level up and get
               the rewards together.
             </Text>
           </section>
 
-          <div className='auth_sections'>
+          <div className="auth_sections">
             <AuthSection
-              step='1'
-              title='Sign in'
-              description='Come back to your parties!'
+              step="1"
+              title="Sign in"
+              description="Come back to your parties!"
               isOpen
             >
-              <form className='auth_form'>
-                <div className='auth_field'>
-                  <label htmlFor='signin-email' className='auth_label'>
+              <form className="auth_form">
+                <div className="auth_field">
+                  <label htmlFor="signin-email" className="auth_label">
                     Email address
                   </label>
 
-                  <Text size='sm' variant='muted'>
+                  <Text size="sm" variant="muted">
                     Knock! Knock! Who are you?
                   </Text>
 
                   <Input
-                    id='signin-email'
-                    name='email'
-                    type='email'
-                    defaultValue='lukas@flinders.edu'
-                    error='Unknown email'
+                    id="signin-email"
+                    name="email"
+                    type="email"
+                    defaultValue="lukas@flinders.edu"
+                    error="Unknown email"
                   />
 
-                  <div className='auth_error' role='alert'>
-                    <span className='auth_error_icon' aria-hidden='true'>
+                  <div className="auth_error" role="alert">
+                    <span className="auth_error_icon" aria-hidden="true">
                       !
                     </span>
 
-                    <Text size='sm' variant='error' bold>
+                    <Text size="sm" variant="error" bold>
                       We don't recognise this address. Check again, or create an
                       account instead.
                     </Text>
                   </div>
                 </div>
 
-                <div className='auth_field'>
-                  <label htmlFor='signin-password' className='auth_label'>
+                <div className="auth_field">
+                  <label htmlFor="signin-password" className="auth_label">
                     Password
                   </label>
 
-                  <Text size='sm' variant='muted'>
+                  <Text size="sm" variant="muted">
                     At least 12 characters.
                   </Text>
 
                   <Input
-                    id='signin-password'
-                    name='password'
-                    type='password'
-                    defaultValue='password123456'
+                    id="signin-password"
+                    name="password"
+                    type="password"
+                    defaultValue="password123456"
                   />
 
                   <Button
-                    type='button'
-                    variant='secondary'
-                    className='auth_show_password'
+                    type="button"
+                    variant="secondary"
+                    className="auth_show_password"
                   >
                     Show password
                   </Button>
                 </div>
 
-                <div className='auth_actions'>
-                  <Button type='button' size='lg' className='auth_submit'>
+                <div className="auth_actions">
+                  <Button type="button" size="lg" className="auth_submit">
                     Sign in
                   </Button>
 
-                  <Link href='#'>Forgot your password?</Link>
+                  <Link href="#">Forgot your password?</Link>
                 </div>
               </form>
             </AuthSection>
 
             <AuthSection
-              step='2'
-              title='Create an account'
-              description='Get your name on the list and start a party yourself.'
+              step="2"
+              title="Create an account"
+              description="Get your name on the list and start a party yourself."
             />
           </div>
 
-          <div className='auth_bottom_rule' aria-hidden='true' />
+          <div className="auth_bottom_rule" aria-hidden="true" />
         </div>
       </main>
     </>

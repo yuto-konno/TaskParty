@@ -6,6 +6,7 @@ const AuthSection = ({
   title,
   description,
   isOpen = false,
+  onToggle,
   children,
 }) => {
   return (
@@ -13,38 +14,39 @@ const AuthSection = ({
       className={`auth_section ${isOpen ? "auth_section_open" : ""}`}
       aria-labelledby={`auth-section-${step}`}
     >
-      <div className='auth_section_header'>
-        <div className='auth_step' aria-hidden='true'>
+      <div className="auth_section_header">
+        <div className="auth_step" aria-hidden="true">
           {step}
         </div>
 
-        <div className='auth_section_intro'>
+        <div className="auth_section_intro">
           <Heading
-            as='h2'
-            size='md'
+            as="h2"
+            size="md"
             id={`auth-section-${step}`}
-            className='auth_section_title'
+            className="auth_section_title"
           >
             {title}
           </Heading>
 
-          <Text size='sm' variant='muted'>
+          <Text size="sm" variant="muted">
             {description}
           </Text>
         </div>
 
         <IconButton
-          variant='outlined'
-          size='lg'
+          variant="outlined"
+          size="lg"
           aria-label={isOpen ? `Collapse ${title}` : `Expand ${title}`}
           aria-expanded={isOpen}
+          onClick={onToggle}
         >
-          <Icon name={isOpen ? "minus" : "plus"} size='lg' />
+          <Icon name={isOpen ? "minus" : "plus"} size="lg" />
         </IconButton>
       </div>
 
       {isOpen && children && (
-        <div className='auth_section_body'>{children}</div>
+        <div className="auth_section_body">{children}</div>
       )}
     </section>
   );
@@ -55,6 +57,7 @@ AuthSection.propTypes = {
   title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   isOpen: PropTypes.bool,
+  onToggle: PropTypes.func,
   children: PropTypes.node,
 };
 

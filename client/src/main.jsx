@@ -19,39 +19,39 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     >
       <ContrastProvider>
         <Routes>
-          <Route path='/demo' element={<App />} />
+          <Route path="/demo" element={<App />} />
 
-          <Route path='home'>
+          <Route path="home">
             <Route index element={<Home />} />
           </Route>
 
-          <Route path='/archive' element={<div>Archive (coming soon)</div>} />
+          <Route path="/archive" element={<div>Archive (coming soon)</div>} />
 
-          <Route path='party'>
+          <Route path="party">
             <Route index element={<YourParties />} />
             <Route
-              path='create'
+              path="create"
               element={<div>Create a party (coming soon)</div>}
             />
-            <Route path='detail/:partyId' element={<PartyDetail />} />
+            <Route path="detail/:partyId" element={<PartyDetail />} />
             <Route
-              path='detail/:partyId/member'
+              path="detail/:partyId/member"
               element={<div>Member (coming soon)</div>}
             />
             <Route
-              path='detail/:partyId/setting'
+              path="detail/:partyId/setting"
               element={<div>Party Settings (coming soon)</div>}
             />
           </Route>
 
-          <Route path='/manual' element={<div>Manual (coming soon)</div>} />
+          <Route path="/manual" element={<div>Manual (coming soon)</div>} />
           <Route
-            path='/accessibility'
+            path="/accessibility"
             element={<div>Accessibility Settings (coming soon)</div>}
           />
 
           {/* 404 */}
-          <Route path='*' element={<Navigate to='/demo' replace />} />
+          <Route path="*" element={<Navigate to="/demo" replace />} />
         </Routes>
       </ContrastProvider>
     </BrowserRouter>
