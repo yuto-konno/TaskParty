@@ -9,6 +9,7 @@ const Home = () => {
   usePageTitle("Sign in");
 
   const [activeSection, setActiveSection] = useState("signin");
+  const [showSignInPassword, setShowSignInPassword] = useState(false);
   return (
     <>
       <Header
@@ -85,7 +86,7 @@ const Home = () => {
                   <Input
                     id="signin-password"
                     name="password"
-                    type="password"
+                    type={showSignInPassword ? "text" : "password"}
                     defaultValue="password123456"
                   />
 
@@ -93,8 +94,10 @@ const Home = () => {
                     type="button"
                     variant="secondary"
                     className="auth_show_password"
+                    aria-pressed={showSignInPassword}
+                    onClick={() => setShowSignInPassword(!showSignInPassword)}
                   >
-                    Show password
+                    {showSignInPassword ? "Hide password" : "Show password"}
                   </Button>
                 </div>
 
