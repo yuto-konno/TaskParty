@@ -28,6 +28,11 @@ const Home = () => {
     password: "",
   });
 
+  const [signUpErrors, setSignUpErrors] = useState({
+    email: "",
+    password: "",
+  });
+
   const handleSignInChange = (event) => {
     const { name, value } = event.target;
 
@@ -68,6 +73,55 @@ const Home = () => {
       ...currentForm,
       [name]: value,
     }));
+
+    setSignUpErrors((currentErrors) => ({
+      ...currentErrors,
+      [name]: "",
+    }));
+  };
+
+  const handleSignUpSubmit = (event) => {
+    event.preventDefault();
+
+    const normalizedEmail = signUpForm.email.trim().toLowerCase();
+
+    const newErrors = {
+      email: "",
+      password: "",
+    };
+
+    const emailAlreadyExists = users.some(
+      (user) => user.email.toLowerCase() === normalizedEmail,
+    );
+
+    if (emailAlreadyExists) {
+      newErrors.email = "This email is already registered.";
+    }
+
+    if (signUpForm.password.length < 12) {
+      newErrors.password = "Password must contain at least 12 characters.";
+    }
+
+    if (newErrors.email || newErrors.password) {
+      setSignUpErrors(newErrors);
+      return;
+    }
+
+    const newUser = {
+      _id: `local-${Date.now()}`,
+      displayName: normalizedEmail.split("@")[0],
+      email: normalizedEmail,
+      password: signUpForm.password,
+    };
+
+    setUsers((currentUsers) => [...currentUsers, newUser]);
+
+    setSignUpErrors({
+      email: "",
+      password: "",
+    });
+
+    navigate("/party");
   };
 
   usePageTitle(activeSection === "signin" ? "Sign in" : "Sign up");
@@ -204,7 +258,7 @@ const Home = () => {
               isOpen={activeSection === "signup"}
               onToggle={() => setActiveSection("signup")}
             >
-              <form className="auth_form">
+              <form className="auth_form" onSubmit={handleSignUpSubmit}>
                 <div className="auth_field">
                   <label htmlFor="signup-email" className="auth_label">
                     Email address
@@ -220,7 +274,20 @@ const Home = () => {
                     type="email"
                     value={signUpForm.email}
                     onChange={handleSignUpChange}
+                    error={signUpErrors.email || undefined}
                   />
+
+                  {signUpErrors.email && (
+                    <div className="auth_error" role="alert">
+                      <span className="auth_error_icon" aria-hidden="true">
+                        !
+                      </span>
+
+                      <Text size="sm" variant="error" bold>
+                        {signUpErrors.email}
+                      </Text>
+                    </div>
+                  )}
                 </div>
 
                 <div className="auth_field">
@@ -238,7 +305,20 @@ const Home = () => {
                     type={showSignUpPassword ? "text" : "password"}
                     value={signUpForm.password}
                     onChange={handleSignUpChange}
+                    error={signUpErrors.password || undefined}
                   />
+
+                  {signUpErrors.password && (
+                    <div className="auth_error" role="alert">
+                      <span className="auth_error_icon" aria-hidden="true">
+                        !
+                      </span>
+
+                      <Text size="sm" variant="error" bold>
+                        {signUpErrors.password}
+                      </Text>
+                    </div>
+                  )}
 
                   <Button
                     type="button"
@@ -252,7 +332,7 @@ const Home = () => {
                 </div>
 
                 <div className="auth_actions">
-                  <Button type="button" size="lg" className="auth_submit">
+                  <Button type="submit" size="lg" className="auth_submit">
                     Create an account
                   </Button>
                 </div>
