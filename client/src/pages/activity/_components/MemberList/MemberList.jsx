@@ -6,7 +6,6 @@ const MemberList = () => {
   const partyData = useOutletContext();
   const { party } = partyData;
   const { member } = useOutletContext().party;
-
   function handlePromote(person) {
     console.log("promote member", person._id);
   }

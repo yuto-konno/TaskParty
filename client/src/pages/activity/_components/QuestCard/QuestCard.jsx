@@ -8,7 +8,14 @@ const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
     quest.status == "completed" ? true : false,
   );
   const [menuOpen, setMenuOpen] = useState(false);
-
+  function handleCheck() {
+    if (isChecked) {
+      //call PUT api/parties/task/{taskId}
+      setCheck(false);
+    } else if (!isChecked) {
+      setCheck(true);
+    }
+  }
   let assingedStatusMessage;
   switch (quest.assignedTo) {
     case userData.id:
@@ -31,7 +38,7 @@ const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
         <Checkbox
           label={quest.title}
           checked={isChecked}
-          onChange={() => setCheck(!isChecked)}
+          onChange={handleCheck}
           className={isChecked ? `qc_title qc_crossout` : `qc_title`}
         ></Checkbox>
         <KebabMenu

@@ -58,14 +58,6 @@
         "isCurrentUser": false
       }
     ],
-    "inviteCode": {
-      "value": "HRJ • 4KM • 92T",
-      "expiresLabel": "12 August"
-    },
-    "archiving": {
-      "archiveAtLevel": 10,
-      "archiveOnLabel": "4 March next year"
-    },
     "createdAt": "2026-08-16",
     "currentUserId": "userid_1",
     "levelInfo": {

@@ -1,9 +1,9 @@
 import { Text, Button } from "../../../../components";
 import "./InviteMenu.css";
 import PartyControl from "../PartyControl/PartyControl.jsx";
+import mockData from "./mockData.json"; // From api/parties/join/checkCode
 const InviteMenu = () => {
-  const inviteCode = "HRJ4KM92T";
-  const formattedCode = inviteCode.match(/.{1,3}/g);
+  const formattedCode = mockData.inviteCode.match(/.{1,3}/g);
   const handleCopyCode = () => {
     navigator.clipboard.writeText(inviteCode);
   };
