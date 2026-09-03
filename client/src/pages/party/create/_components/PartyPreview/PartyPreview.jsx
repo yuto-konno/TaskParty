@@ -7,7 +7,7 @@ const PartyPreview = ({ partyName, nextReward }) => {
   const hasPartyName = trimmedPartyName.length > 0;
   const hasNextReward = Boolean(nextReward?.reward?.trim());
 
-  const displayName = hasPartyName ? trimmedPartyName : "Your party name";
+  const displayName = hasPartyName ? trimmedPartyName : "Party Name";
   const nextRewardLevel = nextReward?.level ?? 2;
   const nextRewardText = hasNextReward
     ? nextReward.reward

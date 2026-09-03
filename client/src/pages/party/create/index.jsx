@@ -151,7 +151,7 @@ const CreateParty = () => {
                     type="text"
                     value={partyName}
                     maxLength={80}
-                    placeholder="Flat 20.01 - The Switch"
+                    placeholder="Party Name"
                     error={partyNameError}
                     aria-describedby={
                       partyNameError
@@ -278,8 +278,7 @@ const CreateParty = () => {
                 <Text variant="muted" className="cp_endNoticeText">
                   A party archives itself when it reaches{" "}
                   <strong>level 10</strong>, or <strong>one year</strong> after
-                  it was created—whichever comes first. Everyone can still read
-                  the completed quests.
+                  it was created - whichever comes first. Everyone can still read the completed quests.
                 </Text>
               </section>
             </div>
