@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { Header, Heading, Link, Text } from "../../components";
@@ -6,7 +7,7 @@ import { usePageTitle } from "../../hooks/usePageTitle";
 import DueTaskCard from "./_components/DueTaskCard";
 import PartyActionCard from "./_components/PartyActionCard";
 import PartyCard from "./_components/PartyCard";
-import mockData from "../home/mockData.json";
+import mockData from "./mockData.json";
 import "./styles.css";
 
 const CURRENT_USER_ID = "u3";
@@ -70,16 +71,57 @@ const getDateKey = (dateString) => {
   return new Date(dateString).toISOString().slice(0, 10);
 };
 
+const playCompletionCue = (volume = 70) => {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    return;
+  }
+
+  const audioContext = new AudioContextClass();
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  const now = audioContext.currentTime;
+  const normalisedVolume = Math.max(0, Math.min(100, volume)) / 100;
+
+  oscillator.type = "sine";
+
+  oscillator.frequency.setValueAtTime(660, now);
+  oscillator.frequency.exponentialRampToValueAtTime(880, now + 0.2);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(
+    Math.max(0.01, normalisedVolume * 0.15),
+    now + 0.02,
+  );
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start(now);
+  oscillator.stop(now + 0.25);
+
+  oscillator.addEventListener("ended", () => {
+    audioContext.close();
+  });
+};
+
 const YourParties = () => {
   usePageTitle("Your parties");
 
   const navigate = useNavigate();
 
+  const [parties, setParties] = useState(mockData.parties);
+  const [tasks, setTasks] = useState(mockData.tasks);
+  const [completionMessage, setCompletionMessage] = useState("");
+
   const currentUser = mockData.users.find(
     (user) => user._id === CURRENT_USER_ID,
   );
 
-  const activeParties = mockData.parties.filter(
+  const activeParties = parties.filter(
     (party) =>
       !party.isArchived &&
       party.members.some((member) => member.userId === CURRENT_USER_ID),
@@ -87,11 +129,10 @@ const YourParties = () => {
 
   const activePartyIds = new Set(activeParties.map((party) => party._id));
 
-  const dueTodayTasks = mockData.tasks
+  const dueTodayTasks = tasks
     .filter(
       (task) =>
         activePartyIds.has(task.partyId) &&
-        task.status !== "completed" &&
         task.claimedBy === CURRENT_USER_ID &&
         getDateKey(task.dueDate) === MOCK_TODAY,
     )
@@ -102,9 +143,11 @@ const YourParties = () => {
 
       return {
         id: task._id,
+        partyId: task.partyId,
         title: task.title,
         partyName: party?.name ?? "Unknown party",
         points: task.points,
+        isCompleted: task.status === "completed",
       };
     });
 
@@ -133,9 +176,7 @@ const YourParties = () => {
   ];
 
   const partyCards = activeParties.map((party) => {
-    const partyTasks = mockData.tasks.filter(
-      (task) => task.partyId === party._id,
-    );
+    const partyTasks = tasks.filter((task) => task.partyId === party._id);
 
     const activeTasks = partyTasks.filter(
       (task) => task.status !== "completed",
@@ -169,6 +210,7 @@ const YourParties = () => {
       id: party._id,
       name: party.name,
       currentLevel,
+      xpTotal: party.xpTotal,
       openQuestCount: activeTasks.length,
       yourQuestCount: yourTasks.length,
       nextDueLabel: getNextDueLabel(activeTasks),
@@ -181,6 +223,72 @@ const YourParties = () => {
     (total, party) => total + party.yourQuestCount,
     0,
   );
+
+  const handleCompleteTask = (taskId) => {
+    const taskToComplete = tasks.find((task) => task._id === taskId);
+
+    if (
+      !taskToComplete ||
+      taskToComplete.status === "completed" ||
+      taskToComplete.claimedBy !== CURRENT_USER_ID
+    ) {
+      return;
+    }
+
+    const completedAt = new Date().toISOString();
+
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task._id === taskId
+          ? {
+              ...task,
+              status: "completed",
+              completedAt,
+              updatedAt: completedAt,
+            }
+          : task,
+      ),
+    );
+
+    setParties((currentParties) =>
+      currentParties.map((party) => {
+        if (party._id !== taskToComplete.partyId) {
+          return party;
+        }
+
+        return {
+          ...party,
+          xpTotal: party.xpTotal + taskToComplete.points,
+          updatedAt: completedAt,
+
+          members: party.members.map((member) =>
+            member.userId === CURRENT_USER_ID
+              ? {
+                  ...member,
+                  xpContributed: member.xpContributed + taskToComplete.points,
+                }
+              : member,
+          ),
+        };
+      }),
+    );
+
+    const completedParty = parties.find(
+      (party) => party._id === taskToComplete.partyId,
+    );
+
+    setCompletionMessage(
+      `${taskToComplete.title} completed. ${
+        completedParty?.name ?? "Party"
+      } gained ${taskToComplete.points} XP.`,
+    );
+
+    const soundPreferences = currentUser?.accessibilityPreferences?.sound;
+
+    if (soundPreferences?.enabled && soundPreferences?.questCompleted) {
+      playCompletionCue(soundPreferences.volume);
+    }
+  };
 
   return (
     <>
@@ -215,6 +323,7 @@ const YourParties = () => {
                 key={party.id}
                 name={party.name}
                 currentLevel={party.currentLevel}
+                xpTotal={party.xpTotal}
                 openQuestCount={party.openQuestCount}
                 yourQuestCount={party.yourQuestCount}
                 nextDueLabel={party.nextDueLabel}
@@ -256,12 +365,24 @@ const YourParties = () => {
                     title={task.title}
                     partyName={task.partyName}
                     points={task.points}
+                    isCompleted={task.isCompleted}
+                    onComplete={() => handleCompleteTask(task.id)}
                   />
                 ))
               ) : (
                 <Text variant="muted">No quests are due today.</Text>
               )}
             </div>
+            {completionMessage && (
+              <Text
+                className="yp_completion_message"
+                variant="success"
+                role="status"
+                aria-live="polite"
+              >
+                {completionMessage}
+              </Text>
+            )}
           </section>
         </section>
       </main>

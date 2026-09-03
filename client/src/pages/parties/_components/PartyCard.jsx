@@ -1,10 +1,11 @@
 import PropTypes from "prop-types";
 
-import { Avatar, Badge, Heading, Text } from "../../../components";
+import { Avatar, Badge, Heading, ProgressBar, Text } from "../../../components";
 
 const PartyCard = ({
   name,
   currentLevel,
+  xpTotal,
   openQuestCount,
   yourQuestCount,
   nextDueLabel,
@@ -39,7 +40,24 @@ const PartyCard = ({
           Next due <strong>{nextDueLabel}</strong>
         </Text>
       </div>
-
+      <div className="yp_party_progress">
+        {nextLevel ? (
+          <>
+            <ProgressBar
+              value={xpTotal}
+              max={nextLevel.xpRequired}
+              variant="xp"
+              showLabels
+              minLabel={`${xpTotal} XP`}
+              maxLabel={`${nextLevel.xpRequired} XP`}
+            />
+          </>
+        ) : (
+          <Text size="xs" variant="muted">
+            {xpTotal} total XP · maximum configured level reached
+          </Text>
+        )}
+      </div>
       <div className="yp_party_reward">
         {nextLevel ? (
           <>
@@ -86,6 +104,7 @@ const PartyCard = ({
 PartyCard.propTypes = {
   name: PropTypes.string.isRequired,
   currentLevel: PropTypes.number.isRequired,
+  xpTotal: PropTypes.number.isRequired,
   openQuestCount: PropTypes.number.isRequired,
   yourQuestCount: PropTypes.number.isRequired,
   nextDueLabel: PropTypes.string.isRequired,

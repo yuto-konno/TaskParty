@@ -2,14 +2,18 @@ import PropTypes from "prop-types";
 
 import { Badge, Checkbox, Heading, Text } from "../../../components";
 
-const DueTaskCard = ({ title, partyName, points }) => {
+const DueTaskCard = ({ title, partyName, points, isCompleted, onComplete }) => {
   return (
-    <article className="yp_due_task">
+    <article
+      className={`yp_due_task ${isCompleted ? "yp_due_task_completed" : ""}`}
+    >
       <Checkbox
-        checked={false}
-        readOnly
+        checked={isCompleted}
+        disabled={isCompleted}
+        variant={isCompleted ? "completed" : "default"}
         label={`Complete ${title} quest`}
         className="yp_due_checkbox"
+        onChange={onComplete}
       />
 
       <div className="yp_due_task_content">
@@ -22,8 +26,8 @@ const DueTaskCard = ({ title, partyName, points }) => {
             {partyName}
           </Text>
 
-          <Text as="span" size="sm" variant="muted">
-            Claimed by you
+          <Text as="span" size="sm" variant={isCompleted ? "success" : "muted"}>
+            {isCompleted ? "Completed" : "Claimed by you"}
           </Text>
 
           <Badge variant="xp" size="sm">
@@ -39,6 +43,8 @@ DueTaskCard.propTypes = {
   title: PropTypes.string.isRequired,
   partyName: PropTypes.string.isRequired,
   points: PropTypes.number.isRequired,
+  isCompleted: PropTypes.bool.isRequired,
+  onComplete: PropTypes.func.isRequired,
 };
 
 export default DueTaskCard;

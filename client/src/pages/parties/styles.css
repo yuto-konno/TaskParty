@@ -79,6 +79,10 @@
   color: var(--color-text);
 }
 
+.yp_party_progress {
+  margin-top: 14px;
+}
+
 /* ============================================================
    Reward
    ============================================================ */
@@ -241,6 +245,18 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 18px;
+}
+
+.yp_due_task_completed {
+  opacity: 0.8;
+}
+
+.yp_due_task_completed .yp_due_task_title {
+  text-decoration: line-through;
+}
+
+.yp_completion_message {
+  margin-top: 16px;
 }
 
 /* ============================================================
