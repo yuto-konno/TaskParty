@@ -3,9 +3,15 @@ import { Badge, Heading, Text } from "../../../../../components";
 import "./styles.css";
 
 const PartyPreview = ({ partyName, nextReward }) => {
-  const displayName = partyName.trim() || "Your party";
+  const trimmedPartyName = partyName.trim();
+  const hasPartyName = trimmedPartyName.length > 0;
+  const hasNextReward = Boolean(nextReward?.reward?.trim());
+
+  const displayName = hasPartyName ? trimmedPartyName : "Your party name";
   const nextRewardLevel = nextReward?.level ?? 2;
-  const nextRewardText = nextReward?.reward || "No reward set yet";
+  const nextRewardText = hasNextReward
+    ? nextReward.reward
+    : "No reward set yet";
 
   return (
     <section
@@ -21,7 +27,9 @@ const PartyPreview = ({ partyName, nextReward }) => {
           as="h2"
           size="md"
           id="create-party-preview-title"
-          className="cp_previewTitle"
+          className={`cp_previewTitle${
+            hasPartyName ? "" : " cp_previewTitleEmpty"
+          }`}
         >
           {displayName}
         </Heading>
@@ -46,7 +54,14 @@ const PartyPreview = ({ partyName, nextReward }) => {
           Next reward · Level {nextRewardLevel}
         </Text>
 
-        <Text as="p" size="sm" bold className="cp_previewRewardText">
+        <Text
+          as="p"
+          size="sm"
+          bold
+          className={`cp_previewRewardText${
+            hasNextReward ? "" : " cp_previewRewardTextEmpty"
+          }`}
+        >
           {nextRewardText}
         </Text>
       </div>

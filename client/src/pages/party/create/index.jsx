@@ -32,7 +32,7 @@ const CreateParty = () => {
 
   const navigate = useNavigate();
 
-  const [partyName, setPartyName] = useState("Flat 20.01 - The Switch");
+  const [partyName, setPartyName] = useState("");
   const [partyType, setPartyType] = useState(DEFAULT_PARTY_TYPE);
   const [rewards, setRewards] = useState(() =>
     createRewardRows(DEFAULT_PARTY_TYPE),
@@ -56,9 +56,15 @@ const CreateParty = () => {
 
   const handlePartyTypeChange = (event) => {
     const selectedType = event.target.value;
+    const suggestedRewards = createRewardRows(selectedType);
 
     setPartyType(selectedType);
-    setRewards(createRewardRows(selectedType));
+    setRewards((currentRewards) =>
+      currentRewards.map((currentReward, index) => ({
+        ...currentReward,
+        placeholder: suggestedRewards[index].placeholder,
+      })),
+    );
   };
 
   const handleRewardChange = (level, value) => {
@@ -145,6 +151,7 @@ const CreateParty = () => {
                     type="text"
                     value={partyName}
                     maxLength={80}
+                    placeholder="Flat 20.01 - The Switch"
                     error={partyNameError}
                     aria-describedby={
                       partyNameError
@@ -224,6 +231,7 @@ const CreateParty = () => {
                         level={reward.level}
                         xpRequired={reward.xpRequired}
                         value={reward.reward}
+                        placeholder={reward.placeholder}
                         onChange={handleRewardChange}
                       />
                     ))}
@@ -236,6 +244,7 @@ const CreateParty = () => {
                         level={reward.level}
                         xpRequired={reward.xpRequired}
                         value={reward.reward}
+                        placeholder={reward.placeholder}
                         onChange={handleRewardChange}
                       />
                     ))}

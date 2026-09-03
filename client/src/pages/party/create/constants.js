@@ -66,18 +66,14 @@ const REWARD_SUGGESTIONS = {
   ],
 };
 
-/*
- * Screen 3 specifies fixed Levels 2–10 and XP values. Existing mock parties
- * contain legacy or partial reward ladders, so these creation defaults remain
- * local until the Assessment 2.2 party API is implemented.
- */
 export const createRewardRows = (partyType = DEFAULT_PARTY_TYPE) => {
   const suggestions =
     REWARD_SUGGESTIONS[partyType] ?? REWARD_SUGGESTIONS[DEFAULT_PARTY_TYPE];
 
   return REWARD_LEVELS.map((rewardLevel, index) => ({
     ...rewardLevel,
-    reward: suggestions[index] ?? "",
+    reward: "",
+    placeholder: suggestions[index] || "Add a reward (optional)",
   }));
 };
 
