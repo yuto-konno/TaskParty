@@ -31,7 +31,7 @@ const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
     month: "short",
   });
   return (
-    <li className={menuOpen ? "qc_list qc_list_menu_open" : "qc_list"}>
+    <li className="qc_list qc_list_menu_open">
       <div className="qc_top">
         <Checkbox
           label={quest.title}
@@ -39,7 +39,11 @@ const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
           onChange={handleCheck}
           className={isChecked ? `qc_title qc_crossout` : `qc_title`}
         ></Checkbox>
-        <Button variant="secondary" className="qc_delete_btn">
+        <Button
+          variant="secondary"
+          className="qc_delete_btn"
+          onClick={() => onDelete(quest)}
+        >
           X
         </Button>
       </div>

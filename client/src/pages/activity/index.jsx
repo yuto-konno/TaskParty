@@ -16,11 +16,11 @@ const ActivityLayout = () => {
   useEffect(() => {
     setData(mockData);
     setLoading(false);
-  }, [data]);
+  }, []);
   return (
     <>
       <Header navItems={NAV_ITEMS} userInitials="LT" />
-      {loading ? <p>Loading...</p> : <Outlet context={data} />}
+      {loading ? <p>Loading...</p> : <Outlet context={[data, setData]} />}
     </>
   );
 };

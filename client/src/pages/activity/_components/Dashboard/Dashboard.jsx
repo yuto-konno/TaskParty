@@ -3,42 +3,45 @@ import { Text, Button } from "../../../../components";
 import { useState } from "react";
 import QuestCard from "../QuestCard/QuestCard";
 
-const Dashboard = ({ partyData }) => {
-  const { party, questsSummary, quests, userData } = partyData;
-  const [selectedQuests, useSelectedQuests] = useState({
-    content: quests,
-    type: "all",
-  });
-  function handleClick(questType) {
+const Dashboard = ({ partyData, setPartyData }) => {
+  const { party, quests, userData } = partyData;
+  const [selectedType, setSelectedType] = useState("all");
+
+  function filterQuests(questType) {
     if (questType == "done") {
-      useSelectedQuests({
-        content: quests.filter((quest) => quest.status == "completed"),
-        type: "done",
-      });
+      return quests.filter((quest) => quest.status == "completed");
     } else if (questType === "mine") {
-      useSelectedQuests({
-        content: quests.filter((quest) => quest.assignedTo == userData.id),
-        type: "mine",
-      });
+      return quests.filter((quest) => quest.assignedTo == userData.id);
     } else if (questType == "unclaimed") {
-      useSelectedQuests({
-        content: quests.filter((quest) => quest.assignedTo == null),
-        type: "unclaimed",
-      });
-    } else {
-      useSelectedQuests({
-        content: quests,
-        type: "all",
-      });
+      return quests.filter((quest) => quest.assignedTo == null);
     }
+    return quests;
+  }
+
+  const questsSummary = {
+    all: quests.length,
+    mine: filterQuests("mine").length,
+    unclaimed: filterQuests("unclaimed").length,
+    done: filterQuests("done").length,
+  };
+  const visibleQuests = filterQuests(selectedType);
+
+  function handleClick(questType) {
+    setSelectedType(questType);
   }
   function handleEditQuest(quest) {
     // TODO: open the quest edit flow
     console.log("edit quest", quest._id);
   }
   function handleDeleteQuest(quest) {
-    // TODO: call the delete-quest API and refresh the list
-    console.log("delete quest", quest._id);
+    // call DELETE api/parties/task/{taskId}
+    setPartyData((prev) => {
+      const newQuests = prev.quests.filter((q) => q._id !== quest._id);
+      return {
+        ...prev,
+        quests: newQuests,
+      };
+    });
   }
   const date = new Date(party.createdAt);
   const formattedDate = date.toLocaleDateString("en-GB", {
@@ -58,9 +61,7 @@ const Dashboard = ({ partyData }) => {
           {Object.entries(questsSummary).map(([questType, count], index) => {
             return (
               <Button
-                variant={
-                  selectedQuests.type == questType ? "primary" : "secondary"
-                }
+                variant={selectedType == questType ? "primary" : "secondary"}
                 key={index}
                 onClick={() => handleClick(questType)}
               >
@@ -72,7 +73,7 @@ const Dashboard = ({ partyData }) => {
         <Button className="dsb_new_quest">+ New Quest</Button>
       </nav>
       <ul className="dsb_ul">
-        {selectedQuests.content.map((quest) => (
+        {visibleQuests.map((quest) => (
           <QuestCard
             key={quest._id}
             quest={quest}

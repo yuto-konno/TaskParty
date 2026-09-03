@@ -2,11 +2,21 @@ import { useOutletContext } from "react-router-dom";
 import { Avatar, Text, Badge, Button } from "../../../../components";
 import "./MemberList.css";
 const MemberList = () => {
-  const partyData = useOutletContext();
-  const { party } = partyData;
-  const { member } = useOutletContext().party;
+  const [data, setData] = useOutletContext();
+  const { party } = data;
+  const { member } = party;
   function handleRemove(person) {
-    console.log("remove member", person._id);
+    setData((prev) => {
+      const newMember = prev.party.member.filter((m) => m._id !== person._id);
+      return {
+        ...prev,
+        party: {
+          ...prev.party,
+          member: newMember,
+          memberCount: newMember.length,
+        },
+      };
+    });
   }
 
   return (
@@ -20,7 +30,7 @@ const MemberList = () => {
         </Text>
       </div>
       <ul className="mbr_ul">
-        {member.map((person) => {
+        {member.map((person, index) => {
           return (
             <div className="mbr_card" key={person._id}>
               <div className="mbr_list_left">
@@ -42,7 +52,7 @@ const MemberList = () => {
                 )}
                 {!person.isCurrentUser && (
                   <Button
-                    onClick={handleRemove}
+                    onClick={() => handleRemove(person, index)}
                     variant="secondary"
                     className="mbr_delete_btn"
                   >
