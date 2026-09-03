@@ -1,0 +1,214 @@
+.cp_main {
+  width: min(calc(100% - 64px), 1320px);
+  padding: 40px 0 56px;
+  margin: 0 auto;
+}
+
+.cp_pageIntro {
+  margin-bottom: 38px;
+}
+
+.cp_titleAccent {
+  color: var(--color-accent);
+}
+
+.cp_subtitle {
+  margin-top: 10px;
+}
+
+.cp_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 852px) minmax(320px, 420px);
+  align-items: start;
+  gap: 48px;
+}
+
+.cp_formColumn {
+  min-width: 0;
+}
+
+.cp_detailsPanel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  padding: 24px;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cp_fieldGroup {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.cp_fieldLabel {
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cp_fieldHint {
+  margin-top: 6px;
+}
+
+.cp_partyNameInput {
+  margin-top: 12px;
+}
+
+.cp_fieldError {
+  margin-top: 6px;
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.cp_partyTypeSelect .select_control {
+  margin-top: 6px;
+}
+
+.cp_rewardsSection {
+  margin-top: 26px;
+}
+
+.cp_rewardsHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cp_rewardHelpLink {
+  flex-shrink: 0;
+}
+
+.cp_rewardsDescription {
+  max-width: 720px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.cp_rewardHelp {
+  padding: 14px 16px;
+  margin-top: 16px;
+  background-color: var(--color-bg-card-alt);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.cp_rewardColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.cp_rewardColumn {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cp_totalPanel {
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  background-color: var(--color-bg-card);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cp_endNotice {
+  padding: 18px;
+  margin-top: 24px;
+  background-color: var(--color-bg-reward);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.cp_endNoticeTitle {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.cp_endNoticeText {
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+.cp_endNoticeText strong {
+  color: var(--color-text);
+}
+
+.cp_sidebar {
+  position: sticky;
+  top: 24px;
+}
+
+.cp_actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.cp_actionButton {
+  width: 100%;
+}
+
+@media (max-width: 1080px) {
+  .cp_layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 28px;
+  }
+
+  .cp_rewardColumns {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .cp_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cp_sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .cp_main {
+    width: calc(100% - 32px);
+    padding-top: 28px;
+  }
+
+  .cp_detailsPanel,
+  .cp_rewardColumns {
+    grid-template-columns: 1fr;
+  }
+
+  .cp_detailsPanel {
+    gap: 24px;
+    padding: 18px;
+  }
+
+  .cp_rewardsHeading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .cp_rewardHelpLink {
+    flex-shrink: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .cp_actions {
+    grid-template-columns: 1fr;
+  }
+}

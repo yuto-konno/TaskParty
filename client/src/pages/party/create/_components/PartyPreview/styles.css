@@ -1,0 +1,61 @@
+.cp_preview {
+  min-width: 0;
+  padding: 18px;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cp_previewEyebrow {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.cp_previewHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.cp_previewTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cp_previewLevel {
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.cp_previewStats {
+  display: flex;
+  gap: 28px;
+  margin-top: 12px;
+  color: var(--color-text-muted);
+}
+
+.cp_previewStats strong {
+  color: var(--color-text);
+}
+
+.cp_previewReward {
+  min-height: 68px;
+  padding: 14px;
+  margin-top: 48px;
+  background-color: var(--color-bg-reward);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.cp_previewRewardLabel {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.cp_previewRewardText {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
