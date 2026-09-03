@@ -1,39 +1,47 @@
-import { Button, Header, Heading, Link, SubHeading } from "../../components";
-import { useContrast } from "../../hooks/useContrast";
+import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
-const NAV_ITEMS = [
-  { label: "Party", to: "/party", end: true },
-  { label: "Activity", to: "/" },
-  { label: "Manual", to: "/manual" },
-  { label: "Accessibility", to: "/accessibility" },
-];
+import mockData from "../home/mockData.json";
 
-const Parties = () => {
-  // Set a title
-  usePageTitle("Your Parties");
+const CURRENT_USER_ID = "u3";
 
-  // Test contrast
-  const { isContrast, toggleContrast } = useContrast();
+const YourParties = () => {
+  usePageTitle("Your parties");
+
+  const activeParties = mockData.parties.filter(
+    (party) =>
+      !party.isArchived &&
+      party.members.some((member) => member.userId === CURRENT_USER_ID),
+  );
 
   return (
     <>
-      {/* Example Header */}
-      <Header navItems={NAV_ITEMS} />
+      <Header
+        logoHref="/party"
+        rightSlot={<Link href="/accessibility">Accessibility options</Link>}
+      />
 
-      {/* Example Heading */}
-      <Heading as='h1' size='xl'>
-        Parties <SubHeading>screen</SubHeading>
-      </Heading>
+      <main>
+        <Heading as="h1" size="xl">
+          Your parties
+        </Heading>
 
-      <Link href='/party/detail/testgroup8parrty' className='yp_testLink'>
-        Party detail
-      </Link>
-      <Button onClick={toggleContrast}>
-        Demo {isContrast ? "Normal" : "Contrast"}
-      </Button>
+        <Text variant="muted">Parties, people and quests.</Text>
+
+        <div>
+          {activeParties.map((party) => (
+            <div key={party._id}>
+              <Heading as="h2" size="md">
+                {party.name}
+              </Heading>
+
+              <Text variant="muted">{party.partyType}</Text>
+            </div>
+          ))}
+        </div>
+      </main>
     </>
   );
 };
 
-export default Parties;
+export default YourParties;
