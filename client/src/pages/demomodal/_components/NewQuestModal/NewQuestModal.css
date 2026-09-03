@@ -1,11 +1,31 @@
-/* ===== Form ===== */
+.nqm_modal_panel {
+  border: 2px solid var(--color-accent) !important;
+}
+
+.nqm_modal_panel .modal_close_btn {
+  border: 2px solid var(--color-border) !important;
+}
+
+.nqm_modal_panel .modal_close_btn:hover {
+  border-color: var(--color-text) !important;
+}
+
 .nqm_form {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-/* ===== Assign to + Due date row ===== */
+.nqm_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nqm_label {
+  color: var(--color-text);
+}
+
 .nqm_row {
   display: flex;
   gap: 16px;
@@ -17,26 +37,14 @@
   min-width: 0;
 }
 
-/* Due date wrapper — Input is in rich mode (has label + error),
-   so className applies to the <div> wrapper */
-.nqm_due_wrapper_input {
-  flex: 1;
-  min-width: 0;
-}
-
 .nqm_due_wrapper {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-/* Extra class applied directly to the <input> inside Due date */
-.nqm_due_input {
-  /* Icon on the right already handled by browser date input */
-}
-
-/* ===== XP section ===== */
 .nqm_xp_section {
   display: flex;
   flex-direction: column;
@@ -52,13 +60,11 @@
   margin: 0;
 }
 
-/* ===== XP options row ===== */
 .nqm_xp_row {
   display: flex;
   gap: 10px;
 }
 
-/* Each BoxButton expands equally */
 .nqm_xp_btn {
   flex: 1;
 }
@@ -67,7 +73,6 @@
   margin-top: 2px;
 }
 
-/* ===== Action buttons ===== */
 .nqm_actions {
   display: flex;
   gap: 12px;

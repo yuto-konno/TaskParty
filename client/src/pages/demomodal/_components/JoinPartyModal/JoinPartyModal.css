@@ -1,14 +1,11 @@
-/* ===== Description ===== */
 .jpm_description {
   margin: 0 0 16px;
 }
 
-/* ===== Invite code label ===== */
 .jpm_code_label {
   margin: 0 0 10px;
 }
 
-/* ===== 3-segment inputs row ===== */
 .jpm_inputs_row {
   display: flex;
   align-items: center;
@@ -17,10 +14,6 @@
   margin-bottom: 16px;
 }
 
-/* ===== Segment input ─────────────────────────────────────────
-   Input is in simple mode (no label/hint/error/disabled),
-   so className is applied directly to the <input> element.
-────────────────────────────────────────────────────────────── */
 .jpm_seg_input {
   width: 96px;
   height: 56px;
@@ -40,17 +33,14 @@
   transition: border-color 0.15s ease;
 }
 
-/* Yellow focus border — matches design */
 .jpm_seg_input:focus {
   border-color: var(--color-accent);
 }
 
-/* Error border when party not found */
 .jpm_seg_input.jpm_seg_error {
   border-color: var(--color-error);
 }
 
-/* ===== Dash separator (Text component) ===== */
 .jpm_dash {
   color: var(--color-text-muted);
   user-select: none;
@@ -58,13 +48,11 @@
   line-height: 56px;
 }
 
-/* ===== Status messages ===== */
 .jpm_status_msg {
   margin: 0 0 14px;
   text-align: center;
 }
 
-/* ===== Not-found inline error box ===== */
 .jpm_not_found {
   display: flex;
   align-items: center;
@@ -75,7 +63,6 @@
   margin-bottom: 14px;
 }
 
-/* ===== Party result card ===== */
 .jpm_party_card {
   display: flex;
   align-items: flex-start;
@@ -104,7 +91,6 @@
   margin: 0;
 }
 
-/* ===== Privacy notice ===== */
 .jpm_notice {
   padding: 14px 16px;
   background-color: var(--color-bg-reward);
@@ -117,7 +103,6 @@
   margin: 0;
 }
 
-/* ===== Action buttons row ===== */
 .jpm_actions {
   display: flex;
   gap: 12px;
@@ -131,7 +116,6 @@
   flex: 1;
 }
 
-/* ===== Contrast overrides ===== */
 html.contrast .jpm_seg_input {
   background-color: #000;
   border-color: var(--color-border);

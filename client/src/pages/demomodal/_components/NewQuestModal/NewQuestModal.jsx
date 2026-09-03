@@ -2,34 +2,10 @@ import { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import PropTypes from "prop-types";
 import Modal from "../../../../components/Modal/Modal";
-import {
-  Button,
-  Input,
-  Select,
-  BoxButton,
-  Text,
-  Icon,
-} from "../../../../components";
+import { Button, Input, Select, BoxButton, Text } from "../../../../components";
 import mockData from "./mockData.json";
 import "./NewQuestModal.css";
 
-/**
- * NewQuestModal — "New quest" creation modal.
- *
- * Form fields:
- *  - title      (required)  — "What needs doing?"
- *  - details    (optional)  — "Details"
- *  - assignTo   (required)  — dropdown, members loaded from mock API
- *  - dueDate    (required)  — date picker
- *  - xp         (required)  — BoxButton selection (10 / 25 / 50 / 100)
- *
- * Validation: react-hook-form (no zod, validate on submit only).
- * On submit → POST payload to console (replace with real API call).
- *
- * @param {boolean}  isOpen
- * @param {function} onClose
- * @param {function} onCreate  - called with form payload on success
- */
 const NewQuestModal = ({ isOpen, onClose, onCreate }) => {
   const {
     register,
@@ -47,12 +23,10 @@ const NewQuestModal = ({ isOpen, onClose, onCreate }) => {
     },
   });
 
-  /* ── Reset when modal closes ── */
   useEffect(() => {
     if (!isOpen) reset();
   }, [isOpen, reset]);
 
-  /* ── Submit ── */
   const onSubmit = async (data) => {
     const payload = {
       title: data.title,
@@ -62,8 +36,6 @@ const NewQuestModal = ({ isOpen, onClose, onCreate }) => {
       xp: data.xp,
     };
     try {
-      // Replace with real API call:
-      // await axios.post(mockData.createQuestEndpoint, payload);
       console.log("POST", mockData.createQuestEndpoint, payload);
       onCreate?.(payload);
       onClose();
@@ -73,34 +45,64 @@ const NewQuestModal = ({ isOpen, onClose, onCreate }) => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title='New quest' size='md'>
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      title='New quest'
+      size='md'
+      className='nqm_modal_panel'
+    >
       <form onSubmit={handleSubmit(onSubmit)} noValidate className='nqm_form'>
         {/* ── Title ── */}
-        <Text as='p' size='sm' bold className='nqm_xp_heading'>
-          How big is it?
-        </Text>
-        <Input
-          label='What needs doing?'
-          id='nqm_title'
-          type='text'
-          placeholder='Review the final writing on OneDrive'
-          error={errors.title?.message}
-          {...register("title", { required: "Please describe the quest." })}
-        />
+        <div className='nqm_field'>
+          <Text
+            as='label'
+            size='sm'
+            bold
+            htmlFor='nqm_title'
+            className='nqm_label'
+          >
+            What needs doing?
+          </Text>
+          <Input
+            id='nqm_title'
+            type='text'
+            placeholder='Review the final writing on OneDrive'
+            error={errors.title?.message}
+            className={errors.title ? "input_error" : ""}
+            {...register("title", { required: "Please describe the quest." })}
+          />
+          {errors.title && (
+            <Text as='span' size='sm' variant='error'>
+              {errors.title.message}
+            </Text>
+          )}
+        </div>
 
         {/* ── Details (optional) ── */}
-        <Input
-          label='Details'
-          hint='(optional)'
-          id='nqm_details'
-          type='text'
-          placeholder='All for parts of the assignment'
-          {...register("details")}
-        />
+        <div className='nqm_field'>
+          <Text
+            as='label'
+            size='sm'
+            bold
+            htmlFor='nqm_details'
+            className='nqm_label'
+          >
+            Details
+            <Text as='span' size='sm' variant='muted'>
+              (optional)
+            </Text>
+          </Text>
+          <Input
+            id='nqm_details'
+            type='text'
+            placeholder='All for parts of the assignment'
+            {...register("details")}
+          />
+        </div>
 
         {/* ── Assign to + Due date row ── */}
         <div className='nqm_row'>
-          {/* Assign to — options come from mock API (mockData.partyMembers) */}
           <Controller
             name='assignTo'
             control={control}
@@ -117,20 +119,27 @@ const NewQuestModal = ({ isOpen, onClose, onCreate }) => {
             )}
           />
 
-          {/* Due date */}
           <div className='nqm_due_wrapper'>
-            <Text as='label' size='md'>
-              Due Date
+            <Text
+              as='label'
+              size='sm'
+              bold
+              htmlFor='nqm_due'
+              className='nqm_label'
+            >
+              Due date
             </Text>
             <Input
-              label='Due date'
               id='nqm_due'
               type='date'
-              error={errors.dueDate?.message}
-              className='nqm_due_wrapper_input'
-              inputClassName='nqm_due_input'
+              className={errors.dueDate ? "input_error" : ""}
               {...register("dueDate", { required: "Please pick a due date." })}
             />
+            {errors.dueDate && (
+              <Text as='span' size='sm' variant='error'>
+                {errors.dueDate.message}
+              </Text>
+            )}
           </div>
         </div>
 
