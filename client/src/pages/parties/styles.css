@@ -1,0 +1,136 @@
+/* ============================================================
+   Your Parties page
+   Prefix: yp_
+   ============================================================ */
+
+.yp_page {
+  flex: 1;
+  background-color: var(--color-bg);
+}
+
+.yp_content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 42px 32px 72px;
+}
+
+.yp_intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 42px;
+}
+
+/* ============================================================
+   Party grid
+   ============================================================ */
+
+.yp_party_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* ============================================================
+   Party card
+   ============================================================ */
+
+.yp_party_card {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--color-border-focus);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+}
+
+.yp_party_card_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.yp_party_name {
+  min-width: 0;
+}
+
+.yp_party_stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  color: var(--color-text-muted);
+}
+
+.yp_party_stats strong {
+  color: var(--color-text);
+}
+
+/* ============================================================
+   Reward
+   ============================================================ */
+
+.yp_party_reward {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-reward);
+}
+
+.yp_party_reward_heading {
+  margin-bottom: 3px;
+}
+
+/* ============================================================
+   Member avatars
+   ============================================================ */
+
+.yp_party_members {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.yp_member_avatar {
+  margin-right: -4px;
+  border: 1px solid var(--color-border-focus);
+  background-color: var(--color-bg-card-alt);
+}
+
+/* ============================================================
+   Tablet
+   ============================================================ */
+
+@media (max-width: 960px) {
+  .yp_party_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .yp_content {
+    padding: 30px 16px 50px;
+  }
+
+  .yp_intro {
+    margin-bottom: 28px;
+  }
+
+  .yp_party_grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .yp_party_card {
+    min-height: 210px;
+  }
+}
