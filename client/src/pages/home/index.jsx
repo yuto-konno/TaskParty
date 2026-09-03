@@ -2,7 +2,7 @@ import { Button, Header, Heading, Input, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import mockData from "../../api/mockData.json";
+import mockData from "./mockData.json";
 
 import AuthSection from "./_components/AuthSection";
 import "./styles.css";
@@ -243,8 +243,6 @@ const Home = () => {
                   <Button type="submit" size="lg" className="auth_submit">
                     Sign in
                   </Button>
-
-                  <Link href="#">Forgot your password?</Link>
                 </div>
               </form>
             </AuthSection>
