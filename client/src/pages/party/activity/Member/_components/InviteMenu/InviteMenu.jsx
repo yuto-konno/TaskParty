@@ -1,4 +1,4 @@
-import { Text, Button } from "../../../../components";
+import { Text, Button } from "../../../../../../components";
 import "./InviteMenu.css";
 import PartyControl from "../PartyControl/PartyControl.jsx";
 import mockData from "./mockData.json"; // From api/parties/join/checkCode

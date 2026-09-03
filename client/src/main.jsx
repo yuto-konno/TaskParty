@@ -7,9 +7,9 @@ import "./index.css";
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
 import PartyDetail from "./pages/party/detail/index.jsx";
-import ActivityLayout from "./pages/activity/index.jsx";
-import ActivityDashboard from "./pages/activity/Acvitity.jsx";
-import Member from "./pages/activity/Member.jsx";
+import ActivityLayout from "./pages/party/activity/index.jsx";
+import ActivityDashboard from "./pages/party/activity/Dashboard/Dashboard.jsx";
+import Member from "./pages/party/activity/Member/Member.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter

@@ -1,4 +1,4 @@
-import { Button } from "../../../../components";
+import { Button } from "../../../../../../components";
 import "./LeftNav.css";
 import { useParams, useNavigate } from "react-router-dom";
 const LeftNav = () => {

@@ -1,5 +1,5 @@
 import "./Dashboard.css";
-import { Text, Button } from "../../../../components";
+import { Text, Button } from "../../../../../../components";
 import { useState } from "react";
 import QuestCard from "../QuestCard/QuestCard";
 

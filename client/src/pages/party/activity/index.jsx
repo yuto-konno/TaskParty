@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router-dom";
-import { Header } from "../../components";
+import { Header } from "../../../components";
 import "./index.css";
 import mockData from "./mockData.json";
 const NAV_ITEMS = [

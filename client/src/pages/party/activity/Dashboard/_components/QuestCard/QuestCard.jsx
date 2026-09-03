@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Checkbox, Text, Button } from "../../../../components";
+import { Checkbox, Text, Button } from "../../../../../../components";
 import "./QuestCard.css";
 
 const QuestCard = ({ quest, userData, onEdit, onDelete }) => {

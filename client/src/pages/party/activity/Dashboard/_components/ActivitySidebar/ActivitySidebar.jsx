@@ -1,5 +1,10 @@
 import PropTypes from "prop-types";
-import { Heading, Text, ProgressBar, PieChart } from "../../../../components";
+import {
+  Heading,
+  Text,
+  ProgressBar,
+  PieChart,
+} from "../../../../../../components";
 import "./ActivitySidebar.css";
 
 const ActivitySidebar = ({
@@ -8,19 +13,18 @@ const ActivitySidebar = ({
   recentActivity,
   memberCount,
 }) => {
-  const { currentLevel, currentXP, nextLevelXP, rewardAtNextLevel } =
-    levelInfo;
+  const { currentLevel, currentXP, nextLevelXP, rewardAtNextLevel } = levelInfo;
   const xpToNext = nextLevelXP - currentXP;
   const { myXp, avgXp } = userContribution;
 
   return (
-    <aside className='asb_root'>
-      <section className='asb_card'>
-        <div className='asb_level_row'>
-          <Heading as='h2' size='md'>
+    <aside className="asb_root">
+      <section className="asb_card">
+        <div className="asb_level_row">
+          <Heading as="h2" size="md">
             Level {currentLevel}
           </Heading>
-          <Text size='sm' variant='muted'>
+          <Text size="sm" variant="muted">
             {xpToNext} XP to level {currentLevel + 1}
           </Text>
         </div>
@@ -28,66 +32,65 @@ const ActivitySidebar = ({
         <ProgressBar
           value={currentXP}
           max={nextLevelXP}
-          variant='xp'
+          variant="xp"
           showLabels
           minLabel={`${currentXP} XP`}
           maxLabel={`${nextLevelXP} XP`}
         />
 
-        <div className='asb_reward'>
-          <Text size='xs'  bold className='asb_reward_label'>
+        <div className="asb_reward">
+          <Text size="xs" bold className="asb_reward_label">
             Reward at level {currentLevel + 1}
           </Text>
-          <Text size='sm' bold variant='muted'>
+          <Text size="sm" bold variant="muted">
             {rewardAtNextLevel}
           </Text>
         </div>
       </section>
 
-      <section className='asb_section'>
+      <section className="asb_section">
         <Text
-          as='p'
-          size='xs'
-          variant='muted'
+          as="p"
+          size="xs"
+          variant="muted"
           bold
-          className='asb_section_label'
+          className="asb_section_label"
         >
           Your contribution
         </Text>
-        <div className='asb_card asb_contribution_card'>
+        <div className="asb_card asb_contribution_card">
           <PieChart percentage={myXp} avgPercentage={avgXp} />
-          <Text size='sm' variant='muted' className='asb_contribution_text'>
+          <Text size="sm" variant="muted" className="asb_contribution_text">
             You&rsquo;ve added{" "}
-            <Text as='span' size='sm' variant='accent' bold>
+            <Text as="span" size="sm" variant="accent" bold>
               {myXp}%
             </Text>{" "}
             of this party&rsquo;s XP. The average across {memberCount} members
-            is{" "}
-            {avgXp}%. Only you can see this.
+            is {avgXp}%. Only you can see this.
           </Text>
         </div>
       </section>
 
-      <section className='asb_section'>
+      <section className="asb_section">
         <Text
-          as='p'
-          size='xs'
-          variant='muted'
+          as="p"
+          size="xs"
+          variant="muted"
           bold
-          className='asb_section_label'
+          className="asb_section_label"
         >
           Recent activity
         </Text>
-        <ul className='asb_activity_list'>
+        <ul className="asb_activity_list">
           {recentActivity.map((item) => (
-            <li key={item._id} className='asb_activity_item'>
-              <Text size='sm'>
-                <Text as='span' size='sm' bold>
+            <li key={item._id} className="asb_activity_item">
+              <Text size="sm">
+                <Text as="span" size="sm" bold>
                   {item.userName}
                 </Text>{" "}
                 {item.action} {item.target}
               </Text>
-              <Text size='xs' variant='muted'>
+              <Text size="xs" variant="muted">
                 {item.timeLabel}
               </Text>
             </li>

@@ -1,5 +1,5 @@
 import { useOutletContext } from "react-router-dom";
-import { Avatar, Text, Badge, Button } from "../../../../components";
+import { Avatar, Text, Badge, Button } from "../../../../../../components";
 import "./MemberList.css";
 const MemberList = () => {
   const [data, setData] = useOutletContext();

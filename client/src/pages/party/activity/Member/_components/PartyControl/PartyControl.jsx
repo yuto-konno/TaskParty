@@ -1,4 +1,4 @@
-import { Text, Button } from "../../../../components";
+import { Text, Button } from "../../../../../../components";
 import "./PartyControl.css";
 const PartyControl = ({ header, subText, btnText, theme = "normal" }) => {
   return (
