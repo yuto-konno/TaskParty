@@ -10,6 +10,8 @@
   flex-shrink: 0;
   user-select: none;
   letter-spacing: 0.03em;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border);
 }
 
 .avatar_sm {
