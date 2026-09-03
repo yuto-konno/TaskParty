@@ -3,12 +3,15 @@ import { useNavigate } from "react-router-dom";
 import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
+import DueTaskCard from "./_components/DueTaskCard";
 import PartyActionCard from "./_components/PartyActionCard";
 import PartyCard from "./_components/PartyCard";
 import mockData from "../home/mockData.json";
 import "./styles.css";
 
 const CURRENT_USER_ID = "u3";
+// Static reference date used by the Assessment 2.1 mock dataset.
+const MOCK_TODAY = "2026-08-17";
 
 const getInitials = (displayName) =>
   displayName
@@ -59,6 +62,14 @@ const getNextDueLabel = (tasks) => {
   }).format(new Date(tasksWithDueDate[0].dueDate));
 };
 
+const getDateKey = (dateString) => {
+  if (!dateString) {
+    return null;
+  }
+
+  return new Date(dateString).toISOString().slice(0, 10);
+};
+
 const YourParties = () => {
   usePageTitle("Your parties");
 
@@ -73,6 +84,29 @@ const YourParties = () => {
       !party.isArchived &&
       party.members.some((member) => member.userId === CURRENT_USER_ID),
   );
+
+  const activePartyIds = new Set(activeParties.map((party) => party._id));
+
+  const dueTodayTasks = mockData.tasks
+    .filter(
+      (task) =>
+        activePartyIds.has(task.partyId) &&
+        task.status !== "completed" &&
+        task.claimedBy === CURRENT_USER_ID &&
+        getDateKey(task.dueDate) === MOCK_TODAY,
+    )
+    .map((task) => {
+      const party = activeParties.find(
+        (candidate) => candidate._id === task.partyId,
+      );
+
+      return {
+        id: task._id,
+        title: task.title,
+        partyName: party?.name ?? "Unknown party",
+        points: task.points,
+      };
+    });
 
   const defaultActivityPartyId = activeParties[0]?._id;
 
@@ -203,6 +237,32 @@ const YourParties = () => {
               description="Nine characters from a friend"
             />
           </div>
+
+          <section className="yp_due_section" aria-labelledby="due-today-title">
+            <Heading
+              as="h2"
+              size="md"
+              id="due-today-title"
+              className="yp_due_heading"
+            >
+              DUE TODAY, ACROSS EVERY PARTY
+            </Heading>
+
+            <div className="yp_due_list">
+              {dueTodayTasks.length > 0 ? (
+                dueTodayTasks.map((task) => (
+                  <DueTaskCard
+                    key={task.id}
+                    title={task.title}
+                    partyName={task.partyName}
+                    points={task.points}
+                  />
+                ))
+              ) : (
+                <Text variant="muted">No quests are due today.</Text>
+              )}
+            </div>
+          </section>
         </section>
       </main>
     </>
