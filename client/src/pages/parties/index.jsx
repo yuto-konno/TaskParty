@@ -1,6 +1,9 @@
+import { useNavigate } from "react-router-dom";
+
 import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
+import PartyActionCard from "./_components/PartyActionCard";
 import PartyCard from "./_components/PartyCard";
 import mockData from "../home/mockData.json";
 import "./styles.css";
@@ -59,11 +62,41 @@ const getNextDueLabel = (tasks) => {
 const YourParties = () => {
   usePageTitle("Your parties");
 
+  const navigate = useNavigate();
+
+  const currentUser = mockData.users.find(
+    (user) => user._id === CURRENT_USER_ID,
+  );
+
   const activeParties = mockData.parties.filter(
     (party) =>
       !party.isArchived &&
       party.members.some((member) => member.userId === CURRENT_USER_ID),
   );
+
+  const defaultActivityPartyId = activeParties[0]?._id;
+
+  const navItems = [
+    {
+      label: "Party",
+      to: "/party",
+      end: true,
+    },
+    {
+      label: "Activity",
+      to: defaultActivityPartyId
+        ? `/activity/${defaultActivityPartyId}`
+        : "/party",
+    },
+    {
+      label: "Manual",
+      to: "/manual",
+    },
+    {
+      label: "Setting",
+      to: "/accessibility",
+    },
+  ];
 
   const partyCards = activeParties.map((party) => {
     const partyTasks = mockData.tasks.filter(
@@ -119,7 +152,8 @@ const YourParties = () => {
     <>
       <Header
         logoHref="/party"
-        rightSlot={<Link href="/accessibility">Accessibility options</Link>}
+        navItems={navItems}
+        userInitials={currentUser ? getInitials(currentUser.displayName) : "?"}
       />
 
       <main className="yp_page">
@@ -135,6 +169,12 @@ const YourParties = () => {
             </Text>
           </div>
 
+          <div className="yp_party_toolbar">
+            <Link href="/archive" showArrow>
+              Archived
+            </Link>
+          </div>
+
           <div className="yp_party_grid">
             {partyCards.map((party) => (
               <PartyCard
@@ -148,6 +188,20 @@ const YourParties = () => {
                 members={party.members}
               />
             ))}
+          </div>
+
+          <div className="yp_action_grid">
+            <PartyActionCard
+              title="Create a party"
+              description="You'll be the party leader"
+              iconName="plus"
+              onClick={() => navigate("/party/create")}
+            />
+
+            <PartyActionCard
+              title="Join with a code"
+              description="Nine characters from a friend"
+            />
           </div>
         </section>
       </main>

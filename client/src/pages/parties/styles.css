@@ -107,7 +107,8 @@
    ============================================================ */
 
 @media (max-width: 960px) {
-  .yp_party_grid {
+  .yp_party_grid,
+  .yp_action_grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -125,9 +126,75 @@
     margin-bottom: 28px;
   }
 
-  .yp_party_grid {
+  /* ============================================================
+   Party toolbar
+   ============================================================ */
+
+  .yp_party_toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 14px;
+  }
+
+  .yp_party_grid,
+  .yp_action_grid {
     grid-template-columns: 1fr;
     gap: 20px;
+  }
+
+  /* ============================================================
+   Party actions
+   ============================================================ */
+
+  .yp_action_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 20px;
+  }
+
+  .yp_action_card {
+    display: flex;
+    min-height: 180px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 24px;
+
+    border: 2px dashed var(--color-border-focus);
+    border-radius: var(--radius-md);
+
+    background-color: transparent;
+    color: var(--color-text);
+
+    font: inherit;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .yp_action_card:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-bg-card);
+  }
+
+  .yp_action_card:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .yp_action_title {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
   }
 
   .yp_party_card {
