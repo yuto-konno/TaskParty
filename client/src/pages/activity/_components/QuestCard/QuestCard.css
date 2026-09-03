@@ -45,3 +45,12 @@
 .qc_crossout > .chk_label {
   color: var(--color-text-muted);
 }
+.qc_delete_btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3em;
+  height: 3em;
+  padding: 0;
+}

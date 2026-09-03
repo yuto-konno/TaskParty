@@ -28,7 +28,6 @@ const BoxButton = forwardRef(function BoxButton(
   return (
     <button
       ref={ref}
-      type={type}
       disabled={disabled}
       aria-pressed={selected}
       className={clsx(

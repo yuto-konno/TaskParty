@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { Checkbox, Text } from "../../../../components";
-import KebabMenu from "../KebabMenu/KebabMenu";
+import { Checkbox, Text, Button } from "../../../../components";
 import "./QuestCard.css";
 
 const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
   const [isChecked, setCheck] = useState(
     quest.status == "completed" ? true : false,
   );
-  const [menuOpen, setMenuOpen] = useState(false);
   function handleCheck() {
     if (isChecked) {
       //call PUT api/parties/task/{taskId}
@@ -41,15 +39,9 @@ const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
           onChange={handleCheck}
           className={isChecked ? `qc_title qc_crossout` : `qc_title`}
         ></Checkbox>
-        <KebabMenu
-          className="qc_menu"
-          ariaLabel="Quest options"
-          onOpenChange={setMenuOpen}
-          items={[
-            { label: "Edit", onClick: () => onEdit?.(quest) },
-            { label: "Delete", onClick: () => onDelete?.(quest) },
-          ]}
-        />
+        <Button variant="secondary" className="qc_delete_btn">
+          X
+        </Button>
       </div>
       <div className="qc_details">
         <Text as="div" variant="muted">

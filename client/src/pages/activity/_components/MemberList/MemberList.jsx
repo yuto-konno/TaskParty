@@ -1,14 +1,10 @@
 import { useOutletContext } from "react-router-dom";
-import { Avatar, Text, Badge } from "../../../../components";
-import KebabMenu from "../KebabMenu/KebabMenu";
+import { Avatar, Text, Badge, Button } from "../../../../components";
 import "./MemberList.css";
 const MemberList = () => {
   const partyData = useOutletContext();
   const { party } = partyData;
   const { member } = useOutletContext().party;
-  function handlePromote(person) {
-    console.log("promote member", person._id);
-  }
   function handleRemove(person) {
     console.log("remove member", person._id);
   }
@@ -45,19 +41,13 @@ const MemberList = () => {
                   <Badge variant="member">Member</Badge>
                 )}
                 {!person.isCurrentUser && (
-                  <KebabMenu
-                    ariaLabel={`Options for ${person.name}`}
-                    items={[
-                      {
-                        label: "Promote to leader",
-                        onClick: () => handlePromote(person),
-                      },
-                      {
-                        label: "Remove from party",
-                        onClick: () => handleRemove(person),
-                      },
-                    ]}
-                  />
+                  <Button
+                    onClick={handleRemove}
+                    variant="secondary"
+                    className="mbr_delete_btn"
+                  >
+                    X
+                  </Button>
                 )}
               </div>
             </div>

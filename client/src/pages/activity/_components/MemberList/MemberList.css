@@ -30,3 +30,8 @@
   gap: 0.75em;
   padding-right: 0.5em;
 }
+.mbr_delete_btn {
+  width: 2em;
+  height: 2em;
+  padding: 0;
+}
