@@ -12,11 +12,7 @@ import {
 import { usePageTitle } from "../../../hooks/usePageTitle";
 import PartyPreview from "./_components/PartyPreview/PartyPreview";
 import RewardField from "./_components/RewardField/RewardField";
-import {
-  createRewardRows,
-  PARTY_TYPE_OPTIONS,
-  TOTAL_REWARD_XP,
-} from "./constants";
+import { PARTY_TYPE_OPTIONS } from "./constants";
 import mockData from "./mockData.json";
 import "./styles.css";
 
@@ -37,21 +33,12 @@ const getInitials = (displayName) => {
   return `${nameParts[0][0]}${nameParts.at(-1)[0]}`.toUpperCase();
 };
 
-const createInitialRewards = (party) => {
-  const suggestedRewards = createRewardRows(party.partyType);
-
-  return suggestedRewards.map((suggestedReward) => {
-    const savedReward = party.levels.find(
-      ({ level }) => level === suggestedReward.level,
-    );
-
-    return {
-      ...suggestedReward,
-      xpRequired: savedReward?.xpRequired ?? suggestedReward.xpRequired,
-      reward: savedReward?.reward ?? "",
-    };
-  });
-};
+const createInitialRewards = (party) =>
+  party.levels.map(({ level, xpRequired, reward }) => ({
+    level,
+    xpRequired,
+    reward: reward ?? "",
+  }));
 
 const calculateLevel = (xpTotal, rewards) => {
   let currentLevel = 1;
@@ -97,6 +84,10 @@ const PartySetting = () => {
 
   const leftRewards = rewards.slice(0, 5);
   const rightRewards = rewards.slice(5);
+  const totalRewardXp = rewards.reduce(
+    (total, reward) => total + reward.xpRequired,
+    0,
+  );
 
   const handlePartyNameChange = (event) => {
     const value = event.target.value;
@@ -110,17 +101,8 @@ const PartySetting = () => {
   };
 
   const handlePartyTypeChange = (event) => {
-    const selectedType = event.target.value;
-    const suggestedRewards = createRewardRows(selectedType);
-
-    setPartyType(selectedType);
+    setPartyType(event.target.value);
     setShowSavedConfirmation(false);
-    setRewards((currentRewards) =>
-      currentRewards.map((currentReward, index) => ({
-        ...currentReward,
-        placeholder: suggestedRewards[index].placeholder,
-      })),
-    );
   };
 
   const handleRewardChange = (level, value) => {
@@ -227,7 +209,7 @@ const PartySetting = () => {
                 <Select
                   id="party-setting-type"
                   label="What kind of party?"
-                  hint="Only changes the example rewards we suggest."
+                  hint="Choose the category that best describes your party."
                   options={PARTY_TYPE_OPTIONS}
                   value={partyType}
                   className="ps_partyTypeSelect"
@@ -281,7 +263,6 @@ const PartySetting = () => {
                         level={reward.level}
                         xpRequired={reward.xpRequired}
                         value={reward.reward}
-                        placeholder={reward.placeholder}
                         onChange={handleRewardChange}
                       />
                     ))}
@@ -294,7 +275,6 @@ const PartySetting = () => {
                         level={reward.level}
                         xpRequired={reward.xpRequired}
                         value={reward.reward}
-                        placeholder={reward.placeholder}
                         onChange={handleRewardChange}
                       />
                     ))}
@@ -305,7 +285,7 @@ const PartySetting = () => {
                       </Text>
 
                       <Text as="span" size="sm" variant="muted">
-                        {TOTAL_REWARD_XP} XP to reach level 10
+                        {totalRewardXp} XP to reach level 10
                       </Text>
                     </div>
                   </div>
