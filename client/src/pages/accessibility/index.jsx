@@ -18,6 +18,11 @@ const Accessibility = () => {
   const [contrast, setContrast] = useState(prefs.display.contrast); //2nd panel
   const [largerText, setLargerText] = useState(prefs.display.largerText); //2nd panel
   const [screenReader, setScreenReader] = useState(prefs.screenReader); //3rd panel
+  const playCue = (file) => { //player for sound
+    const audio = new Audio(`/music/${file}`);
+    audio.volume = sound.volume / 100;
+    audio.play();
+  };
 
   return (
     <>
@@ -59,7 +64,7 @@ const Accessibility = () => {
                       variant="secondary"
                       size="sm"
                       className="ac_testBtn"
-                      onClick={() => { /* audio added later */ }}
+                      onClick={() => playCue("quest-completed.wav")}
                       disabled={!sound.enabled}
                     >
                      Test
@@ -83,7 +88,7 @@ const Accessibility = () => {
                       variant="secondary"
                       size="sm"
                       className="ac_testBtn"
-                      onClick={() => { /* audio added later */ }}
+                      onClick={() => playCue("quest-deleted.wav")}
                       disabled={!sound.enabled}
                     >
                      Test
@@ -107,7 +112,7 @@ const Accessibility = () => {
                       variant="secondary"
                       size="sm"
                       className="ac_testBtn"
-                      onClick={() => { /* audio added later */ }}
+                      onClick={() => playCue("party-level-up.wav")}
                       disabled={!sound.enabled}
                     >
                      Test
