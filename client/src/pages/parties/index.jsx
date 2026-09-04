@@ -12,6 +12,8 @@ import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
 import mockData from "./mockData.json";
 import "./styles.css";
 
+// Assessment 2.1 uses screen-specific mock data containing only
+// the fields required by the Your Parties workflow.
 const CURRENT_USER_ID = "u3";
 // Static reference date used by the Assessment 2.1 mock dataset.
 const MOCK_TODAY = "2026-08-17";
@@ -269,8 +271,6 @@ const YourParties = () => {
       return;
     }
 
-    const joinedAt = new Date().toISOString();
-
     setParties((currentParties) =>
       currentParties.map((party) =>
         party._id === partyId
@@ -280,12 +280,9 @@ const YourParties = () => {
                 ...party.members,
                 {
                   userId: CURRENT_USER_ID,
-                  role: "member",
-                  joinedAt,
                   xpContributed: 0,
                 },
               ],
-              updatedAt: joinedAt,
             }
           : party,
       ),
@@ -307,16 +304,12 @@ const YourParties = () => {
       return;
     }
 
-    const completedAt = new Date().toISOString();
-
     setTasks((currentTasks) =>
       currentTasks.map((task) =>
         task._id === taskId
           ? {
               ...task,
               status: "completed",
-              completedAt,
-              updatedAt: completedAt,
             }
           : task,
       ),
@@ -331,7 +324,6 @@ const YourParties = () => {
         return {
           ...party,
           xpTotal: party.xpTotal + taskToComplete.points,
-          updatedAt: completedAt,
 
           members: party.members.map((member) =>
             member.userId === CURRENT_USER_ID
