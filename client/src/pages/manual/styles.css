@@ -117,48 +117,6 @@
   line-height: 1.6;
 }
 
-/* Reward tips */
-.mn_tips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.mn_tip {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.mn_tipNum {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-pill);
-  border: 2px solid var(--color-accent);
-  color: var(--color-accent);
-  font-size: 13px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mn_tipText {
-  line-height: 1.55;
-}
-
-.mn_tipTitle {
-  color: var(--color-text);
-}
-
-.mn_tipBody {
-  color: var(--color-text-muted);
-}
-
 /* Display flexibility */
 @media (max-width: 1024px) {
   .mn_columns {
