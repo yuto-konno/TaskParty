@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Header, Heading, Text, Toggle, Button, Slider, BoxButton } from "../../components";
+import { useState, useEffect } from "react";
+import { Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import mockData from "./mockData.json";
 import "./styles.css";
@@ -16,16 +16,33 @@ const NAV_ITEMS = [
 
 const Accessibility = () => {
   usePageTitle("Accessibility");
-  const prefs = mockData.user.accessibilityPreferences;
-  const [sound, setSound] = useState(prefs.sound); //1st panel
-  const [contrast, setContrast] = useState(prefs.display.contrast); //2nd panel
-  const [largerText, setLargerText] = useState(prefs.display.largerText); //2nd panel
-  const [screenReader, setScreenReader] = useState(prefs.screenReader); //3rd panel
-  const playCue = (file) => { //player for sound
+
+  // empty data default status
+  const [loaded, setLoaded] = useState(false);
+  const [sound, setSound] = useState(null);
+  const [contrast, setContrast] = useState(null);
+  const [largerText, setLargerText] = useState(null);
+  const [screenReader, setScreenReader] = useState(null);
+  const [initials, setInitials] = useState("");
+
+  // Simulate GET /api/settings
+  useEffect(() => {
+    const prefs = mockData.user.accessibilityPreferences;
+    setSound(prefs.sound);
+    setContrast(prefs.display.contrast);
+    setLargerText(prefs.display.largerText);
+    setScreenReader(prefs.screenReader);
+    setInitials(mockData.user.initials);
+    setLoaded(true);
+  }, []);
+
+  const playCue = (file) => {
     const audio = new Audio(`/music/${file}`);
     audio.volume = sound.volume / 100;
     audio.play();
   };
+
+  if (!loaded) return null;
 
   return (
     <>
