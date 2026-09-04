@@ -1,4 +1,5 @@
 import { Heading, Text, Toggle } from "../../../../components";
+import "./ScreenReader.css";
 
 const ScreenReaderPanel = ({ screenReader, setScreenReader }) => {
   return (
