@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 
 import { Heading, Icon, IconButton, Text } from "../../../../components";
 
-import "./styles.css";
+import "./AuthSection.css";
 
 const AuthSection = ({
   step,

@@ -51,64 +51,6 @@
    Expanded form
    ============================================================ */
 
-.auth_form {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(220px, 0.8fr);
-  gap: 30px;
-  align-items: start;
-}
-
-.auth_field {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.auth_label {
-  color: var(--color-text);
-  font-size: 18px;
-  font-weight: 700;
-}
-
-.auth_error {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-
-.auth_error_icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  flex-shrink: 0;
-  border: 1.5px solid var(--color-error);
-  border-radius: 50%;
-  color: var(--color-error);
-  font-weight: 700;
-}
-
-.auth_show_password {
-  align-self: flex-start;
-  margin-top: 4px;
-}
-
-.auth_actions {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 20px;
-
-  /* Align the submit button with the input row
-     as shown in the Figma reference. */
-  padding-top: 54px;
-}
-
-.auth_submit {
-  width: 100%;
-}
-
 /* ============================================================
    Bottom line from mock-up
    ============================================================ */
@@ -118,25 +60,6 @@
   margin-top: 160px;
   background-color: var(--color-border-focus);
   opacity: 0.55;
-}
-
-/* ============================================================
-   Tablet
-   ============================================================ */
-
-@media (max-width: 900px) {
-  .auth_form {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .auth_actions {
-    grid-column: 1 / -1;
-    padding-top: 0;
-  }
-
-  .auth_submit {
-    max-width: 280px;
-  }
 }
 
 /* ============================================================
@@ -151,19 +74,6 @@
   .auth_sections {
     margin-top: 32px;
     gap: 20px;
-  }
-
-  .auth_form {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .auth_actions {
-    grid-column: auto;
-  }
-
-  .auth_submit {
-    max-width: none;
   }
 
   .auth_bottom_rule {

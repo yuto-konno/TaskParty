@@ -4,37 +4,37 @@
       "_id": "u1",
       "displayName": "Tai Le",
       "email": "tai@test.com",
-      "password": "pass1"
+      "password": "pass1password1"
     },
     {
       "_id": "u2",
       "displayName": "Hoang Thach Le",
       "email": "thach@test.com",
-      "password": "pass2"
+      "password": "pass2password2"
     },
     {
       "_id": "u3",
       "displayName": "Malcolm Le",
       "email": "malcolm@test.com",
-      "password": "pass3"
+      "password": "pass3password3"
     },
     {
       "_id": "u4",
       "displayName": "Yuto Kono",
       "email": "yuto@test.com",
-      "password": "pass4"
+      "password": "pass4password4"
     },
     {
       "_id": "u5",
       "displayName": "Duy Quan Dao",
       "email": "quan@test.com",
-      "password": "pass5"
+      "password": "pass5password5"
     },
     {
       "_id": "u6",
       "displayName": "Priya Sharma",
       "email": "priya@test.com",
-      "password": "pass6"
+      "password": "pass6password6"
     }
   ]
 }

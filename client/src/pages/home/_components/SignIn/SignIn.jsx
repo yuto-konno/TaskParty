@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 
 import { Button, Input, Text } from "../../../../components";
 
-import "./styles.css";
+import "./SignIn.css";
 
 const SignIn = ({ users, onSuccess }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -50,9 +50,9 @@ const SignIn = ({ users, onSuccess }) => {
   };
 
   return (
-    <form className="auth_form signin_form" onSubmit={handleSubmit}>
-      <div className="auth_field">
-        <label htmlFor="signin-email" className="auth_label">
+    <form className="si_form" onSubmit={handleSubmit} noValidate>
+      <div className="si_field">
+        <label htmlFor="signin-email" className="si_label">
           Email address
         </label>
 
@@ -70,8 +70,8 @@ const SignIn = ({ users, onSuccess }) => {
         />
 
         {error === "email" && (
-          <div className="auth_error" role="alert">
-            <span className="auth_error_icon" aria-hidden="true">
+          <div className="si_error" role="alert">
+            <span className="si_error_icon" aria-hidden="true">
               !
             </span>
 
@@ -83,8 +83,8 @@ const SignIn = ({ users, onSuccess }) => {
         )}
       </div>
 
-      <div className="auth_field">
-        <label htmlFor="signin-password" className="auth_label">
+      <div className="si_field">
+        <label htmlFor="signin-password" className="si_label">
           Password
         </label>
 
@@ -102,8 +102,8 @@ const SignIn = ({ users, onSuccess }) => {
         />
 
         {error === "password" && (
-          <div className="auth_error" role="alert">
-            <span className="auth_error_icon" aria-hidden="true">
+          <div className="si_error" role="alert">
+            <span className="si_error_icon" aria-hidden="true">
               !
             </span>
 
@@ -116,7 +116,7 @@ const SignIn = ({ users, onSuccess }) => {
         <Button
           type="button"
           variant="secondary"
-          className="auth_show_password"
+          className="si_show_password"
           aria-pressed={showPassword}
           onClick={() => setShowPassword((current) => !current)}
         >
@@ -124,8 +124,8 @@ const SignIn = ({ users, onSuccess }) => {
         </Button>
       </div>
 
-      <div className="auth_actions">
-        <Button type="submit" size="lg" className="auth_submit">
+      <div className="si_actions">
+        <Button type="submit" size="lg" className="si_submit">
           Sign in
         </Button>
       </div>

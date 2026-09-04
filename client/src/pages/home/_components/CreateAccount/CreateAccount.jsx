@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 
 import { Button, Input, Text } from "../../../../components";
 
-import "./styles.css";
+import "./CreateAccount.css";
 
 const CreateAccount = ({ users, onCreateUser }) => {
   const [showPassword, setShowPassword] = useState(false);
@@ -75,9 +75,9 @@ const CreateAccount = ({ users, onCreateUser }) => {
   };
 
   return (
-    <form className="auth_form signup_form" onSubmit={handleSubmit}>
-      <div className="auth_field">
-        <label htmlFor="signup-email" className="auth_label">
+    <form className="ca_form" onSubmit={handleSubmit} noValidate>
+      <div className="ca_field">
+        <label htmlFor="signup-email" className="ca_label">
           Email address
         </label>
 
@@ -95,8 +95,8 @@ const CreateAccount = ({ users, onCreateUser }) => {
         />
 
         {errors.email && (
-          <div className="auth_error" role="alert">
-            <span className="auth_error_icon" aria-hidden="true">
+          <div className="ca_error" role="alert">
+            <span className="ca_error_icon" aria-hidden="true">
               !
             </span>
 
@@ -107,8 +107,8 @@ const CreateAccount = ({ users, onCreateUser }) => {
         )}
       </div>
 
-      <div className="auth_field">
-        <label htmlFor="signup-password" className="auth_label">
+      <div className="ca_field">
+        <label htmlFor="signup-password" className="ca_label">
           Password
         </label>
 
@@ -126,8 +126,8 @@ const CreateAccount = ({ users, onCreateUser }) => {
         />
 
         {errors.password && (
-          <div className="auth_error" role="alert">
-            <span className="auth_error_icon" aria-hidden="true">
+          <div className="ca_error" role="alert">
+            <span className="ca_error_icon" aria-hidden="true">
               !
             </span>
 
@@ -140,7 +140,7 @@ const CreateAccount = ({ users, onCreateUser }) => {
         <Button
           type="button"
           variant="secondary"
-          className="auth_show_password"
+          className="ca_show_password"
           aria-pressed={showPassword}
           onClick={() => setShowPassword((current) => !current)}
         >
@@ -148,8 +148,8 @@ const CreateAccount = ({ users, onCreateUser }) => {
         </Button>
       </div>
 
-      <div className="auth_actions">
-        <Button type="submit" size="lg" className="auth_submit">
+      <div className="ca_actions">
+        <Button type="submit" size="lg" className="ca_submit">
           Create an account
         </Button>
       </div>
