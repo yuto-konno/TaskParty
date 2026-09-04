@@ -4,7 +4,7 @@ import {
   Text,
   ProgressBar,
   PieChart,
-} from "../../../../../../components";
+} from "../../../../../components";
 import "./ActivitySidebar.css";
 
 const ActivitySidebar = ({
@@ -28,7 +28,6 @@ const ActivitySidebar = ({
             {xpToNext} XP to level {currentLevel + 1}
           </Text>
         </div>
-
         <ProgressBar
           value={currentXP}
           max={nextLevelXP}
@@ -37,7 +36,6 @@ const ActivitySidebar = ({
           minLabel={`${currentXP} XP`}
           maxLabel={`${nextLevelXP} XP`}
         />
-
         <div className="asb_reward">
           <Text size="xs" bold className="asb_reward_label">
             Reward at level {currentLevel + 1}

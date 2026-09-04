@@ -1,35 +1,31 @@
 import { useState } from "react";
-import { Checkbox, Text, Button } from "../../../../../../components";
+import { Checkbox, Text, Button } from "../../../../../components";
 import "./QuestCard.css";
 
-const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
-  const [isChecked, setCheck] = useState(
-    quest.status == "completed" ? true : false,
-  );
+const QuestCard = ({ quest, userData, onDelete }) => {
+  const [isChecked, setCheck] = useState(quest.status === "completed");
+
   function handleCheck() {
-    if (isChecked) {
-      //call PUT api/parties/task/{taskId}
-      setCheck(false);
-    } else if (!isChecked) {
-      setCheck(true);
-    }
+    setCheck((prev) => !prev);
   }
-  let assingedStatusMessage;
+
+  let assignedStatusMessage;
   switch (quest.assignedTo) {
     case userData.id:
-      assingedStatusMessage = "Claimed by you";
+      assignedStatusMessage = "Claimed by you";
       break;
     case null:
-      assingedStatusMessage = "Unclaimed";
+      assignedStatusMessage = "Unclaimed";
       break;
     default:
-      assingedStatusMessage = "Claimed by " + quest.assignedToName;
+      assignedStatusMessage = "Claimed by " + quest.assignedToName;
   }
-  const date = new Date(quest.dueDate);
-  const formattedDate = date.toLocaleDateString("en-GB", {
+
+  const formattedDate = new Date(quest.dueDate).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",
   });
+
   return (
     <li className="qc_list qc_list_menu_open">
       <div className="qc_top">
@@ -37,8 +33,8 @@ const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
           label={quest.title}
           checked={isChecked}
           onChange={handleCheck}
-          className={isChecked ? `qc_title qc_crossout` : `qc_title`}
-        ></Checkbox>
+          className={isChecked ? "qc_title qc_crossout" : "qc_title"}
+        />
         <Button
           variant="secondary"
           className="qc_delete_btn"
@@ -49,7 +45,7 @@ const QuestCard = ({ quest, userData, onEdit, onDelete }) => {
       </div>
       <div className="qc_details">
         <Text as="div" variant="muted">
-          {assingedStatusMessage}
+          {assignedStatusMessage}
         </Text>
         <Text as="div" variant="muted">
           Due {formattedDate}

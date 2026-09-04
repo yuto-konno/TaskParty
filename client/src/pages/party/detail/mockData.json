@@ -6,58 +6,6 @@
     "_id": "60d5f1111...",
     "name": "COMP8011 Group 08",
     "memberCount": 5,
-    "member": [
-      {
-        "_id": "userid_1",
-        "name": "Lukas",
-        "initials": "LT",
-        "role": "leader",
-        "status": "joined",
-        "joinedLabel": "Joined 4 March",
-        "xpContributed": 620,
-        "isCurrentUser": true
-      },
-      {
-        "_id": "userid_2",
-        "name": "Yuto",
-        "initials": "PR",
-        "role": "member",
-        "status": "joined",
-        "joinedLabel": "Joined 4 March",
-        "xpContributed": 510,
-        "isCurrentUser": false
-      },
-      {
-        "_id": "userid_3",
-        "name": "Tai",
-        "initials": "JM",
-        "role": "member",
-        "status": "joined",
-        "joinedLabel": "Joined 11 March",
-        "xpContributed": 475,
-        "isCurrentUser": false
-      },
-      {
-        "_id": "userid_4",
-        "name": "Cuong",
-        "initials": "AM",
-        "role": "member",
-        "status": "joined",
-        "joinedLabel": "Joined 19 March",
-        "xpContributed": 235,
-        "isCurrentUser": false
-      },
-      {
-        "_id": "userid_5",
-        "name": "Joey",
-        "initials": "HN",
-        "role": "member",
-        "status": "invited",
-        "joinedLabel": "Invited 2 August · not joined yet",
-        "xpContributed": 0,
-        "isCurrentUser": false
-      }
-    ],
     "createdAt": "2026-08-16",
     "currentUserId": "userid_1",
     "levelInfo": {
