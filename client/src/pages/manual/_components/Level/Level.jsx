@@ -1,5 +1,5 @@
 import { Text, Heading } from "../../../../components";
-import "./styles.css";
+import "./Level.css";
 
 const LEVELS = [
   { level: 2, step: 20, total: 20 },

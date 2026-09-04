@@ -1,5 +1,5 @@
 import { Text, Heading } from "../../../../components";
-import "./styles.css";
+import "./Role.css";
 
 const PERMISSIONS = [
   { action: "Create a quest", member: true, leader: true },

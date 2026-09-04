@@ -1,5 +1,5 @@
 import { Text, Heading } from "../../../../components";
-import "./styles.css";
+import "./Guide.css";
 
 const REWARD_TIPS = [
   {
