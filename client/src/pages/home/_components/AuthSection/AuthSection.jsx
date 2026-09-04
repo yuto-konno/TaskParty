@@ -1,5 +1,8 @@
 import PropTypes from "prop-types";
-import { Icon, IconButton, Heading, Text } from "../../../components";
+
+import { Heading, Icon, IconButton, Text } from "../../../../components";
+
+import "./styles.css";
 
 const AuthSection = ({
   step,

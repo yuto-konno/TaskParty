@@ -7,12 +7,17 @@ import { usePageTitle } from "../../hooks/usePageTitle";
 import DueTaskCard from "./_components/DueTaskCard";
 import PartyActionCard from "./_components/PartyActionCard";
 import PartyCard from "./_components/PartyCard";
+import JoinPartyModal from "../demomodal/_components/JoinPartyModal/JoinPartyModal";
+
 import mockData from "./mockData.json";
 import "./styles.css";
 
 const CURRENT_USER_ID = "u3";
 // Static reference date used by the Assessment 2.1 mock dataset.
 const MOCK_TODAY = "2026-08-17";
+
+const pluralise = (count, singular, plural = `${singular}s`) =>
+  `${count} ${count === 1 ? singular : plural}`;
 
 const getInitials = (displayName) =>
   displayName
@@ -57,10 +62,33 @@ const getNextDueLabel = (tasks) => {
     return "None";
   }
 
+  const nextDueDate = tasksWithDueDate[0].dueDate;
+  const nextDueKey = getDateKey(nextDueDate);
+
+  if (nextDueKey === MOCK_TODAY) {
+    return "Today";
+  }
+
+  const millisecondsPerDay = 24 * 60 * 60 * 1000;
+
+  const differenceInDays = Math.round(
+    (Date.parse(`${nextDueKey}T00:00:00Z`) -
+      Date.parse(`${MOCK_TODAY}T00:00:00Z`)) /
+      millisecondsPerDay,
+  );
+
+  if (differenceInDays > 0 && differenceInDays <= 6) {
+    return new Intl.DateTimeFormat("en-AU", {
+      weekday: "short",
+      timeZone: "UTC",
+    }).format(new Date(nextDueDate));
+  }
+
   return new Intl.DateTimeFormat("en-AU", {
     day: "numeric",
     month: "short",
-  }).format(new Date(tasksWithDueDate[0].dueDate));
+    timeZone: "UTC",
+  }).format(new Date(nextDueDate));
 };
 
 const getDateKey = (dateString) => {
@@ -116,6 +144,7 @@ const YourParties = () => {
   const [parties, setParties] = useState(mockData.parties);
   const [tasks, setTasks] = useState(mockData.tasks);
   const [completionMessage, setCompletionMessage] = useState("");
+  const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
 
   const currentUser = mockData.users.find(
     (user) => user._id === CURRENT_USER_ID,
@@ -162,7 +191,7 @@ const YourParties = () => {
     {
       label: "Activity",
       to: defaultActivityPartyId
-        ? `/activity/${defaultActivityPartyId}`
+        ? `/party/detail/${defaultActivityPartyId}`
         : "/party",
     },
     {
@@ -306,8 +335,8 @@ const YourParties = () => {
             </Heading>
 
             <Text variant="muted">
-              {partyCards.length} parties · {totalWaitingOnYou} quests waiting
-              on you
+              {pluralise(partyCards.length, "party", "parties")} ·{" "}
+              {pluralise(totalWaitingOnYou, "quest")} waiting on you
             </Text>
           </div>
 
@@ -344,8 +373,14 @@ const YourParties = () => {
             <PartyActionCard
               title="Join with a code"
               description="Nine characters from a friend"
+              onClick={() => setIsJoinModalOpen(true)}
             />
           </div>
+
+          <JoinPartyModal
+            isOpen={isJoinModalOpen}
+            onClose={() => setIsJoinModalOpen(false)}
+          />
 
           <section className="yp_due_section" aria-labelledby="due-today-title">
             <Heading

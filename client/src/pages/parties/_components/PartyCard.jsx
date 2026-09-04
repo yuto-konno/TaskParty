@@ -29,7 +29,8 @@ const PartyCard = ({
 
       <div className="yp_party_stats">
         <Text as="span" size="sm">
-          <strong>{openQuestCount}</strong> open quests
+          <strong>{openQuestCount}</strong>{" "}
+          {openQuestCount === 1 ? "open quest" : "open quests"}
         </Text>
 
         <Text as="span" size="sm">
@@ -40,6 +41,10 @@ const PartyCard = ({
           Next due <strong>{nextDueLabel}</strong>
         </Text>
       </div>
+
+      {/* Assessment 2.1 milestone deviation:
+    The dashboard shows Party XP progress so completing a Due Today
+    quest gives immediate visible XP feedback, as required by the brief */}
       <div className="yp_party_progress">
         {nextLevel ? (
           <>
