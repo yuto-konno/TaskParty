@@ -7,6 +7,7 @@ import "./index.css";
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
 import PartyDetail from "./pages/party/detail/index.jsx";
+import PartySetting from "./pages/party/setting/index.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -39,7 +40,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             />
             <Route
               path='detail/:partyId/setting'
-              element={<div>Party Settings (coming soon)</div>}
+              element={<PartySetting />}
             />
           </Route>
 
