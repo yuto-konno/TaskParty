@@ -1,6 +1,8 @@
 import PropTypes from "prop-types";
 
-import { Badge, Checkbox, Heading, Text } from "../../../components";
+import { Badge, Checkbox, Heading, Text } from "../../../../components";
+
+import "./DueTaskCard.css";
 
 const DueTaskCard = ({ title, partyName, points, isCompleted, onComplete }) => {
   return (

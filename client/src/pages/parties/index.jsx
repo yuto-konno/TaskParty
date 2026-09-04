@@ -4,10 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
-import DueTaskCard from "./_components/DueTaskCard";
-import PartyActionCard from "./_components/PartyActionCard";
-import PartyCard from "./_components/PartyCard";
-import JoinPartyModal from "../demomodal/_components/JoinPartyModal/JoinPartyModal";
+import DueTaskCard from "./_components/DueTaskCard/DueTaskCard";
+import PartyActionCard from "./_components/PartyActionCard/PartyActionCard";
+import PartyCard from "./_components/PartyCard/PartyCard";
+import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
 
 import mockData from "./mockData.json";
 import "./styles.css";
@@ -144,6 +144,7 @@ const YourParties = () => {
   const [parties, setParties] = useState(mockData.parties);
   const [tasks, setTasks] = useState(mockData.tasks);
   const [completionMessage, setCompletionMessage] = useState("");
+  const [joinMessage, setJoinMessage] = useState("");
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
 
   const currentUser = mockData.users.find(
@@ -252,6 +253,48 @@ const YourParties = () => {
     (total, party) => total + party.yourQuestCount,
     0,
   );
+
+  const handleJoinParty = (partyId) => {
+    const partyToJoin = parties.find((party) => party._id === partyId);
+
+    if (!partyToJoin) {
+      return;
+    }
+
+    const alreadyMember = partyToJoin.members.some(
+      (member) => member.userId === CURRENT_USER_ID,
+    );
+
+    if (alreadyMember) {
+      return;
+    }
+
+    const joinedAt = new Date().toISOString();
+
+    setParties((currentParties) =>
+      currentParties.map((party) =>
+        party._id === partyId
+          ? {
+              ...party,
+              members: [
+                ...party.members,
+                {
+                  userId: CURRENT_USER_ID,
+                  role: "member",
+                  joinedAt,
+                  xpContributed: 0,
+                },
+              ],
+              updatedAt: joinedAt,
+            }
+          : party,
+      ),
+    );
+
+    setJoinMessage(`You joined ${partyToJoin.name}.`);
+
+    setIsJoinModalOpen(false);
+  };
 
   const handleCompleteTask = (taskId) => {
     const taskToComplete = tasks.find((task) => task._id === taskId);
@@ -373,14 +416,32 @@ const YourParties = () => {
             <PartyActionCard
               title="Join with a code"
               description="Nine characters from a friend"
-              onClick={() => setIsJoinModalOpen(true)}
+              onClick={() => {
+                setJoinMessage("");
+                setIsJoinModalOpen(true);
+              }}
             />
           </div>
 
           <JoinPartyModal
             isOpen={isJoinModalOpen}
             onClose={() => setIsJoinModalOpen(false)}
+            onJoin={handleJoinParty}
+            parties={parties}
+            tasks={tasks}
+            currentUserId={CURRENT_USER_ID}
           />
+
+          {joinMessage && (
+            <Text
+              className="yp_join_message"
+              variant="success"
+              role="status"
+              aria-live="polite"
+            >
+              {joinMessage}
+            </Text>
+          )}
 
           <section className="yp_due_section" aria-labelledby="due-today-title">
             <Heading

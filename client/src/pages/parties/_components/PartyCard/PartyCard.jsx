@@ -1,6 +1,14 @@
 import PropTypes from "prop-types";
 
-import { Avatar, Badge, Heading, ProgressBar, Text } from "../../../components";
+import {
+  Avatar,
+  Badge,
+  Heading,
+  ProgressBar,
+  Text,
+} from "../../../../components";
+
+import "./PartyCard.css";
 
 const PartyCard = ({
   name,

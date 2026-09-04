@@ -1,0 +1,88 @@
+/* ============================================================
+   Party card
+   ============================================================ */
+
+.yp_party_card {
+  display: flex;
+  min-height: 220px;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid var(--color-border-focus);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+}
+
+.yp_party_card_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.yp_party_name {
+  min-width: 0;
+}
+
+.yp_party_stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 14px;
+  color: var(--color-text-muted);
+}
+
+.yp_party_stats strong {
+  color: var(--color-text);
+}
+
+.yp_party_progress {
+  margin-top: 14px;
+}
+
+/* ============================================================
+   Reward
+   ============================================================ */
+
+.yp_party_reward {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-reward);
+}
+
+.yp_party_reward_heading {
+  margin-bottom: 3px;
+}
+
+/* ============================================================
+   Members
+   ============================================================ */
+
+.yp_party_members {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.yp_member_avatar {
+  margin-right: -4px;
+  border: 1px solid var(--color-border-focus);
+  background-color: var(--color-bg-card-alt);
+}
+
+@media (max-width: 640px) {
+  .yp_party_card {
+    min-height: 210px;
+  }
+
+  .yp_party_card_header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .yp_party_name {
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,6 +1,8 @@
 import PropTypes from "prop-types";
 
-import { Icon, Text } from "../../../components";
+import { Icon, Text } from "../../../../components";
+
+import "./PartyActionCard.css";
 
 const PartyActionCard = ({ title, description, iconName, onClick }) => {
   return (
