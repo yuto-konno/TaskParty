@@ -3,7 +3,7 @@ import { Header, Heading, Text, FilterPill } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import "./styles.css";
 //component imports
-import RewardTips from "./_components/RewardTips/RewardTips";
+import Guide from "./_components/Guide/Guide";
 import Level from "./_components/Level/Level";
 
 const NAV_ITEMS = [
@@ -108,7 +108,7 @@ const Manual = () => {
           <Level />
 
           {/*3. Choosing rewards*/}
-          <RewardTips />
+          <Guide />
         </div>
       </main>
     </>
