@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Button, Header, Heading, Text } from "../../components";
-import mockData from "../../api/mockData.json";
+import mockData from "../../mocks/dao0042/mockData.json";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchivedPartyCard from "./_components/ArchivedPartyCard/ArchivedPartyCard";
 import "./styles.css";
@@ -23,15 +23,6 @@ const getInitials = (displayName) => {
 
   return `${nameParts[0][0]}${nameParts.at(-1)[0]}`.toUpperCase();
 };
-
-const calculateLevel = (party) =>
-  party.levels.reduce(
-    (currentLevel, level) =>
-      party.xpTotal >= level.xpRequired
-        ? Math.max(currentLevel, level.level)
-        : currentLevel,
-    1,
-  );
 
 const formatArchivedDate = (value) => {
   const date = new Date(value);
@@ -62,7 +53,7 @@ const archivedParties = mockData.parties
   .map((party) => ({
     id: party._id,
     name: party.name,
-    level: calculateLevel(party),
+    level: party.level,
     questCount: questCountsByParty.get(party._id) ?? 0,
     archivedAt: party.archivedAt,
     archivedLabel: formatArchivedDate(party.archivedAt),
@@ -78,9 +69,9 @@ const archivedParties = mockData.parties
     }),
   }));
 
-const currentUserInitials =
-  mockData.partyDummyData?.party?.member?.find((member) => member.isCurrentUser)
-    ?.initials ?? "LT";
+const currentUserInitials = getInitials(
+  usersById.get(mockData.currentUserId)?.displayName ?? "LT",
+);
 
 const Archive = () => {
   usePageTitle("Archive");
