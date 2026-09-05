@@ -6,6 +6,8 @@ import "./index.css";
 
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
+import Manual from "./pages/manual/index.jsx"; //le0482
+import Accessibility from "./pages/accessibility/index.jsx"; //le0482
 
 import ActivityLayout from "./pages/party/detail/layout.jsx";
 import ActivityDashboard from "./pages/party/detail/index.jsx";
@@ -44,14 +46,10 @@ ReactDOM.createRoot(document.getElementById("root")).render(
               element={<div>Party Settings (coming soon)</div>}
             />
           </Route>
-          {/* <Route path="activity/:partyId" element={<ActivityLayout />}>
-            <Route index element={<ActivityDashboard />} />
-          </Route> */}
-          <Route path="/manual" element={<div>Manual (coming soon)</div>} />
-          <Route
-            path="/accessibility"
-            element={<div>Accessibility Settings (coming soon)</div>}
-          />
+
+          <Route path="/manual" element={<Manual />} />
+
+          <Route path="/accessibility" element={<Accessibility />} />
 
           {/* 404 */}
           <Route path="*" element={<Navigate to="/demo" replace />} />
