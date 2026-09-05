@@ -14,16 +14,30 @@
 }
 
 /* SVG circle colors via CSS so they pick up contrast variables */
-.pie_track {
-  stroke: var(--color-bg-card);
-}
-
-.pie_slice_avg {
+.pie_slice_rest {
   stroke: var(--color-teal);
 }
 
 .pie_slice_you {
   stroke: var(--color-accent);
+}
+
+/* ===== Average marker ===== */
+.pie_avg_tick {
+  stroke: var(--color-bg-card);
+  stroke-width: 2;
+}
+
+.pie_avg_leader {
+  stroke: var(--color-text);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.pie_avg_label {
+  fill: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
 }
 
 /* ===== Center content ===== */

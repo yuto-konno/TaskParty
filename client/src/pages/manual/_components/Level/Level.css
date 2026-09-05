@@ -1,0 +1,37 @@
+/* Numeric columns in levels table */
+.mn_num {
+  text-align: center;
+  font-weight: 600;
+}
+
+.mn_table th:nth-child(2),
+.mn_table th:nth-child(3) {
+  text-align: center;
+}
+
+.mn_note {
+  display: block;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+/* party ends frame */
+.mn_callout {
+  margin-top: 28px;
+  padding: 20px;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-reward);
+}
+
+.mn_calloutTitle {
+  margin: 0 0 8px;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mn_calloutBody {
+  margin: 0;
+  line-height: 1.6;
+}

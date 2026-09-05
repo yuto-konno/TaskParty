@@ -1,13 +1,24 @@
-import { useParams } from "react-router-dom";
-import { usePageTitle } from "../../../hooks/usePageTitle";
+import { useOutletContext } from "react-router-dom";
+import ActivitySidebar from "./_components/ActivitySidebar/ActivitySidebar";
+import LeftNav from "./_components/LeftNav/LeftNav";
+import DashboardPanel from "./_components/DashboardPanel/DashboardPanel";
 
-const PartyDetail = () => {
-  // get partyId from url
-  const { partyId } = useParams();
-  // Set a dynamic title
-  usePageTitle(`Party: ${partyId}`);
+const Dashboard = () => {
+  const [partyData, setPartyData] = useOutletContext();
+  const { party, userContribution, recentActivity } = partyData;
 
-  return <>Parties details - {partyId}</>;
+  return (
+    <div className="activity_body">
+      <LeftNav />
+      <DashboardPanel partyData={partyData} setPartyData={setPartyData} />
+      <ActivitySidebar
+        levelInfo={party.levelInfo}
+        userContribution={userContribution}
+        recentActivity={recentActivity}
+        memberCount={party.memberCount}
+      />
+    </div>
+  );
 };
 
-export default PartyDetail;
+export default Dashboard;
