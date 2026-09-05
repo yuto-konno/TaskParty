@@ -1,0 +1,103 @@
+.nqm_modal_panel {
+  border: 2px solid var(--color-accent) !important;
+}
+
+.nqm_modal_panel .modal_close_btn {
+  border: 2px solid var(--color-border) !important;
+}
+
+.nqm_modal_panel .modal_close_btn:hover {
+  border-color: var(--color-text) !important;
+}
+
+.nqm_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.nqm_field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nqm_label {
+  color: var(--color-text);
+}
+
+.nqm_row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.nqm_assign_select {
+  flex: 1;
+  min-width: 0;
+}
+
+.nqm_due_wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nqm_xp_section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nqm_xp_heading {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.nqm_xp_hint {
+  margin: 0;
+}
+
+.nqm_xp_row {
+  display: flex;
+  gap: 10px;
+}
+
+.nqm_xp_btn {
+  flex: 1;
+}
+
+.nqm_xp_error {
+  margin-top: 2px;
+}
+
+.nqm_actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.nqm_btn_cancel {
+  flex: 1;
+}
+
+.nqm_btn_create {
+  flex: 1;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .nqm_row {
+    flex-direction: column;
+  }
+
+  .nqm_xp_row {
+    flex-wrap: wrap;
+  }
+
+  .nqm_xp_btn {
+    flex: 1 1 calc(50% - 5px);
+  }
+}

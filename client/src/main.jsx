@@ -9,6 +9,7 @@ import YourParties from "./pages/parties/index.jsx";
 import Manual from "./pages/manual/index.jsx"; //le0482
 import Accessibility from "./pages/accessibility/index.jsx"; //le0482
 import Home from "./pages/home/index.jsx";
+import DemoModal from "./pages/demomodal/index.jsx";
 
 import ActivityLayout from "./pages/party/detail/layout.jsx";
 import ActivityDashboard from "./pages/party/detail/index.jsx";
@@ -50,7 +51,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="/manual" element={<Manual />} />
 
           <Route path="/accessibility" element={<Accessibility />} />
-
+          <Route path="/demomodal" element={<DemoModal />} />
           {/* 404 */}
           <Route path="*" element={<Navigate to="/demo" replace />} />
         </Routes>
