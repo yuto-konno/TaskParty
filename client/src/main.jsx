@@ -7,6 +7,8 @@ import "./index.css";
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
 import PartyDetail from "./pages/party/detail/index.jsx";
+import Manual from "./pages/manual/index.jsx"; //le0482
+import Accessibility from "./pages/accessibility/index.jsx";//le0482
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -43,10 +45,14 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             />
           </Route>
 
-          <Route path='/manual' element={<div>Manual (coming soon)</div>} />
+          <Route 
+            path='/manual'
+            element={<Manual />} 
+            />
+
           <Route
             path='/accessibility'
-            element={<div>Accessibility Settings (coming soon)</div>}
+            element={<Accessibility />}
           />
 
           {/* 404 */}
