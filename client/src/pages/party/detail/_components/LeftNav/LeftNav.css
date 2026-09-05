@@ -1,0 +1,24 @@
+.lnv_wrapper {
+  background-color: var(--color-bg-card);
+  display: flex;
+  flex-direction: column;
+  padding: 2em 1.5em;
+  gap: 2em;
+}
+.lnv_btn {
+  border: none;
+  background-color: inherit;
+  color: white;
+  justify-content: left;
+  padding: 1.3em 1em;
+}
+.lnv_btn:first-of-type {
+  margin-top: 10em;
+}
+.lnv_btn_selected {
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+}
+.lnv_link {
+  all: unset;
+}

@@ -6,9 +6,13 @@ import "./index.css";
 
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
-import PartyDetail from "./pages/party/detail/index.jsx";
+import Manual from "./pages/manual/index.jsx"; //le0482
+import Accessibility from "./pages/accessibility/index.jsx"; //le0482
 import Home from "./pages/home/index.jsx";
 
+import ActivityLayout from "./pages/party/detail/layout.jsx";
+import ActivityDashboard from "./pages/party/detail/index.jsx";
+import Member from "./pages/party/detail/member/index.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter
@@ -33,22 +37,19 @@ ReactDOM.createRoot(document.getElementById("root")).render(
               path="create"
               element={<div>Create a party (coming soon)</div>}
             />
-            <Route path="detail/:partyId" element={<PartyDetail />} />
-            <Route
-              path="detail/:partyId/member"
-              element={<div>Member (coming soon)</div>}
-            />
-            <Route
-              path="detail/:partyId/setting"
-              element={<div>Party Settings (coming soon)</div>}
-            />
+            <Route path="detail/:partyId" element={<ActivityLayout />}>
+              <Route index element={<ActivityDashboard />} />
+              <Route path="member" element={<Member />} />
+              <Route
+                path="setting"
+                element={<div>Party Settings (coming soon)</div>}
+              />
+            </Route>
           </Route>
 
-          <Route path="/manual" element={<div>Manual (coming soon)</div>} />
-          <Route
-            path="/accessibility"
-            element={<div>Accessibility Settings (coming soon)</div>}
-          />
+          <Route path="/manual" element={<Manual />} />
+
+          <Route path="/accessibility" element={<Accessibility />} />
 
           {/* 404 */}
           <Route path="*" element={<Navigate to="/demo" replace />} />
