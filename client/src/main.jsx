@@ -8,6 +8,7 @@ import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
 import Manual from "./pages/manual/index.jsx"; //le0482
 import Accessibility from "./pages/accessibility/index.jsx"; //le0482
+import Home from "./pages/home/index.jsx";
 
 import ActivityLayout from "./pages/party/detail/layout.jsx";
 import ActivityDashboard from "./pages/party/detail/index.jsx";
@@ -25,7 +26,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="/demo" element={<App />} />
 
           <Route path="home">
-            <Route index element={<div>Sign in / Sign up (coming soon)</div>} />
+            <Route index element={<Home />} />
           </Route>
 
           <Route path="/archive" element={<div>Archive (coming soon)</div>} />
@@ -39,12 +40,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <Route path="detail/:partyId" element={<ActivityLayout />}>
               <Route index element={<ActivityDashboard />} />
               <Route path="member" element={<Member />} />
+              <Route
+                path="setting"
+                element={<div>Party Settings (coming soon)</div>}
+              />
             </Route>
-
-            <Route
-              path="detail/:partyId/setting"
-              element={<div>Party Settings (coming soon)</div>}
-            />
           </Route>
 
           <Route path="/manual" element={<Manual />} />
