@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { Input, Text } from "../../../../../components";
 import "./styles.css";
 
-const RewardField = ({ level, xpRequired, value, placeholder, onChange }) => {
+const RewardField = ({ level, xpRequired, value, onChange }) => {
   const inputId = `create-party-reward-${level}`;
   const hasReward = value.trim().length > 0;
 
@@ -23,7 +23,7 @@ const RewardField = ({ level, xpRequired, value, placeholder, onChange }) => {
         type="text"
         value={value}
         maxLength={80}
-        placeholder={placeholder}
+        placeholder="Add a reward"
         className={`cp_rewardInput${hasReward ? "" : " cp_rewardInputEmpty"}`}
         onChange={(event) => onChange(level, event.target.value)}
       />
@@ -35,7 +35,6 @@ RewardField.propTypes = {
   level: PropTypes.number.isRequired,
   xpRequired: PropTypes.number.isRequired,
   value: PropTypes.string.isRequired,
-  placeholder: PropTypes.string.isRequired,
   onChange: PropTypes.func.isRequired,
 };
 

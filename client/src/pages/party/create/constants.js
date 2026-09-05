@@ -19,63 +19,11 @@ const REWARD_LEVELS = [
   { level: 10, xpRequired: 180 },
 ];
 
-const REWARD_SUGGESTIONS = {
-  "study-group": [
-    "Matcha together after class",
-    "Bubble tea run",
-    "",
-    "Cinema: the new Spider-Man!",
-    "",
-    "Picnic at the botanic garden",
-    "Karaoke night",
-    "",
-    "Weekend trip to Kangaroo Island",
-  ],
-  household: [
-    "Matcha together after class",
-    "Bubble tea run",
-    "Takeout night",
-    "",
-    "Movie night",
-    "",
-    "Dinner together",
-    "",
-    "Weekend getaway",
-  ],
-  friends: [
-    "Movie night",
-    "Picnic day",
-    "Beach trip",
-    "",
-    "Dinner together",
-    "",
-    "Karaoke night",
-    "",
-    "Weekend trip",
-  ],
-  "volunteer-group": [
-    "Coffee after volunteering",
-    "Team lunch",
-    "",
-    "Movie night",
-    "",
-    "Picnic together",
-    "Karaoke night",
-    "",
-    "Brunch on the balcony",
-  ],
-};
-
-export const createRewardRows = (partyType = DEFAULT_PARTY_TYPE) => {
-  const suggestions =
-    REWARD_SUGGESTIONS[partyType] ?? REWARD_SUGGESTIONS[DEFAULT_PARTY_TYPE];
-
-  return REWARD_LEVELS.map((rewardLevel, index) => ({
+export const createEmptyRewardRows = () =>
+  REWARD_LEVELS.map((rewardLevel) => ({
     ...rewardLevel,
     reward: "",
-    placeholder: suggestions[index] || "Add a reward (optional)",
   }));
-};
 
 export const TOTAL_REWARD_XP = REWARD_LEVELS.reduce(
   (total, rewardLevel) => total + rewardLevel.xpRequired,

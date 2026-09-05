@@ -13,7 +13,7 @@ import { usePageTitle } from "../../../hooks/usePageTitle";
 import PartyPreview from "./_components/PartyPreview/PartyPreview";
 import RewardField from "./_components/RewardField/RewardField";
 import {
-  createRewardRows,
+  createEmptyRewardRows,
   DEFAULT_PARTY_TYPE,
   PARTY_TYPE_OPTIONS,
   TOTAL_REWARD_XP,
@@ -34,9 +34,8 @@ const CreateParty = () => {
 
   const [partyName, setPartyName] = useState("");
   const [partyType, setPartyType] = useState(DEFAULT_PARTY_TYPE);
-  const [rewards, setRewards] = useState(() =>
-    createRewardRows(DEFAULT_PARTY_TYPE),
-  );
+  const [rewards, setRewards] = useState(createEmptyRewardRows);
+
   const [partyNameError, setPartyNameError] = useState("");
   const [showRewardHelp, setShowRewardHelp] = useState(false);
 
@@ -55,16 +54,7 @@ const CreateParty = () => {
   };
 
   const handlePartyTypeChange = (event) => {
-    const selectedType = event.target.value;
-    const suggestedRewards = createRewardRows(selectedType);
-
-    setPartyType(selectedType);
-    setRewards((currentRewards) =>
-      currentRewards.map((currentReward, index) => ({
-        ...currentReward,
-        placeholder: suggestedRewards[index].placeholder,
-      })),
-    );
+    setPartyType(event.target.value);
   };
 
   const handleRewardChange = (level, value) => {
@@ -151,7 +141,7 @@ const CreateParty = () => {
                     type="text"
                     value={partyName}
                     maxLength={80}
-                    placeholder="Party Name"
+                    placeholder="Enter party name"
                     error={partyNameError}
                     aria-describedby={
                       partyNameError
@@ -177,7 +167,7 @@ const CreateParty = () => {
                 <Select
                   id="create-party-type"
                   label="What kind of party?"
-                  hint="Only changes the example rewards we suggest."
+                  hint="Choose the category that best describes your party."
                   options={PARTY_TYPE_OPTIONS}
                   value={partyType}
                   className="cp_partyTypeSelect"
@@ -231,7 +221,6 @@ const CreateParty = () => {
                         level={reward.level}
                         xpRequired={reward.xpRequired}
                         value={reward.reward}
-                        placeholder={reward.placeholder}
                         onChange={handleRewardChange}
                       />
                     ))}
@@ -244,7 +233,6 @@ const CreateParty = () => {
                         level={reward.level}
                         xpRequired={reward.xpRequired}
                         value={reward.reward}
-                        placeholder={reward.placeholder}
                         onChange={handleRewardChange}
                       />
                     ))}
@@ -278,7 +266,8 @@ const CreateParty = () => {
                 <Text variant="muted" className="cp_endNoticeText">
                   A party archives itself when it reaches{" "}
                   <strong>level 10</strong>, or <strong>one year</strong> after
-                  it was created - whichever comes first. Everyone can still read the completed quests.
+                  it was created - whichever comes first. Everyone can still
+                  read the completed quests.
                 </Text>
               </section>
             </div>
