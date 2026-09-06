@@ -356,7 +356,7 @@ const YourParties = () => {
   return (
     <>
       <Header
-        logoHref="/party"
+        logoHref="/"
         navItems={navItems}
         userInitials={currentUser ? getInitials(currentUser.displayName) : "?"}
       />

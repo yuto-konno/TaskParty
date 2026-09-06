@@ -46,7 +46,11 @@ const Accessibility = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials={mockData.user.initials} />
+      <Header
+        logoHref="/"
+        navItems={NAV_ITEMS}
+        userInitials={mockData.user.initials}
+      />
 
       <main className="ac_container">
         <Heading as="h1" size="xl" className="ac_pageTitle">
@@ -57,11 +61,7 @@ const Accessibility = () => {
         </Text>
 
         <div className="ac_columns">
-          <Sound
-            sound={sound}
-            setSound={setSound}
-            playCue={playCue}
-          />
+          <Sound sound={sound} setSound={setSound} playCue={playCue} />
 
           <Display
             contrast={contrast}

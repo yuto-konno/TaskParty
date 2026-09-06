@@ -37,19 +37,19 @@ const Manual = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials='LT' />
+      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
 
-      <main className='mn_container'>
+      <main className="mn_container">
         {/* Page title */}
-        <Heading as='h1' size='xl' className='mn_pageTitle'>
+        <Heading as="h1" size="xl" className="mn_pageTitle">
           Manual
         </Heading>
-        <Text variant='muted' className='mn_pageIntro'>
+        <Text variant="muted" className="mn_pageIntro">
           How roles, levels and rewards work.
         </Text>
 
         {/* Section pills */}
-        <div className='mn_pills' role='tablist' aria-label='Manual sections'>
+        <div className="mn_pills" role="tablist" aria-label="Manual sections">
           {SECTIONS.map((s) => (
             <FilterPill
               key={s.id}
@@ -60,7 +60,7 @@ const Manual = () => {
           ))}
         </div>
 
-        <div className='mn_columns'>
+        <div className="mn_columns">
           <Role />
           <Level />
           <Guide />

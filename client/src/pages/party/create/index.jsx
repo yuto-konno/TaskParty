@@ -102,7 +102,7 @@ const CreateParty = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials="LT" />
+      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
 
       <main className="cp_main" aria-labelledby="create-party-title">
         <header className="cp_pageIntro">

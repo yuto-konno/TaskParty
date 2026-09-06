@@ -32,7 +32,7 @@ const ActivityLayout = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials="LT" />
+      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}
       {!loading && !error && <Outlet context={[data, setData]} />}

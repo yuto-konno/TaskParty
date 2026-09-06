@@ -80,7 +80,11 @@ const Archive = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials={currentUserInitials} />
+      <Header
+        logoHref="/"
+        navItems={NAV_ITEMS}
+        userInitials={currentUserInitials}
+      />
 
       <main className="ar_main" aria-labelledby="archive-title">
         <Heading as="h1" size="xl" id="archive-title">

@@ -32,7 +32,7 @@ const Home = () => {
 
   return (
     <>
-      <Header logoHref="/home" />
+      <Header logoHref="/" />
 
       <main className="auth_page">
         <div className="auth_content">

@@ -142,6 +142,7 @@ const PartySetting = () => {
   return (
     <>
       <Header
+        logoHref="/"
         navItems={createNavItems(sourceParty._id)}
         userInitials={getInitials(currentUser?.displayName ?? "LT")}
       />

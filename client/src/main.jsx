@@ -10,7 +10,6 @@ import YourParties from "./pages/party/index.jsx";
 import Manual from "./pages/manual/index.jsx";
 import Accessibility from "./pages/accessibility/index.jsx";
 import Home from "./pages/home/index.jsx";
-import DemoModal from "./pages/demomodal/index.jsx";
 import CreateParty from "./pages/party/create/index.jsx";
 
 import ActivityLayout from "./pages/party/detail/layout.jsx";
@@ -48,7 +47,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="/manual" element={<Manual />} />
 
           <Route path="/accessibility" element={<Accessibility />} />
-          <Route path="/demomodal" element={<DemoModal />} />
           {/* 404 */}
           <Route path="*" element={<Navigate to="/be" replace />} />
         </Routes>
