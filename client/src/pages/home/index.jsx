@@ -32,10 +32,7 @@ const Home = () => {
 
   return (
     <>
-      <Header
-        logoHref="/home"
-        rightSlot={<Link href="/accessibility">Accessibility options</Link>}
-      />
+      <Header logoHref="/home" />
 
       <main className="auth_page">
         <div className="auth_content">
