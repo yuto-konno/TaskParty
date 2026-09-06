@@ -16,6 +16,7 @@ import CreateParty from "./pages/party/create/index.jsx";
 import ActivityLayout from "./pages/party/detail/layout.jsx";
 import ActivityDashboard from "./pages/party/detail/index.jsx";
 import Member from "./pages/party/detail/member/index.jsx";
+import PartySetting from "./pages/party/setting/index.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter
@@ -40,10 +41,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <Route path="detail/:partyId" element={<ActivityLayout />}>
               <Route index element={<ActivityDashboard />} />
               <Route path="member" element={<Member />} />
-              <Route
-                path="setting"
-                element={<div>Party Settings (coming soon)</div>}
-              />
+              <Route path="setting" element={<PartySetting />} />
             </Route>
           </Route>
 
