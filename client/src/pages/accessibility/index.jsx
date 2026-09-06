@@ -49,6 +49,17 @@ const Accessibility = () => {
     if (shouldBeContrast !== isContrast) toggleContrast();
   }, [contrast]);
 
+  // TODO create hook for larger text later
+  useEffect(() => {
+    if (largerText === null) return;
+    const root = document.documentElement;
+    if (largerText) {
+      root.classList.add("larger-text");
+    } else {
+      root.classList.remove("larger-text");
+    }
+  }, [largerText]);
+
   const playCue = (file) => {
     const audio = new Audio(`/music/${file}`);
     audio.volume = (sound?.volume ?? 70) / 100;
@@ -80,9 +91,6 @@ const Accessibility = () => {
             contrast={contrast}
             setContrast={(newValue) => {
               setContrast(newValue);
-              // Sync ContrastContext so the "contrast" class is applied to <html>
-              const shouldBeContrast = newValue === "high";
-              if (shouldBeContrast !== isContrast) toggleContrast();
             }}
             largerText={largerText}
             setLargerText={setLargerText}
