@@ -1,0 +1,17 @@
+{
+  "partyMembers": [
+    { "value": "", "label": "Anyone in the party" },
+    { "value": "user-lt", "label": "Lukas (you)" },
+    { "value": "user-yk", "label": "Yuto" },
+    { "value": "user-jm", "label": "Tai" },
+    { "value": "user-am", "label": "Cuong" },
+    { "value": "user-hn", "label": "Joey" }
+  ],
+  "xpOptions": [
+    { "value": 10,  "label": "Quick" },
+    { "value": 25,  "label": "Standard" },
+    { "value": 50,  "label": "Solid" },
+    { "value": 100, "label": "Epic" }
+  ],
+  "createQuestEndpoint": "/api/quests"
+}

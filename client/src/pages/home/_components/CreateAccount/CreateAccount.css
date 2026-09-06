@@ -1,0 +1,87 @@
+.ca_form {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.5fr)
+    minmax(0, 1.5fr)
+    minmax(220px, 0.8fr);
+  gap: 30px;
+  align-items: start;
+}
+
+.ca_field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ca_label {
+  color: var(--color-text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ca_error {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.ca_error_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1.5px solid var(--color-error);
+  border-radius: 50%;
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.ca_show_password {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.ca_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding-top: 54px;
+}
+
+.ca_submit {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .ca_form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ca_actions {
+    grid-column: 1 / -1;
+    padding-top: 0;
+  }
+
+  .ca_submit {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ca_form {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .ca_actions {
+    grid-column: auto;
+  }
+
+  .ca_submit {
+    max-width: none;
+  }
+}
