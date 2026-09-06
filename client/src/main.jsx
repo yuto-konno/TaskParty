@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { ContrastProvider } from "./contexts/ContrastContext";
 import "./index.css";
+import Archive from "./pages/archive/index.jsx";
 
 import App from "./App.jsx";
 import YourParties from "./pages/parties/index.jsx";
@@ -30,7 +31,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <Route index element={<Home />} />
           </Route>
 
-          <Route path="/archive" element={<div>Archive (coming soon)</div>} />
+          <Route path="/archive" element={<Archive />} />
 
           <Route path="party">
             <Route index element={<YourParties />} />
