@@ -26,7 +26,6 @@ const mockLookupParty = async (inviteCode) => {
   return mockData.validCodes[normalized] ?? null;
 };
 
-/* ── Main component ─────────────────────────────────────────── */
 const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
   const [lookupState, setLookupState] = useState("idle"); // idle | loading | found | notFound
   const [foundParty, setFoundParty] = useState(null);
@@ -61,14 +60,12 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
   const segment3 = watch("segment3");
 
   const onSubmit = async (data) => {
-    console.log("data----", data);
     const inviteCode =
       `${data.segment1}${data.segment2}${data.segment3}`.toUpperCase();
     const payload = { inviteCode };
     try {
-      /// call api
+      /// TODO call api
       console.log("POST", mockData.joinPartyEndpoint, payload);
-      // onClick?.(payload, foundParty);
       onClose();
     } catch (err) {
       console.error("Failed to join party:", err);
@@ -130,29 +127,27 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title='Join a party' size='md'>
+    <Modal isOpen={isOpen} onClose={onClose} title="Join a party" size="md">
       <form onSubmit={handleSubmit(onSubmit)}>
-        {/* Description */}
-        <Text as='p' size='sm' variant='muted' className='jpm_description'>
+        <Text as="p" size="sm" variant="muted" className="jpm_description">
           Enter the nine characters someone shared with you. Case doesn&apos;t
           matter
         </Text>
 
-        {/* Invite code label */}
-        <Text as='p' size='sm' bold className='jpm_code_label'>
+        <Text as="p" size="sm" bold className="jpm_code_label">
           Invite code
         </Text>
 
-        <div className='jpm_inputs_row' onPaste={handlePaste}>
+        <div className="jpm_inputs_row" onPaste={handlePaste}>
           {/* Segment 1 */}
           <Input
             {...register("segment1")}
-            id='jpm_seg1'
-            type='text'
-            inputMode='text'
+            id="jpm_seg1"
+            type="text"
+            inputMode="text"
             maxLength={3}
-            autoComplete='off'
-            aria-label='Invite code — first 3 characters'
+            autoComplete="off"
+            aria-label="Invite code — first 3 characters"
             className={clsx(
               "jpm_seg_input",
               lookupState === "notFound" && "jpm_seg_error",
@@ -161,11 +156,11 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
           />
 
           <Text
-            as='span'
-            size='lg'
+            as="span"
+            size="lg"
             bold
-            className='jpm_dash'
-            aria-hidden='true'
+            className="jpm_dash"
+            aria-hidden="true"
           >
             –
           </Text>
@@ -173,12 +168,12 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
           {/* Segment 2 */}
           <Input
             {...register("segment2")}
-            id='jpm_seg2'
-            type='text'
-            inputMode='text'
+            id="jpm_seg2"
+            type="text"
+            inputMode="text"
             maxLength={3}
-            autoComplete='off'
-            aria-label='Invite code — middle 3 characters'
+            autoComplete="off"
+            aria-label="Invite code — middle 3 characters"
             className={clsx(
               "jpm_seg_input",
               lookupState === "notFound" && "jpm_seg_error",
@@ -187,11 +182,11 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
           />
 
           <Text
-            as='span'
-            size='lg'
+            as="span"
+            size="lg"
             bold
-            className='jpm_dash'
-            aria-hidden='true'
+            className="jpm_dash"
+            aria-hidden="true"
           >
             –
           </Text>
@@ -199,12 +194,12 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
           {/* Segment 3 */}
           <Input
             {...register("segment3")}
-            id='jpm_seg3'
-            type='text'
-            inputMode='text'
+            id="jpm_seg3"
+            type="text"
+            inputMode="text"
             maxLength={3}
-            autoComplete='off'
-            aria-label='Invite code — last 3 characters'
+            autoComplete="off"
+            aria-label="Invite code — last 3 characters"
             className={clsx(
               "jpm_seg_input",
               lookupState === "notFound" && "jpm_seg_error",
@@ -214,30 +209,30 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
         </div>
 
         {lookupState === "notFound" && (
-          <div className='jpm_not_found' role='alert'>
-            <Text as='span' size='sm' variant='error'>
+          <div className="jpm_not_found" role="alert">
+            <Text as="span" size="sm" variant="error">
               Party not found. Try again.
             </Text>
           </div>
         )}
 
         {lookupState === "found" && (
-          <Text as='p' size='sm' variant='success' className='jpm_status_msg'>
+          <Text as="p" size="sm" variant="success" className="jpm_status_msg">
             Party found!
           </Text>
         )}
 
         {lookupState === "found" && foundParty && (
           <>
-            <div className='jpm_party_card'>
-              <Badge variant='level' size='md' className='jpm_party_badge'>
+            <div className="jpm_party_card">
+              <Badge variant="level" size="md" className="jpm_party_badge">
                 LV {foundParty.level}
               </Badge>
-              <div className='jpm_party_info'>
-                <Text as='p' size='md' bold className='jpm_party_name'>
+              <div className="jpm_party_info">
+                <Text as="p" size="md" bold className="jpm_party_name">
                   {foundParty.name}
                 </Text>
-                <Text as='p' size='sm' variant='muted'>
+                <Text as="p" size="sm" variant="muted">
                   {foundParty.memberCount} members · {foundParty.openQuests}{" "}
                   open quests · created {foundParty.createdDate} · working
                   toward {foundParty.workingToward}
@@ -246,8 +241,8 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
             </div>
 
             {/* Privacy notice */}
-            <div className='jpm_notice' role='note'>
-              <Text as='p' size='sm'>
+            <div className="jpm_notice" role="note">
+              <Text as="p" size="sm">
                 Everyone in this party can see that you joined, and you can see
                 every quest, including ones written before you arrived. You can
                 leave at any time.
@@ -256,22 +251,21 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
           </>
         )}
 
-        {/* ── Action buttons ── */}
-        <div className='jpm_actions'>
+        <div className="jpm_actions">
           <Button
-            type='button'
-            variant='secondary'
-            size='md'
-            className='jpm_btn_cancel'
+            type="button"
+            variant="secondary"
+            size="md"
+            className="jpm_btn_cancel"
             onClick={onClose}
           >
             Cancel
           </Button>
           <Button
-            type='submit'
-            variant='primary'
-            size='md'
-            className='jpm_btn_join'
+            type="submit"
+            variant="primary"
+            size="md"
+            className="jpm_btn_join"
             disabled={isSubmitting}
           >
             Join

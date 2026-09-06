@@ -19,12 +19,20 @@ const PartyCard = ({
   nextDueLabel,
   nextLevel,
   members,
+  onClick,
 }) => {
   const visibleMembers = members.slice(0, 3);
   const overflowCount = Math.max(0, members.length - visibleMembers.length);
 
   return (
-    <article className="yp_party_card">
+    <article
+      className="yp_party_card"
+      onClick={onClick}
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={onClick ? (e) => e.key === "Enter" && onClick() : undefined}
+      style={onClick ? { cursor: "pointer" } : undefined}
+    >
       <div className="yp_party_card_header">
         <Heading as="h2" size="md" className="yp_party_name">
           {name}
@@ -50,9 +58,6 @@ const PartyCard = ({
         </Text>
       </div>
 
-      {/* Assessment 2.1 milestone deviation:
-    The dashboard shows Party XP progress so completing a Due Today
-    quest gives immediate visible XP feedback, as required by the brief */}
       <div className="yp_party_progress">
         {nextLevel ? (
           <>
@@ -133,6 +138,7 @@ PartyCard.propTypes = {
       initials: PropTypes.string.isRequired,
     }),
   ).isRequired,
+  onClick: PropTypes.func,
 };
 
 export default PartyCard;

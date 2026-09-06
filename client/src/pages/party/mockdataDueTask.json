@@ -1,0 +1,16 @@
+{
+  "data": {
+    "tasksDueToday": [
+      {
+        "_id": "task_101",
+        "title": "Take the bins out",
+        "partyName": "Barbie Club",
+        "isAssigned": false,
+        "assignedTo": "userId_1",
+        "dueDate": "2026-08-17 10:00",
+        "xp": 10,
+        "isCompleted": false
+      }
+    ]
+  }
+}
