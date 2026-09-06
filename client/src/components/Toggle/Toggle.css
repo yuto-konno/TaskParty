@@ -1,0 +1,86 @@
+/* ===== Toggle Wrapper ===== */
+.tgl_wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tgl_input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ===== Track ===== */
+.tgl_track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 70px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  flex-shrink: 0;
+  padding: 0 6px;
+  justify-content: flex-end;
+}
+
+.tgl_track_on {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  justify-content: flex-start;
+}
+
+/* ===== Thumb ===== */
+.tgl_thumb {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--color-text);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+  left: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tgl_thumb_on {
+  transform: translateY(-50%) translateX(38px);
+}
+
+/* ===== State label (On / Off text) ===== */
+.tgl_state_label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tgl_track_on .tgl_state_label {
+  color: var(--color-accent-text);
+  padding-left: 4px;
+}
+
+/* ===== External label ===== */
+.tgl_label_text {
+  font-size: 14px;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.tgl_disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}

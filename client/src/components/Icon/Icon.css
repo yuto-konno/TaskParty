@@ -1,0 +1,28 @@
+/* ===== Icon Base ===== */
+.icon_base {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: currentColor;
+}
+
+.icon_xs {
+  width: 12px;
+  height: 12px;
+}
+.icon_sm {
+  width: 16px;
+  height: 16px;
+}
+.icon_md {
+  width: 20px;
+  height: 20px;
+}
+.icon_lg {
+  width: 24px;
+  height: 24px;
+}
+.icon_xl {
+  width: 32px;
+  height: 32px;
+}

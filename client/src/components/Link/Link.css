@@ -1,0 +1,44 @@
+/* ===== Link Base ===== */
+.link_base {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  line-height: inherit;
+}
+
+.link_base:hover {
+  opacity: 0.8;
+}
+
+/* Default variant — yellow */
+.link_default {
+  color: var(--color-accent);
+  text-decoration-color: var(--color-accent);
+}
+
+/* Subtle variant — muted */
+.link_subtle {
+  color: var(--color-text-muted);
+  text-decoration-color: var(--color-border);
+}
+
+.link_subtle:hover {
+  color: var(--color-text);
+}
+
+/* When rendered as <button> */
+.link_btn {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.link_arrow {
+  font-style: normal;
+}

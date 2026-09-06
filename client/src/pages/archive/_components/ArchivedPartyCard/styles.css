@@ -1,0 +1,89 @@
+.ar_card {
+  display: flex;
+  min-width: 0;
+  min-height: 180px;
+  flex-direction: column;
+  padding: 18px;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.ar_cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ar_cardTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ar_cardLevel {
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+.ar_cardQuestCount {
+  margin-top: 8px;
+}
+
+.ar_cardQuestNumber {
+  font-weight: 700;
+}
+
+.ar_cardArchiveStatus {
+  position: relative;
+  min-height: 30px;
+  margin-top: 10px;
+}
+
+.ar_cardArchiveBar .pbar_track {
+  height: 30px;
+  background-color: transparent;
+  border-width: 2px;
+  border-radius: var(--radius-md);
+}
+
+.ar_cardArchiveBar .pbar_fill {
+  transition: none;
+}
+
+.ar_cardArchiveText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.ar_cardMembers {
+  display: flex;
+  align-items: center;
+  padding: 12px 0 0;
+  margin: auto 0 0;
+  list-style: none;
+}
+
+.ar_cardMemberItem + .ar_cardMemberItem {
+  margin-left: -4px;
+}
+
+.ar_cardMemberAvatar {
+  background-color: var(--color-bg-card-alt);
+  border: 1px solid var(--color-border);
+}
+
+.ar_cardArchiveText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  column-gap: 0.25em;
+  padding: 0 16px;
+  pointer-events: none;
+  column-gap: 0.25em;
+}

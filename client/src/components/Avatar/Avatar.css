@@ -1,0 +1,48 @@
+/* ===== Avatar Base ===== */
+.avatar_base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 700;
+  font-family: inherit;
+  color: #ffffff;
+  flex-shrink: 0;
+  user-select: none;
+  letter-spacing: 0.03em;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+}
+
+.avatar_sm {
+  width: 26px;
+  height: 26px;
+  font-size: 10px;
+}
+
+.avatar_md {
+  width: 34px;
+  height: 34px;
+  font-size: 12px;
+}
+
+.avatar_lg {
+  width: 44px;
+  height: 44px;
+  font-size: 16px;
+}
+
+/* ===== Overflow variant (+N) ===== */
+.avatar_overflow {
+  border: 2px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  background-color: var(--color-bg-card) !important;
+}
+
+/* ===== Contrast mode ===== */
+html.contrast .avatar_base {
+  border: 2px solid var(--color-accent);
+  background-color: #000000 !important;
+  color: var(--color-accent);
+}

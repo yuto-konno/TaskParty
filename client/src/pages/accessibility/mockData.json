@@ -1,0 +1,23 @@
+{
+  "user": {
+    "_id": "12345678",
+    "initials": "LT",
+    "accessibilityPreferences": {
+      "sound": {
+        "enabled": true,
+        "questCompleted": true,
+        "questDeleted": true,
+        "partyLevelUp": false,
+        "volume": 53
+      },
+      "display": {
+        "contrast": "standard",
+        "largerText": false
+      },
+      "screenReader": {
+        "announcementDetail": true,
+        "announceOtherMembersActivity": false
+      }
+    }
+  }
+}

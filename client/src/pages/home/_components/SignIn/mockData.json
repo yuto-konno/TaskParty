@@ -1,0 +1,29 @@
+{
+  "users": [
+    {
+      "_id": "u1",
+      "email": "tai@test.com",
+      "password": "pass1password1"
+    },
+    {
+      "_id": "u2",
+      "email": "thach@test.com",
+      "password": "pass2password2"
+    },
+    {
+      "_id": "u3",
+      "email": "malcolm@test.com",
+      "password": "pass3password3"
+    },
+    {
+      "_id": "u4",
+      "email": "yuto@test.com",
+      "password": "pass4password4"
+    },
+    {
+      "_id": "u5",
+      "email": "quan@test.com",
+      "password": "pass5password5"
+    }
+  ]
+}

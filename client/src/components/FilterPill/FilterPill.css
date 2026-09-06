@@ -1,0 +1,42 @@
+/* ===== FilterPill Base ===== */
+.fpill_base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-border);
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.fpill_base:hover {
+  border-color: var(--color-border-focus);
+  color: var(--color-text);
+}
+
+/* Active state */
+.fpill_active {
+  background-color: var(--color-nav-active-bg);
+  border-color: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+}
+
+.fpill_active:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-accent-text);
+}
+
+.fpill_count {
+  font-weight: 700;
+}

@@ -1,0 +1,52 @@
+import PropTypes from "prop-types";
+
+import { Badge, Checkbox, Heading, Text } from "../../../../components";
+
+import "./DueTaskCard.css";
+
+const DueTaskCard = ({ title, partyName, points, isCompleted, onComplete }) => {
+  return (
+    <article
+      className={`yp_due_task ${isCompleted ? "yp_due_task_completed" : ""}`}
+    >
+      <Checkbox
+        checked={isCompleted}
+        disabled={isCompleted}
+        variant={isCompleted ? "completed" : "default"}
+        label={`Complete ${title} quest`}
+        className="yp_due_checkbox"
+        onChange={onComplete}
+      />
+
+      <div className="yp_due_task_content">
+        <Heading as="h3" size="md" className="yp_due_task_title">
+          {title}
+        </Heading>
+
+        <div className="yp_due_task_meta">
+          <Text as="span" size="sm" variant="muted">
+            {partyName}
+          </Text>
+
+          <Text as="span" size="sm" variant={isCompleted ? "success" : "muted"}>
+            {isCompleted ? "Completed" : "Claimed by you"}
+          </Text>
+
+          <Badge variant="xp" size="sm">
+            {points} XP
+          </Badge>
+        </div>
+      </div>
+    </article>
+  );
+};
+
+DueTaskCard.propTypes = {
+  title: PropTypes.string.isRequired,
+  partyName: PropTypes.string.isRequired,
+  points: PropTypes.number.isRequired,
+  isCompleted: PropTypes.bool.isRequired,
+  onComplete: PropTypes.func.isRequired,
+};
+
+export default DueTaskCard;

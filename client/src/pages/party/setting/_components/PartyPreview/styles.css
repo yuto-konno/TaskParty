@@ -1,0 +1,72 @@
+.ps_preview {
+  min-width: 0;
+  padding: 18px;
+  background-color: var(--color-bg-card);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.ps_previewEyebrow {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.ps_previewHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.ps_previewTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ps_previewLevel {
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.ps_previewStats {
+  display: flex;
+  gap: 28px;
+  margin-top: 12px;
+  color: var(--color-text-muted);
+}
+
+.ps_previewStats strong {
+  color: var(--color-text);
+}
+
+.ps_previewReward {
+  min-height: 68px;
+  padding: 14px;
+  margin-top: 48px;
+  background-color: var(--color-bg-reward);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+}
+
+.ps_previewRewardLabel {
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.ps_previewRewardText {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.ps_preview .ps_previewTitleEmpty,
+.ps_preview .ps_previewRewardTextEmpty {
+  color: var(--color-text-muted);
+}
+
+.ps_saveStatus {
+  margin: 12px 0 0;
+  color: var(--color-success);
+  text-align: center;
+}

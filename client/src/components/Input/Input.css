@@ -1,0 +1,33 @@
+/* ===== Input Wrapper ===== */
+
+/* ===== Field ===== */
+.input_field {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: var(--color-bg-input);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s ease;
+  box-sizing: border-box;
+}
+
+.input_field::placeholder {
+  color: var(--color-text-dim);
+}
+
+.input_field:focus {
+  border-color: var(--color-border-focus);
+}
+
+/* ===== Error state ===== */
+.input_field.input_error {
+  border-color: var(--color-error);
+}
+
+.input_field.input_error:focus {
+  border-color: var(--color-error);
+}

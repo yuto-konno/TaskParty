@@ -1,0 +1,79 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Header, Heading, Text } from "../../components";
+import { usePageTitle } from "../../hooks/usePageTitle";
+import AuthSection from "./_components/AuthSection/AuthSection";
+import CreateAccount from "./_components/CreateAccount/CreateAccount";
+import SignIn from "./_components/SignIn/SignIn";
+import "./styles.css";
+
+const Home = () => {
+  const navigate = useNavigate();
+
+  const [activeSection, setActiveSection] = useState("signin");
+
+  usePageTitle(activeSection === "signin" ? "Sign in" : "Sign up");
+
+  const handleSignInSuccess = () => {
+    navigate("/party");
+  };
+
+  const handleCreateAccountSuccess = () => {
+    navigate("/party");
+  };
+
+  return (
+    <>
+      <Header logoHref="/" />
+
+      <main className="auth_page">
+        <div className="auth_content">
+          <section className="auth_hero" aria-labelledby="auth-main-title">
+            <Heading
+              as="h1"
+              size="xl"
+              id="auth-main-title"
+              className="auth_title"
+            >
+              Everything is better with a
+              <span className="auth_title_accent">party</span>.
+            </Heading>
+
+            <Text size="lg" variant="muted" className="auth_subtitle">
+              Share a task list with your peers to earn XP to level up and get
+              the rewards together.
+            </Text>
+          </section>
+
+          <div className="auth_sections">
+            <AuthSection
+              step="1"
+              title="Sign in"
+              description="Come back to your parties!"
+              isOpen={activeSection === "signin"}
+              onToggle={() => setActiveSection("signin")}
+            >
+              <SignIn onSuccess={handleSignInSuccess} />
+            </AuthSection>
+
+            <AuthSection
+              step="2"
+              title={
+                activeSection === "signup" ? "Sign up" : "Create an account"
+              }
+              description="Get your name on the list and start a party yourself."
+              isOpen={activeSection === "signup"}
+              onToggle={() => setActiveSection("signup")}
+            >
+              <CreateAccount onSuccess={handleCreateAccountSuccess} />
+            </AuthSection>
+          </div>
+
+          <div className="auth_bottom_rule" aria-hidden="true" />
+        </div>
+      </main>
+    </>
+  );
+};
+
+export default Home;

@@ -1,0 +1,45 @@
+{
+  "data": {
+    "summary": {
+      "totalParties": 3
+    },
+    "parties": [
+      {
+        "_id": "party_01",
+        "name": "COMP8011 Group 08",
+        "level": 7,
+        "achivedDate": "2026-08-16",
+        "totalQuest": 3,
+        "members": [
+          { "_id": "u1", "initials": "LT" },
+          { "_id": "u2", "initials": "YK" },
+          { "_id": "u3", "initials": "JD" }
+        ]
+      },
+      {
+        "_id": "party_02",
+        "name": "Clean room 505",
+        "level": 5,
+        "achivedDate": "2026-07-30",
+        "totalQuest": 4,
+        "members": [
+          { "_id": "u1", "initials": "LT" },
+          { "_id": "u4", "initials": "CQ" },
+          { "_id": "u5", "initials": "PS" },
+          { "_id": "u6", "initials": "JM" }
+        ]
+      },
+      {
+        "_id": "party_03",
+        "name": "The Great Debate",
+        "level": 3,
+        "achivedDate": "2025-12-15",
+        "totalQuest": 5,
+        "members": [
+          { "_id": "u1", "initials": "LT" },
+          { "_id": "u2", "initials": "YK" }
+        ]
+      }
+    ]
+  }
+}

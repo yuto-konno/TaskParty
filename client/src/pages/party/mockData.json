@@ -1,0 +1,54 @@
+{
+  "data": {
+    "user": {
+      "_id": "12345678",
+      "initials": "G8"
+    },
+    "summary": {
+      "totalParties": 3,
+      "totalQuestsWaiting": 7
+    },
+    "parties": [
+      {
+        "_id": "party_01",
+        "name": "COMP8011 Group 08",
+        "level": 7,
+        "currentXp": 400,
+        "quests": {
+          "totalOpenQuest": 4,
+          "totalMyQuest": 2,
+          "nextDue": "2026-08-17 10:00"
+        },
+        "reward": {
+          "nextLevel": 8,
+          "description": "Karaoke night"
+        },
+        "members": [
+          { "_id": "u1", "initials": "LT" },
+          { "_id": "u2", "initials": "YK" },
+          { "_id": "u3", "initials": "JD" }
+        ]
+      },
+      {
+        "_id": "party_02",
+        "name": "COMP8011 Group 08 Front end",
+        "level": 1,
+        "currentXp": 20,
+        "quests": {
+          "totalOpenQuest": 4,
+          "totalMyQuest": 2,
+          "nextDue": "2026-08-17 10:00"
+        },
+        "reward": {
+          "nextLevel": 2,
+          "description": "BBQ night"
+        },
+        "members": [
+          { "_id": "u1", "initials": "LT" },
+          { "_id": "u2", "initials": "YK" },
+          { "_id": "u3", "initials": "JD" }
+        ]
+      }
+    ]
+  }
+}

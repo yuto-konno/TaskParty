@@ -1,0 +1,109 @@
+import { useState, useEffect } from "react";
+import { Header, Heading, Text } from "../../components";
+import { useContrast } from "../../hooks/useContrast";
+import { usePageTitle } from "../../hooks/usePageTitle";
+import mockData from "./mockData.json";
+import "./styles.css";
+import ScreenReader from "./_components/ScreenReader/ScreenReader";
+import Display from "./_components/Display/Display";
+import Sound from "./_components/Sound/Sound";
+
+const NAV_ITEMS = [
+  { label: "Party", to: "/party", end: true },
+  { label: "Activity", to: "/" },
+  { label: "Manual", to: "/manual" },
+  { label: "Accessibility", to: "/accessibility" },
+];
+
+// TODO: API
+// GET /api/settings
+const fetchPreferences = async () => {
+  return mockData;
+};
+
+const Accessibility = () => {
+  usePageTitle("Accessibility");
+
+  const { isContrast, toggleContrast } = useContrast();
+
+  const [loaded, setLoaded] = useState(false);
+  const [sound, setSound] = useState(null);
+  const [contrast, setContrast] = useState(null);
+  const [largerText, setLargerText] = useState(null);
+  const [screenReader, setScreenReader] = useState(null);
+
+  useEffect(() => {
+    fetchPreferences().then((data) => {
+      const prefs = data.user.accessibilityPreferences;
+      setSound(prefs.sound);
+      setContrast(prefs.display.contrast);
+      setLargerText(prefs.display.largerText);
+      setScreenReader(prefs.screenReader);
+      setLoaded(true);
+    });
+  }, []);
+
+  useEffect(() => {
+    if (contrast === null) return;
+    const shouldBeContrast = contrast === "high";
+    if (shouldBeContrast !== isContrast) toggleContrast();
+  }, [contrast]);
+
+  // TODO create hook for larger text later
+  useEffect(() => {
+    if (largerText === null) return;
+    const root = document.documentElement;
+    if (largerText) {
+      root.classList.add("larger-text");
+    } else {
+      root.classList.remove("larger-text");
+    }
+  }, [largerText]);
+
+  const playCue = (file) => {
+    const audio = new Audio(`/music/${file}`);
+    audio.volume = (sound?.volume ?? 70) / 100;
+    audio.play();
+  };
+
+  if (!loaded) return null;
+
+  return (
+    <>
+      <Header
+        logoHref="/"
+        navItems={NAV_ITEMS}
+        userInitials={mockData.user.initials}
+      />
+
+      <main className="ac_container">
+        <Heading as="h1" size="xl" className="ac_pageTitle">
+          Accessibility
+        </Heading>
+        <Text variant="muted" className="ac_pageIntro">
+          Changes apply straight away and are saved to your account.
+        </Text>
+
+        <div className="ac_columns">
+          <Sound sound={sound} setSound={setSound} playCue={playCue} />
+
+          <Display
+            contrast={contrast}
+            setContrast={(newValue) => {
+              setContrast(newValue);
+            }}
+            largerText={largerText}
+            setLargerText={setLargerText}
+          />
+
+          <ScreenReader
+            screenReader={screenReader}
+            setScreenReader={setScreenReader}
+          />
+        </div>
+      </main>
+    </>
+  );
+};
+
+export default Accessibility;

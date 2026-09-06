@@ -1,0 +1,40 @@
+/* ===== Text Base ===== */
+.txt_base {
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.txt_xs {
+  font-size: 11px;
+}
+.txt_sm {
+  font-size: 13px;
+}
+.txt_md {
+  font-size: 15px;
+}
+.txt_lg {
+  font-size: 17px;
+}
+
+.txt_default {
+  color: var(--color-text);
+}
+.txt_muted {
+  color: var(--color-text-muted);
+}
+.txt_accent {
+  color: var(--color-accent);
+}
+.txt_error {
+  color: var(--color-error);
+}
+.txt_success {
+  color: var(--color-success);
+}
+
+.txt_bold {
+  font-weight: 700;
+}
