@@ -11,7 +11,7 @@ const NAV_ITEMS = [
   { label: "Accessibility", to: "/accessibility" },
 ];
 
-// TODO: replace with real endpoint when backend is ready
+// TODO: API
 const fetchActivityData = async (partyId) => {
   // await
   return mockData;

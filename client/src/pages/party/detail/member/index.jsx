@@ -6,12 +6,12 @@ import InviteMenu from "./_components/InviteMenu/InviteMenu";
 import mockData from "./mockData.json";
 import "./styles.css";
 
-// TODO: replace with real endpoint when backend is ready
+// TODO: API GET
 const fetchMemberData = async (partyId) => {
   return mockData;
 };
 
-// TODO: DELETE api
+// TODO: api DELETE
 const deleteMember = async (partyId, memberId) => {
   return { success: true };
 };

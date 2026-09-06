@@ -4,7 +4,7 @@ import { Text, Button } from "../../../../../../components";
 import PartyControl from "../PartyControl/PartyControl";
 import "./InviteMenu.css";
 
-// TODO: replace with real endpoint when backend is ready
+// TODO: API
 const generateCode = async (partyId) => {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
   return Array.from({ length: 9 }, () =>
