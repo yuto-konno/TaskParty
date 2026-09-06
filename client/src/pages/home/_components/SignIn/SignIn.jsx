@@ -1,131 +1,124 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import PropTypes from "prop-types";
-
 import { Button, Input, Text } from "../../../../components";
-
+import mockData from "./mockData.json";
 import "./SignIn.css";
 
-const SignIn = ({ users, onSuccess }) => {
+const signInSchema = z.object({
+  email: z
+    .string()
+    .min(1, "Email is required.")
+    .email("Enter a valid email address."),
+  password: z.string().min(1, "Password is required."),
+});
+
+// TODO: API
+// POST /api/auth/signIn
+const signIn = async (data) => {
+  const matched = mockData.users.find((u) => u.email === data.email);
+  if (!matched) throw Object.assign(new Error("email"), { field: "email" });
+  if (matched.password !== data.password)
+    throw Object.assign(new Error("password"), { field: "password" });
+  return { user: matched };
+};
+
+const SignIn = ({ onSuccess }) => {
   const [showPassword, setShowPassword] = useState(false);
 
-  const [form, setForm] = useState({
-    email: "",
-    password: "",
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(signInSchema),
+    defaultValues: { email: "", password: "" },
   });
 
-  const [error, setError] = useState("");
-
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-
-    setForm((currentForm) => ({
-      ...currentForm,
-      [name]: value,
-    }));
-
-    setError("");
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-
-    const normalizedEmail = form.email.trim().toLowerCase();
-
-    const matchedUser = users.find(
-      (user) => user.email.toLowerCase() === normalizedEmail,
-    );
-
-    if (!matchedUser) {
-      setError("email");
-      return;
+  const onSubmit = async (data) => {
+    try {
+      await signIn(data);
+      onSuccess();
+    } catch (err) {
+      if (err.field === "email") {
+        setError("email", { message: "email" });
+      } else {
+        setError("password", { message: "password" });
+      }
     }
-
-    if (matchedUser.password !== form.password) {
-      setError("password");
-      return;
-    }
-
-    setError("");
-    onSuccess();
   };
 
   return (
-    <form className="si_form" onSubmit={handleSubmit} noValidate>
+    <form className="si_form" onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="si_field">
-        <label htmlFor="signin-email" className="si_label">
+        <Text as="label" htmlFor="signin-email" className="si_label">
           Email address
-        </label>
-
+        </Text>
         <Text size="sm" variant="muted">
           Knock! Knock! Who are you?
         </Text>
-
         <Input
           id="signin-email"
-          name="email"
           type="email"
-          value={form.email}
-          onChange={handleChange}
-          error={error === "email" ? "Unknown email" : undefined}
+          autoComplete="username"
+          {...register("email")}
         />
-
-        {error === "email" && (
+        {errors.email && (
           <div className="si_error" role="alert">
-            <span className="si_error_icon" aria-hidden="true">
+            <Text as="span" className="si_error_icon" aria-hidden="true">
               !
-            </span>
-
+            </Text>
             <Text size="sm" variant="error" bold>
-              We don't recognise this address. Check again, or create an account
-              instead.
+              {errors.email.message}
             </Text>
           </div>
         )}
       </div>
 
       <div className="si_field">
-        <label htmlFor="signin-password" className="si_label">
+        <Text as="label" htmlFor="signin-password" className="si_label">
           Password
-        </label>
-
+        </Text>
         <Text size="sm" variant="muted">
           At least 12 characters.
         </Text>
-
         <Input
           id="signin-password"
-          name="password"
           type={showPassword ? "text" : "password"}
-          value={form.password}
-          onChange={handleChange}
-          error={error === "password" ? "Incorrect password" : undefined}
+          autoComplete="current-password"
+          {...register("password")}
         />
-
-        {error === "password" && (
+        {errors.password && (
           <div className="si_error" role="alert">
-            <span className="si_error_icon" aria-hidden="true">
+            <Text as="span" className="si_error_icon" aria-hidden="true">
               !
-            </span>
-
+            </Text>
             <Text size="sm" variant="error" bold>
-              That password doesn't match this account. Try again.
+              {errors.password.message}
             </Text>
           </div>
         )}
-
         <Button
           type="button"
           variant="secondary"
           className="si_show_password"
           aria-pressed={showPassword}
-          onClick={() => setShowPassword((current) => !current)}
+          onClick={() => setShowPassword((prev) => !prev)}
         >
           {showPassword ? "Hide password" : "Show password"}
         </Button>
       </div>
 
       <div className="si_actions">
-        <Button type="submit" size="lg" className="si_submit">
+        <Button
+          type="submit"
+          size="lg"
+          className="si_submit"
+          disabled={isSubmitting}
+        >
           Sign in
         </Button>
       </div>
@@ -134,12 +127,6 @@ const SignIn = ({ users, onSuccess }) => {
 };
 
 SignIn.propTypes = {
-  users: PropTypes.arrayOf(
-    PropTypes.shape({
-      email: PropTypes.string.isRequired,
-      password: PropTypes.string.isRequired,
-    }),
-  ).isRequired,
   onSuccess: PropTypes.func.isRequired,
 };
 

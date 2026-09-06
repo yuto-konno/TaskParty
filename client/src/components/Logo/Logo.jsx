@@ -16,17 +16,17 @@ const Logo = forwardRef(function Logo(
 ) {
   const content = (
     <>
-      <span className='logo_task'>Task</span>
-      <span className='logo_party'>Party</span>
+      <span className="logo_task">Task</span>
+      <span className="logo_party">Party</span>
     </>
   );
-
   if (href) {
     return (
       <a
         ref={ref}
         className={clsx("logo_base", `logo_${size}`, className)}
-        aria-label='TaskParty home'
+        aria-label="TaskParty home"
+        href={href}
         {...props}
       >
         {content}

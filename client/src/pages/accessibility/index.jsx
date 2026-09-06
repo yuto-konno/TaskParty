@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Header, Heading, Text } from "../../components";
+import { useContrast } from "../../hooks/useContrast";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import mockData from "./mockData.json";
 import "./styles.css";
@@ -14,31 +15,54 @@ const NAV_ITEMS = [
   { label: "Accessibility", to: "/accessibility" },
 ];
 
+// TODO: API
+// GET /api/settings
+const fetchPreferences = async () => {
+  return mockData;
+};
+
 const Accessibility = () => {
   usePageTitle("Accessibility");
 
-  // empty data default status
+  const { isContrast, toggleContrast } = useContrast();
+
   const [loaded, setLoaded] = useState(false);
   const [sound, setSound] = useState(null);
   const [contrast, setContrast] = useState(null);
   const [largerText, setLargerText] = useState(null);
   const [screenReader, setScreenReader] = useState(null);
-  const [initials, setInitials] = useState("");
 
-  // Simulate GET /api/settings
   useEffect(() => {
-    const prefs = mockData.user.accessibilityPreferences;
-    setSound(prefs.sound);
-    setContrast(prefs.display.contrast);
-    setLargerText(prefs.display.largerText);
-    setScreenReader(prefs.screenReader);
-    setInitials(mockData.user.initials);
-    setLoaded(true);
+    fetchPreferences().then((data) => {
+      const prefs = data.user.accessibilityPreferences;
+      setSound(prefs.sound);
+      setContrast(prefs.display.contrast);
+      setLargerText(prefs.display.largerText);
+      setScreenReader(prefs.screenReader);
+      setLoaded(true);
+    });
   }, []);
+
+  useEffect(() => {
+    if (contrast === null) return;
+    const shouldBeContrast = contrast === "high";
+    if (shouldBeContrast !== isContrast) toggleContrast();
+  }, [contrast]);
+
+  // TODO create hook for larger text later
+  useEffect(() => {
+    if (largerText === null) return;
+    const root = document.documentElement;
+    if (largerText) {
+      root.classList.add("larger-text");
+    } else {
+      root.classList.remove("larger-text");
+    }
+  }, [largerText]);
 
   const playCue = (file) => {
     const audio = new Audio(`/music/${file}`);
-    audio.volume = sound.volume / 100;
+    audio.volume = (sound?.volume ?? 70) / 100;
     audio.play();
   };
 
@@ -46,7 +70,11 @@ const Accessibility = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials={mockData.user.initials} />
+      <Header
+        logoHref="/"
+        navItems={NAV_ITEMS}
+        userInitials={mockData.user.initials}
+      />
 
       <main className="ac_container">
         <Heading as="h1" size="xl" className="ac_pageTitle">
@@ -57,15 +85,13 @@ const Accessibility = () => {
         </Text>
 
         <div className="ac_columns">
-          <Sound
-            sound={sound}
-            setSound={setSound}
-            playCue={playCue}
-          />
+          <Sound sound={sound} setSound={setSound} playCue={playCue} />
 
           <Display
             contrast={contrast}
-            setContrast={setContrast}
+            setContrast={(newValue) => {
+              setContrast(newValue);
+            }}
             largerText={largerText}
             setLargerText={setLargerText}
           />

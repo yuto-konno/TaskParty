@@ -6,11 +6,10 @@ import "./index.css";
 import Archive from "./pages/archive/index.jsx";
 
 import App from "./App.jsx";
-import YourParties from "./pages/parties/index.jsx";
-import Manual from "./pages/manual/index.jsx"; //le0482
-import Accessibility from "./pages/accessibility/index.jsx"; //le0482
+import YourParties from "./pages/party/index.jsx";
+import Manual from "./pages/manual/index.jsx";
+import Accessibility from "./pages/accessibility/index.jsx";
 import Home from "./pages/home/index.jsx";
-import DemoModal from "./pages/demomodal/index.jsx";
 import CreateParty from "./pages/party/create/index.jsx";
 
 import ActivityLayout from "./pages/party/detail/layout.jsx";
@@ -27,9 +26,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     >
       <ContrastProvider>
         <Routes>
-          <Route path="/demo" element={<App />} />
+          <Route path="/be" element={<App />} />
 
-          <Route path="home">
+          <Route path="/">
             <Route index element={<Home />} />
           </Route>
 
@@ -48,9 +47,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
           <Route path="/manual" element={<Manual />} />
 
           <Route path="/accessibility" element={<Accessibility />} />
-          <Route path="/demomodal" element={<DemoModal />} />
           {/* 404 */}
-          <Route path="*" element={<Navigate to="/demo" replace />} />
+          <Route path="*" element={<Navigate to="/be" replace />} />
         </Routes>
       </ContrastProvider>
     </BrowserRouter>

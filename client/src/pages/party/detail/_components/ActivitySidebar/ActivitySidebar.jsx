@@ -13,8 +13,13 @@ const ActivitySidebar = ({
   recentActivity,
   memberCount,
 }) => {
-  const { currentLevel, currentXP, nextLevelXP, rewardAtNextLevel } = levelInfo;
-  const xpToNext = nextLevelXP - currentXP;
+  const {
+    currentLevel,
+    currentXP,
+    nextLevelXP,
+    rewardAtNextLevel,
+    isMaxLevel,
+  } = levelInfo;
   const { myXp, avgXp } = userContribution;
 
   return (
@@ -24,25 +29,52 @@ const ActivitySidebar = ({
           <Heading as="h2" size="md">
             Level {currentLevel}
           </Heading>
-          <Text size="sm" variant="muted">
-            {xpToNext} XP to level {currentLevel + 1}
-          </Text>
+          {isMaxLevel ? (
+            <Text size="sm" variant="muted">
+              Max level reached
+            </Text>
+          ) : (
+            <Text size="sm" variant="muted">
+              {nextLevelXP - currentXP} XP to level {currentLevel + 1}
+            </Text>
+          )}
         </div>
-        <ProgressBar
-          value={currentXP}
-          max={nextLevelXP}
-          variant="xp"
-          showLabels
-          minLabel={`${currentXP} XP`}
-          maxLabel={`${nextLevelXP} XP`}
-        />
+
+        {isMaxLevel ? (
+          <Text size="xs" variant="muted">
+            {currentXP} XP earned beyond max level
+          </Text>
+        ) : (
+          <ProgressBar
+            value={currentXP}
+            max={nextLevelXP}
+            variant="xp"
+            showLabels
+            minLabel={`${currentXP} XP`}
+            maxLabel={`${nextLevelXP} XP`}
+          />
+        )}
+
         <div className="asb_reward">
-          <Text size="xs" bold className="asb_reward_label">
-            Reward at level {currentLevel + 1}
-          </Text>
-          <Text size="sm" bold variant="muted">
-            {rewardAtNextLevel}
-          </Text>
+          {isMaxLevel ? (
+            <>
+              <Text size="xs" bold className="asb_reward_label">
+                MAX LEVEL
+              </Text>
+              <Text size="sm" bold variant="muted">
+                No next reward
+              </Text>
+            </>
+          ) : (
+            <>
+              <Text size="xs" bold className="asb_reward_label">
+                Reward at level {currentLevel + 1}
+              </Text>
+              <Text size="sm" bold variant="muted">
+                {rewardAtNextLevel}
+              </Text>
+            </>
+          )}
         </div>
       </section>
 
@@ -103,10 +135,12 @@ ActivitySidebar.propTypes = {
   levelInfo: PropTypes.shape({
     currentLevel: PropTypes.number.isRequired,
     currentXP: PropTypes.number.isRequired,
-    nextLevelXP: PropTypes.number.isRequired,
+    nextLevelXP: PropTypes.number,
     rewardAtNextLevel: PropTypes.string.isRequired,
+    isMaxLevel: PropTypes.bool.isRequired,
   }).isRequired,
   userContribution: PropTypes.shape({
+    myRawXP: PropTypes.number,
     myXp: PropTypes.number.isRequired,
     avgXp: PropTypes.number.isRequired,
   }).isRequired,

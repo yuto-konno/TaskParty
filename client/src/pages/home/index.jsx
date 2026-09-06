@@ -1,14 +1,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-import { Header, Heading, Link, Text } from "../../components";
+import { Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
-
 import AuthSection from "./_components/AuthSection/AuthSection";
 import CreateAccount from "./_components/CreateAccount/CreateAccount";
 import SignIn from "./_components/SignIn/SignIn";
-import mockData from "./mockData.json";
-
 import "./styles.css";
 
 const Home = () => {
@@ -16,26 +12,19 @@ const Home = () => {
 
   const [activeSection, setActiveSection] = useState("signin");
 
-  const [users, setUsers] = useState(mockData.users);
-
   usePageTitle(activeSection === "signin" ? "Sign in" : "Sign up");
 
-  const handleAuthenticationSuccess = () => {
+  const handleSignInSuccess = () => {
     navigate("/party");
   };
 
-  const handleCreateUser = (newUser) => {
-    setUsers((currentUsers) => [...currentUsers, newUser]);
-
+  const handleCreateAccountSuccess = () => {
     navigate("/party");
   };
 
   return (
     <>
-      <Header
-        logoHref="/home"
-        rightSlot={<Link href="/accessibility">Accessibility options</Link>}
-      />
+      <Header logoHref="/" />
 
       <main className="auth_page">
         <div className="auth_content">
@@ -46,7 +35,7 @@ const Home = () => {
               id="auth-main-title"
               className="auth_title"
             >
-              Everything is better with a{" "}
+              Everything is better with a
               <span className="auth_title_accent">party</span>.
             </Heading>
 
@@ -64,7 +53,7 @@ const Home = () => {
               isOpen={activeSection === "signin"}
               onToggle={() => setActiveSection("signin")}
             >
-              <SignIn users={users} onSuccess={handleAuthenticationSuccess} />
+              <SignIn onSuccess={handleSignInSuccess} />
             </AuthSection>
 
             <AuthSection
@@ -76,7 +65,7 @@ const Home = () => {
               isOpen={activeSection === "signup"}
               onToggle={() => setActiveSection("signup")}
             >
-              <CreateAccount users={users} onCreateUser={handleCreateUser} />
+              <CreateAccount onSuccess={handleCreateAccountSuccess} />
             </AuthSection>
           </div>
 

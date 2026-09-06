@@ -2,98 +2,172 @@
   "userData": {
     "id": "userid_1"
   },
-  "party": {
-    "_id": "60d5f1111...",
-    "name": "COMP8011 Group 08",
-    "memberCount": 5,
-    "createdAt": "2026-08-16",
-    "currentUserId": "userid_1",
-    "levelInfo": {
-      "currentLevel": 7,
-      "currentXP": 95,
-      "nextLevelXP": 140,
-      "rewardAtNextLevel": "Karaoke night"
+  "parties": {
+    "party_01": {
+      "_id": "party_01",
+      "name": "COMP8011 Group 08",
+      "memberCount": 5,
+      "createdAt": "2026-08-16",
+      "currentUserId": "userid_1",
+      "totalXP": 0,
+      "rewardAtNextLevel": "Coffee run"
+    },
+    "party_02": {
+      "_id": "party_02",
+      "name": "Flat 20.01 at The Switch",
+      "memberCount": 3,
+      "createdAt": "2026-06-01",
+      "currentUserId": "userid_1",
+      "totalXP": 75,
+      "rewardAtNextLevel": "Takeout night"
     }
   },
-  "questsSummary": {
-    "all": 5,
-    "mine": 2,
-    "unclaimed": 1,
-    "done": 1
+  "quests": {
+    "party_01": [
+      {
+        "_id": "t01_01",
+        "title": "Create the UX/UI Wireframes",
+        "status": "uncompleted",
+        "assignedTo": "userid_1",
+        "assignedToName": "You",
+        "dueDate": "2026-08-20",
+        "xp": 25
+      },
+      {
+        "_id": "t01_02",
+        "title": "Draft the API contract for the quests endpoint",
+        "status": "uncompleted",
+        "assignedTo": "userid_1",
+        "assignedToName": "You",
+        "dueDate": "2026-08-22",
+        "xp": 25
+      },
+      {
+        "_id": "t01_03",
+        "title": "Book the room for Thursday",
+        "status": "uncompleted",
+        "assignedTo": null,
+        "assignedToName": null,
+        "dueDate": "2026-08-27",
+        "xp": 10
+      },
+      {
+        "_id": "t01_04",
+        "title": "Bring food to group meeting",
+        "status": "uncompleted",
+        "assignedTo": "userid_2",
+        "assignedToName": "Yuto",
+        "dueDate": "2026-08-25",
+        "xp": 10
+      },
+      {
+        "_id": "t01_05",
+        "title": "Summarise the SolarWinds case study",
+        "status": "uncompleted",
+        "assignedTo": "userid_3",
+        "assignedToName": "Tai",
+        "dueDate": "2026-08-28",
+        "xp": 25
+      }
+    ],
+    "party_02": [
+      {
+        "_id": "t02_01",
+        "title": "Take the bins out",
+        "status": "uncompleted",
+        "assignedTo": null,
+        "assignedToName": null,
+        "dueDate": "2026-08-18",
+        "xp": 10
+      },
+      {
+        "_id": "t02_02",
+        "title": "Vacuum the living room",
+        "status": "completed",
+        "assignedTo": "userid_1",
+        "assignedToName": "You",
+        "dueDate": "2026-08-17",
+        "xp": 25
+      },
+      {
+        "_id": "t02_03",
+        "title": "Buy dish soap and sponges",
+        "status": "uncompleted",
+        "assignedTo": "userid_2",
+        "assignedToName": "Yuto",
+        "dueDate": "2026-08-20",
+        "xp": 10
+      },
+      {
+        "_id": "t02_04",
+        "title": "Deep clean the bathroom",
+        "status": "completed",
+        "assignedTo": "userid_3",
+        "assignedToName": "Tai",
+        "dueDate": "2026-08-19",
+        "xp": 50
+      },
+      {
+        "_id": "t02_05",
+        "title": "Organise the pantry",
+        "status": "uncompleted",
+        "assignedTo": null,
+        "assignedToName": null,
+        "dueDate": "2026-08-24",
+        "xp": 10
+      }
+    ]
   },
-  "quests": [
-    {
-      "_id": "task_01",
-      "title": "Create the UX/UI Wireframes",
-      "status": "uncompleted",
-      "assignedTo": "userid_1",
-      "assignedToName": "You",
-      "dueDate": "2026-08-16",
-      "xp": 50
-    },
-    {
-      "_id": "task_02",
-      "title": "Draft the API contract for the quests endpoint",
-      "status": "uncompleted",
-      "assignedTo": "userid_1",
-      "assignedToName": "You",
-      "dueDate": "2026-08-20",
-      "xp": 40
-    },
-    {
-      "_id": "task_03",
-      "title": "Book the room for Thursday",
-      "status": "uncompleted",
-      "assignedTo": null,
-      "assignedToName": null,
-      "dueDate": "2026-08-27",
-      "xp": 15
-    },
-    {
-      "_id": "task_04",
-      "title": "Bring the food to group meeting",
-      "status": "completed",
-      "assignedTo": "userid_2",
-      "assignedToName": "Yuto",
-      "dueDate": "2026-08-18",
-      "xp": 20
-    },
-    {
-      "_id": "task_05",
-      "title": "Summarise the SolarWinds case study",
-      "status": "uncompleted",
-      "assignedTo": "userid_3",
-      "assignedToName": "Tai",
-      "dueDate": "2026-08-22",
-      "xp": 35
-    }
-  ],
   "userContribution": {
-    "myXp": 28,
-    "avgXp": 20,
-    "totalXp": 100
+    "party_01": { "myRawXP": 0, "myXp": 0, "avgXp": 20 },
+    "party_02": { "myRawXP": 25, "myXp": 33, "avgXp": 25 }
   },
-  "recentActivity": [
-    {
-      "_id": "act_01",
-      "userName": "Tai",
-      "action": "completed",
-      "target": "Summarise the SolarWinds case study",
-      "timeLabel": "2 hours ago"
-    },
-    {
-      "_id": "act_02",
-      "userName": "Yuto",
-      "action": "claimed",
-      "target": "Bring the food to group meeting",
-      "timeLabel": "Yesterday"
-    },
-    {
-      "_id": "act_03",
-      "userName": "You",
-      "action": "created",
-      "target": "Book the room for Thursday",
-      "timeLabel": "Monday"
-    }
-  ]
+  "recentActivity": {
+    "party_01": [
+      {
+        "_id": "act_p01_01",
+        "userName": "Tai",
+        "action": "claimed",
+        "target": "Summarise the SolarWinds case study",
+        "timeLabel": "2 hours ago"
+      },
+      {
+        "_id": "act_p01_02",
+        "userName": "You",
+        "action": "created",
+        "target": "Book the room for Thursday",
+        "timeLabel": "Monday"
+      },
+      {
+        "_id": "act_p01_03",
+        "userName": "Yuto",
+        "action": "claimed",
+        "target": "Bring food to group meeting",
+        "timeLabel": "Yesterday"
+      }
+    ],
+    "party_02": [
+      {
+        "_id": "act_p02_01",
+        "userName": "You",
+        "action": "completed",
+        "target": "Vacuum the living room",
+        "timeLabel": "Today"
+      },
+      {
+        "_id": "act_p02_02",
+        "userName": "Tai",
+        "action": "completed",
+        "target": "Deep clean the bathroom",
+        "timeLabel": "Yesterday"
+      },
+      {
+        "_id": "act_p02_03",
+        "userName": "Yuto",
+        "action": "claimed",
+        "target": "Buy dish soap and sponges",
+        "timeLabel": "Monday"
+      }
+    ]
+  }
 }

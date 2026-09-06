@@ -1,4 +1,5 @@
-import { Button } from "../../../../../components";
+import clsx from "clsx";
+import { Button, Link } from "../../../../../components";
 import "./LeftNav.css";
 import { useParams, useNavigate } from "react-router-dom";
 
@@ -8,15 +9,15 @@ const LeftNav = () => {
 
   return (
     <div className="lnv_wrapper">
-      <Button className="lnv_btn lnv_btn_selected">
-        <a href={`${partyId}`}>Quest</a>
-      </Button>
-      <Button className="lnv_btn" onClick={() => navigate(`member`)}>
+      <Link href={`${partyId}`} className={clsx("lnv_btn", "lnv_btn_selected")}>
+        Quest
+      </Link>
+      <Link href={`${partyId}/member`} className="lnv_btn">
         Member
-      </Button>
-      <Button className="lnv_btn" onClick={() => navigate(`setting`)}>
+      </Link>
+      <Link href={`${partyId}/setting`} className="lnv_btn">
         Setting
-      </Button>
+      </Link>
     </div>
   );
 };
