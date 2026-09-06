@@ -8,8 +8,8 @@ import Level from "./_components/Level/Level";
 import Guide from "./_components/Guide/Guide";
 
 const NAV_ITEMS = [
-  { label: "Party", to: "/party", end: true },
-  { label: "Activity", to: "/" },
+  { label: "Party", to: "/party" },
+  { label: "Archive", to: "/archive" },
   { label: "Manual", to: "/manual" },
   { label: "Accessibility", to: "/accessibility" },
 ];

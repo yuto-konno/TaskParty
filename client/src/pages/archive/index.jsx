@@ -1,34 +1,20 @@
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Header, Heading, Text } from "../../components";
-import mockData from "../../mocks/dao0042/mockData.json";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchivedPartyCard from "./_components/ArchivedPartyCard/ArchivedPartyCard";
+import mockData from "./mockData.json";
 import "./styles.css";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party", end: true },
-  { label: "Activity", to: "/" },
+  { label: "Archive", to: "/archive" },
   { label: "Manual", to: "/manual" },
   { label: "Accessibility", to: "/accessibility" },
 ];
 
-const getInitials = (displayName) => {
-  if (!displayName?.trim()) return "??";
-
-  const nameParts = displayName.trim().split(/\s+/);
-
-  if (nameParts.length === 1) {
-    return nameParts[0].slice(0, 2).toUpperCase();
-  }
-
-  return `${nameParts[0][0]}${nameParts.at(-1)[0]}`.toUpperCase();
-};
-
 const formatArchivedDate = (value) => {
   const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) return "Date unavailable";
-
   return new Intl.DateTimeFormat("en-AU", {
     day: "numeric",
     month: "short",
@@ -37,54 +23,40 @@ const formatArchivedDate = (value) => {
   }).format(date);
 };
 
-const usersById = new Map(mockData.users.map((user) => [user._id, user]));
-
-const questCountsByParty = mockData.tasks.reduce((counts, task) => {
-  counts.set(task.partyId, (counts.get(task.partyId) ?? 0) + 1);
-  return counts;
-}, new Map());
-
-const archivedParties = mockData.parties
-  .filter((party) => party.isArchived)
-  .sort(
-    (firstParty, secondParty) =>
-      new Date(secondParty.archivedAt) - new Date(firstParty.archivedAt),
-  )
-  .map((party) => ({
-    id: party._id,
-    name: party.name,
-    level: party.level,
-    questCount: questCountsByParty.get(party._id) ?? 0,
-    archivedAt: party.archivedAt,
-    archivedLabel: formatArchivedDate(party.archivedAt),
-    members: party.members.map((member) => {
-      const user = usersById.get(member.userId);
-      const displayName = user?.displayName ?? "Unknown member";
-
-      return {
-        id: member.userId,
-        displayName,
-        initials: getInitials(displayName),
-      };
-    }),
-  }));
-
-const currentUserInitials = getInitials(
-  usersById.get(mockData.currentUserId)?.displayName ?? "LT",
-);
+// TODO: API
+// GET /api/party/archive
+const fetchArchivedParties = async () => {
+  return mockData;
+};
 
 const Archive = () => {
   usePageTitle("Archive");
 
   const navigate = useNavigate();
+  const [parties, setParties] = useState([]);
+
+  useEffect(() => {
+    fetchArchivedParties().then((data) => {
+      const mapped = (data.data?.parties ?? []).map((party) => ({
+        id: party._id,
+        name: party.name,
+        level: party.level,
+        questCount: party.totalQuest,
+        archivedAt: party.achivedDate,
+        archivedLabel: formatArchivedDate(party.achivedDate),
+        members: party.members.map((m) => ({
+          id: m._id,
+          initials: m.initials,
+          displayName: m.initials,
+        })),
+      }));
+      setParties(mapped);
+    });
+  }, []);
 
   return (
     <>
-      <Header
-        logoHref="/"
-        navItems={NAV_ITEMS}
-        userInitials={currentUserInitials}
-      />
+      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
 
       <main className="ar_main" aria-labelledby="archive-title">
         <Heading as="h1" size="xl" id="archive-title">
@@ -101,9 +73,9 @@ const Archive = () => {
           Back
         </Button>
 
-        {archivedParties.length > 0 ? (
+        {parties.length > 0 ? (
           <section className="ar_grid" aria-label="Archived parties">
-            {archivedParties.map((party) => (
+            {parties.map((party) => (
               <ArchivedPartyCard key={party.id} party={party} />
             ))}
           </section>
