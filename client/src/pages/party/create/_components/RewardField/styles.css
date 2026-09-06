@@ -1,0 +1,52 @@
+.cp_rewardRow {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.cp_rewardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cp_rewardLevel {
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cp_rewardXp {
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.cp_rewardInput {
+  min-width: 0;
+}
+
+.cp_rewardInputEmpty {
+  border-style: dashed;
+}
+
+@media (max-width: 520px) {
+  .cp_rewardRow {
+    grid-template-columns: 1fr;
+  }
+
+  .cp_rewardMeta {
+    justify-content: flex-start;
+  }
+
+  .cp_rewardXp {
+    margin-left: auto;
+  }
+}

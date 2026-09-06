@@ -11,6 +11,7 @@ import Manual from "./pages/manual/index.jsx"; //le0482
 import Accessibility from "./pages/accessibility/index.jsx"; //le0482
 import Home from "./pages/home/index.jsx";
 import DemoModal from "./pages/demomodal/index.jsx";
+import CreateParty from "./pages/party/create/index.jsx";
 
 import ActivityLayout from "./pages/party/detail/layout.jsx";
 import ActivityDashboard from "./pages/party/detail/index.jsx";
@@ -35,10 +36,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
           <Route path="party">
             <Route index element={<YourParties />} />
-            <Route
-              path="create"
-              element={<div>Create a party (coming soon)</div>}
-            />
+            <Route path="create" element={<CreateParty />} />
             <Route path="detail/:partyId" element={<ActivityLayout />}>
               <Route index element={<ActivityDashboard />} />
               <Route path="member" element={<Member />} />
