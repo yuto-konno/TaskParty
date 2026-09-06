@@ -4,13 +4,12 @@ import { useNavigate } from "react-router-dom";
 import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 
-import DueTaskCard from "./_components/DueTaskCard/DueTaskCard";
-import PartyActionCard from "./_components/PartyActionCard/PartyActionCard";
-import PartyCard from "./_components/PartyCard/PartyCard";
-import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
-
 import mockData from "./mockData.json";
 import "./styles.css";
+import PartyCard from "./_components/PartyCard/PartyCard";
+import DueTaskCard from "./_components/DueTaskCard/DueTaskCard";
+import PartyActionCard from "./_components/PartyActionCard/PartyActionCard";
+import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
 
 // Assessment 2.1 uses screen-specific mock data containing only
 // the fields required by the Your Parties workflow.
@@ -418,10 +417,10 @@ const YourParties = () => {
           <JoinPartyModal
             isOpen={isJoinModalOpen}
             onClose={() => setIsJoinModalOpen(false)}
-            onJoin={handleJoinParty}
-            parties={parties}
-            tasks={tasks}
-            currentUserId={CURRENT_USER_ID}
+            onClick={handleJoinParty}
+            // parties={parties}
+            // tasks={tasks}
+            // currentUserId={CURRENT_USER_ID}
           />
 
           {joinMessage && (
