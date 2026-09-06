@@ -1,0 +1,12 @@
+.pctl_wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5em;
+  border-radius: 15px;
+  gap: 0.8em;
+  border: 2px solid var(--color-border);
+}
+
+.pctl_red_wrapper.pctl_wrapper {
+  border: 2px solid var(--color-error);
+}

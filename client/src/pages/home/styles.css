@@ -1,0 +1,82 @@
+/* ============================================================
+   Home / Authentication page
+   Prefix: auth_
+   ============================================================ */
+
+.auth_page {
+  flex: 1;
+  min-height: calc(100vh - 56px);
+  background-color: var(--color-bg);
+}
+
+.auth_content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 32px 70px;
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+
+.auth_hero {
+  padding-top: 4px;
+}
+
+.auth_title {
+  margin-bottom: 26px;
+}
+
+.auth_title_accent {
+  color: var(--color-accent);
+}
+
+.auth_subtitle {
+  max-width: 760px;
+}
+
+/* ============================================================
+   Accordion sections
+   ============================================================ */
+
+.auth_sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 46px;
+}
+
+/* ============================================================
+   Expanded form
+   ============================================================ */
+
+/* ============================================================
+   Bottom line from mock-up
+   ============================================================ */
+
+.auth_bottom_rule {
+  height: 1px;
+  margin-top: 160px;
+  background-color: var(--color-border-focus);
+  opacity: 0.55;
+}
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .auth_content {
+    padding: 24px 16px 50px;
+  }
+
+  .auth_sections {
+    margin-top: 32px;
+    gap: 20px;
+  }
+
+  .auth_bottom_rule {
+    margin-top: 90px;
+  }
+}

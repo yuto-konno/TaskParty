@@ -1,0 +1,115 @@
+/* ============================================================
+   Your Parties page
+   Prefix: yp_
+   ============================================================ */
+
+.yp_page {
+  flex: 1;
+  background-color: var(--color-bg);
+}
+
+.yp_content {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 42px 32px 72px;
+}
+
+.yp_intro {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+/* ============================================================
+   Party toolbar
+   ============================================================ */
+
+.yp_party_toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+
+/* ============================================================
+   Party layout
+   ============================================================ */
+
+.yp_party_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+/* ============================================================
+   Party actions layout
+   ============================================================ */
+
+.yp_action_grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 20px;
+}
+
+.yp_join_message {
+  margin-top: 16px;
+}
+
+/* ============================================================
+   Due today section
+   ============================================================ */
+
+.yp_due_section {
+  margin-top: 42px;
+}
+
+.yp_due_heading {
+  margin-bottom: 20px;
+  color: var(--color-text-muted);
+}
+
+.yp_due_list {
+  width: 100%;
+  max-width: 820px;
+}
+
+.yp_completion_message {
+  margin-top: 16px;
+}
+
+/* ============================================================
+   Tablet
+   ============================================================ */
+
+@media (max-width: 960px) {
+  .yp_party_grid,
+  .yp_action_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   Mobile
+   ============================================================ */
+
+@media (max-width: 640px) {
+  .yp_content {
+    padding: 30px 16px 50px;
+  }
+
+  .yp_intro {
+    margin-bottom: 28px;
+  }
+
+  .yp_party_grid,
+  .yp_action_grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .yp_due_section {
+    margin-top: 34px;
+  }
+}

@@ -40,9 +40,9 @@ const BoxButton = forwardRef(function BoxButton(
     >
       {children || (
         <>
-          {label != null && <span className='boxbtn_label'>{label}</span>}
+          {label != null && <span className="boxbtn_label">{label}</span>}
           {sublabel != null && (
-            <span className='boxbtn_sublabel'>{sublabel}</span>
+            <span className="boxbtn_sublabel">{sublabel}</span>
           )}
         </>
       )}

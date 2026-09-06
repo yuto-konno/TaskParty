@@ -1,0 +1,15 @@
+.mbr_invite_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.mbr_invite_code {
+  background-color: var(--color-bg-card);
+  text-align: center;
+  font-size: 1.5em;
+  border-radius: 5px;
+  border: 2px dotted var(--color-border);
+  padding: 10px 0;
+  margin-top: 1em;
+  font-weight: 700;
+}

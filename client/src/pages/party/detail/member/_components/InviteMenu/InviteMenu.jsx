@@ -1,0 +1,91 @@
+import { useState } from "react";
+import PropTypes from "prop-types";
+import { Text, Button } from "../../../../../../components";
+import PartyControl from "../PartyControl/PartyControl";
+import "./InviteMenu.css";
+
+// TODO: replace with real endpoint when backend is ready
+const generateCode = async (partyId) => {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  return Array.from({ length: 9 }, () =>
+    chars.charAt(Math.floor(Math.random() * chars.length)),
+  ).join("");
+};
+
+const InviteMenu = ({ party, onLeave, onArchive }) => {
+  const [inviteCode, setInviteCode] = useState(party.inviteCode);
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const formattedCode = inviteCode.match(/.{1,3}/g) ?? [];
+
+  const handleCopyCode = () => {
+    navigator.clipboard.writeText(inviteCode);
+  };
+
+  const handleRegenerate = async () => {
+    setIsGenerating(true);
+    try {
+      const newCode = await generateCode(party._id);
+      setInviteCode(newCode);
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  return (
+    <div className="mbr_invite_wrapper">
+      <Text as="div" bold variant="muted">
+        INVITE CODE
+      </Text>
+      <div className="mbr_invite_code">
+        {formattedCode.map((block, index) =>
+          index === formattedCode.length - 1 ? block : block + "  • ",
+        )}
+      </div>
+      <Text as="div" variant="muted">
+        Anyone with this code can join and see every quest in the party. It
+        expires on {party.inviteCodeExpiresLabel}, or when you regenerate it.
+      </Text>
+      <div className="mbr_btn_container">
+        <Button type="button" variant="secondary" onClick={handleCopyCode}>
+          Copy code
+        </Button>
+        <Button
+          type="button"
+          variant="secondary"
+          disabled={isGenerating}
+          onClick={handleRegenerate}
+        >
+          {isGenerating ? "Generating…" : "Regenerate"}
+        </Button>
+      </div>
+      <PartyControl
+        theme="red"
+        header="Leaving the party"
+        subText="Your XP stays with the party. You'll lose access to every quest, including ones you wrote."
+        btnText="Leave this party"
+        onClick={onLeave}
+      />
+      <PartyControl
+        header="Archiving"
+        subText={`This party archives automatically at level ${party.archiveAtLevel} or on ${party.archiveDateLabel}. You can archive it early.`}
+        btnText="Archive now"
+        onClick={onArchive}
+      />
+    </div>
+  );
+};
+
+InviteMenu.propTypes = {
+  party: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+    inviteCode: PropTypes.string.isRequired,
+    inviteCodeExpiresLabel: PropTypes.string.isRequired,
+    archiveAtLevel: PropTypes.number.isRequired,
+    archiveDateLabel: PropTypes.string.isRequired,
+  }).isRequired,
+  onLeave: PropTypes.func.isRequired,
+  onArchive: PropTypes.func.isRequired,
+};
+
+export default InviteMenu;

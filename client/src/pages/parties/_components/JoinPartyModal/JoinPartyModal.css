@@ -1,0 +1,119 @@
+/* ============================================================
+   Join Party modal
+   ============================================================ */
+
+.yp_join_form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.yp_join_description {
+  margin: 0;
+}
+
+.yp_join_fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.yp_join_code_label {
+  margin-bottom: 10px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.yp_join_inputs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.yp_join_segment_group {
+  display: contents;
+}
+
+.yp_join_segment {
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.yp_join_dash {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.yp_join_status {
+  margin: -4px 0 0;
+}
+
+.yp_join_party_card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+
+  border: 1px solid var(--color-border-focus);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card-alt);
+}
+
+.yp_join_party_level {
+  flex-shrink: 0;
+}
+
+.yp_join_party_info {
+  min-width: 0;
+}
+
+.yp_join_party_name {
+  margin: 0 0 6px;
+}
+
+.yp_join_notice {
+  padding: 14px 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-reward);
+}
+
+.yp_join_notice p {
+  margin: 0;
+}
+
+.yp_join_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .yp_join_inputs {
+    gap: 6px;
+  }
+
+  .yp_join_dash {
+    font-size: 16px;
+  }
+
+  .yp_join_party_card {
+    flex-direction: column;
+  }
+
+  .yp_join_actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .yp_join_actions .btn_base {
+    width: 100%;
+  }
+}

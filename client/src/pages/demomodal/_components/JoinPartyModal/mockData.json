@@ -1,0 +1,22 @@
+{
+  "validCodes": {
+    "HRJ4KM92T": {
+      "id": "party-waseda",
+      "name": "Waseda Team",
+      "level": 3,
+      "memberCount": 6,
+      "openQuests": 9,
+      "createdDate": "12 July",
+      "workingToward": "Molly tea at level 3"
+    },
+    "ABC123DEF": {
+      "id": "party-comp8011",
+      "name": "COMP8011 Group 08",
+      "level": 7,
+      "memberCount": 4,
+      "openQuests": 4,
+      "createdDate": "4 March",
+      "workingToward": "Karaoke night at level 8"
+    }
+  }
+}

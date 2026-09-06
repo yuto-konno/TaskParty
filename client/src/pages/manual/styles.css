@@ -1,0 +1,94 @@
+.mn_container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 40px 64px;
+  width: 100%;
+}
+
+.mn_pageTitle {
+  margin: 8px 0 4px;
+}
+
+.mn_pageIntro {
+  margin: 0 0 24px;
+}
+
+/* Sections */
+.mn_pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+/* Three-column */
+.mn_columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.mn_block {
+  min-width: 0;
+}
+
+.mn_blockTitle {
+  margin: 0 0 6px;
+}
+
+.mn_blockIntro {
+  margin: 0 0 20px;
+}
+
+/* Tables */
+.mn_table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--color-border-card);
+}
+
+.mn_table th,
+.mn_table td {
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid var(--color-border-card);
+  font-size: 14px;
+}
+
+.mn_table thead th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--color-bg-card-alt);
+}
+
+.mn_table td {
+  color: var(--color-text);
+}
+
+/* Yes / No cells */
+.mn_table td.mn_yes {
+  color: var(--color-teal);
+  font-weight: 700;
+}
+
+.mn_table td.mn_no {
+  color: var(--color-text-muted);
+}
+
+/* Display flexibility */
+@media (max-width: 1024px) {
+  .mn_columns {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mn_container {
+    padding: 24px 20px 48px;
+  }
+}
