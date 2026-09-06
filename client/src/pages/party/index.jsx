@@ -110,7 +110,7 @@ const YourParties = () => {
                 key={party._id}
                 name={party.name}
                 currentLevel={party.level}
-                xpTotal={0}
+                xpTotal={party.currentXp}
                 openQuestCount={party.quests.totalOpenQuest}
                 yourQuestCount={party.quests.totalMyQuest}
                 nextDueLabel={party.quests.nextDue}
@@ -118,7 +118,7 @@ const YourParties = () => {
                   party.reward
                     ? {
                         level: party.reward.nextLevel,
-                        xpRequired: 0,
+                        xpRequired: 420, // TODO create const for list level
                         reward: party.reward.description,
                       }
                     : null
