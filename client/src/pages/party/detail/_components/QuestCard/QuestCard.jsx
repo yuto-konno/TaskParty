@@ -1,13 +1,22 @@
 import { useState } from "react";
+import PropTypes from "prop-types";
 import { Checkbox, Text, Button } from "../../../../../components";
 import "./QuestCard.css";
 
-const QuestCard = ({ quest, userData, onDelete }) => {
+const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
   const [isChecked, setCheck] = useState(quest.status === "completed");
 
-  function handleCheck() {
-    setCheck((prev) => !prev);
-  }
+  const handleCheck = () => {
+    if (isChecked) return; // already completed — no undo
+
+    //TODO link to accessibility screen later
+    const audio = new Audio("/music/quest-completed.wav");
+    audio.volume = Math.max(0, Math.min(1, 70 / 100));
+    audio.play();
+
+    setCheck(true);
+    onComplete?.(quest);
+  };
 
   let assignedStatusMessage;
   switch (quest.assignedTo) {
@@ -26,22 +35,28 @@ const QuestCard = ({ quest, userData, onDelete }) => {
     month: "short",
   });
 
+  const isCompleted = quest.status === "completed";
+
   return (
     <li className="qc_list qc_list_menu_open">
       <div className="qc_top">
         <Checkbox
           label={quest.title}
           checked={isChecked}
+          disabled={isCompleted}
           onChange={handleCheck}
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />
-        <Button
-          variant="secondary"
-          className="qc_delete_btn"
-          onClick={() => onDelete(quest)}
-        >
-          X
-        </Button>
+        {!isCompleted && (
+          <Button
+            variant="secondary"
+            className="qc_delete_btn"
+            aria-label={`Delete quest: ${quest.title}`}
+            onClick={() => onDelete(quest)}
+          >
+            X
+          </Button>
+        )}
       </div>
       <div className="qc_details">
         <Text as="div" variant="muted">
@@ -56,6 +71,23 @@ const QuestCard = ({ quest, userData, onDelete }) => {
       </div>
     </li>
   );
+};
+
+QuestCard.propTypes = {
+  quest: PropTypes.shape({
+    _id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    status: PropTypes.string.isRequired,
+    assignedTo: PropTypes.string,
+    assignedToName: PropTypes.string,
+    dueDate: PropTypes.string.isRequired,
+    xp: PropTypes.number.isRequired,
+  }).isRequired,
+  userData: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+  }).isRequired,
+  onComplete: PropTypes.func,
+  onDelete: PropTypes.func.isRequired,
 };
 
 export default QuestCard;
