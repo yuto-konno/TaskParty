@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 
 import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
+import { getLevelInfo } from "./detail/constants";
 
 import mockData from "./mockData.json";
 import mockDueTasks from "./mockdataDueTask.json";
@@ -105,20 +106,22 @@ const YourParties = () => {
 
           {/* Party cards — data from GET /api/party */}
           <div className="yp_party_grid">
-            {parties.map((party) => (
+            {parties.map((party) => {
+              const levelInfo = getLevelInfo(party.currentXp);
+              return (
               <PartyCard
                 key={party._id}
                 name={party.name}
-                currentLevel={party.level}
-                xpTotal={party.currentXp}
+                currentLevel={levelInfo.currentLevel}
+                xpTotal={levelInfo.currentXP}
                 openQuestCount={party.quests.totalOpenQuest}
                 yourQuestCount={party.quests.totalMyQuest}
                 nextDueLabel={party.quests.nextDue}
                 nextLevel={
-                  party.reward
+                  party.reward && !levelInfo.isMaxLevel
                     ? {
-                        level: party.reward.nextLevel,
-                        xpRequired: 420, // TODO create const for list level
+                        level: levelInfo.currentLevel + 1,
+                        xpRequired: levelInfo.nextLevelXP,
                         reward: party.reward.description,
                       }
                     : null
@@ -130,7 +133,8 @@ const YourParties = () => {
                 }))}
                 onClick={() => navigate(`/party/detail/${party._id}`)}
               />
-            ))}
+              );
+            })}
           </div>
 
           <div className="yp_action_grid">
