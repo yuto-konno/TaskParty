@@ -52,6 +52,11 @@ const DashboardPanel = ({ partyData, setPartyData }) => {
 
   const handleCompleteQuest = async (quest) => {
     await completeTask();
+    const oldLevel = getLevelInfo(party.totalXP ?? 0).currentLevel;
+    const newLevel = getLevelInfo((party.totalXP ?? 0) + quest.xp).currentLevel;
+    if (newLevel > oldLevel) {
+      setTimeout(() => playCue("party-level-up.wav", 70), 1000);
+    }
 
     // TODO call fetchActivityData in layout again, simulate calculating at backend,useContext insted
     setPartyData((prev) => {
