@@ -58,7 +58,7 @@ const YourParties = () => {
     { label: "Party", to: "/party", end: true },
     { label: "Archive", to: "/archive" },
     { label: "Manual", to: "/manual" },
-    { label: "Setting", to: "/accessibility" },
+    { label: "Accessibility", to: "/accessibility" },
   ];
 
   const playCue = (file, volume) => {

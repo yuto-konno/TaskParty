@@ -24,7 +24,7 @@
   ],
   "parties": [
     {
-      "_id": "testgroup8parrty",
+      "_id": "party_01",
       "inviteCode": "BARBIE-9",
       "name": "Barbie Club",
       "partyType": "volunteer-group",
