@@ -1,8 +1,9 @@
 import { forwardRef } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import Logo from "../Logo/Logo";
 import Avatar from "../Avatar/Avatar";
+import Button from "../Button/Button";
 import "./Header.css";
 import PropTypes from "prop-types";
 
@@ -27,12 +28,13 @@ const Header = forwardRef(function Header(
   },
   ref,
 ) {
+  const navigate = useNavigate();
+
   return (
     <header ref={ref} className={clsx("header_root", className)} {...props}>
       <div className="header_inner">
-        {/* Left — logo */}
         <Logo href={logoHref} size="md" className="header_logo" />
-        {/* Centre — nav links */}
+
         {navItems.length > 0 && (
           <nav className="header_nav" aria-label="Main navigation">
             {navItems.map((item) => (
@@ -49,17 +51,31 @@ const Header = forwardRef(function Header(
             ))}
           </nav>
         )}
-        {/* Right — avatar */}
+
         <div className="header_right">
-          {rightSlot ??
-            (userInitials && (
-              <Avatar
-                initials={userInitials}
-                size="md"
-                className="header_avatar"
-                aria-label={`User ${userInitials}`}
-              />
-            ))}
+          {rightSlot ?? (
+            <>
+              {userInitials && (
+                <>
+                  <Avatar
+                    initials={userInitials}
+                    size="md"
+                    className="header_avatar"
+                    aria-label={`User ${userInitials}`}
+                  />
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    className="header_signout"
+                    onClick={() => navigate("/")}
+                  >
+                    Sign out
+                  </Button>
+                </>
+              )}
+            </>
+          )}
         </div>
       </div>
     </header>

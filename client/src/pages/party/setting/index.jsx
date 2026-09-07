@@ -141,12 +141,6 @@ const PartySetting = () => {
 
   return (
     <>
-      <Header
-        logoHref="/"
-        navItems={createNavItems(sourceParty._id)}
-        userInitials={getInitials(currentUser?.displayName ?? "LT")}
-      />
-
       <main className="ps_main" aria-labelledby="party-setting-title">
         <header className="ps_pageIntro">
           <Heading as="h1" size="xl" id="party-setting-title">
@@ -312,7 +306,7 @@ const PartySetting = () => {
                   variant="secondary"
                   size="lg"
                   className="ps_actionButton"
-                  onClick={() => navigate(`/party/detail/${sourceParty._id}`)}
+                  onClick={() => navigate(`/party/detail/${partyId}`)}
                 >
                   Back
                 </Button>
