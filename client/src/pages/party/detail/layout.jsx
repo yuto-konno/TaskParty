@@ -3,7 +3,7 @@ import { Outlet, useParams } from "react-router-dom";
 import { Header } from "../../../components";
 import { getLevelInfo } from "./constants";
 import "./styles.css";
-import mockData from "./mockData.json";
+import mockData from "../../../data/mockData.json";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },

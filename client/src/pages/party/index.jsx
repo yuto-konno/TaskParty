@@ -5,7 +5,7 @@ import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { getLevelInfo } from "./detail/constants";
 
-import mockData from "./mockData.json";
+import mockData from "../../data/mockData.json";
 import mockDueTasks from "./mockdataDueTask.json";
 import accessibilityMockData from "../accessibility/mockData.json";
 import "./styles.css";
