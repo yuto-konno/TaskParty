@@ -1,0 +1,54 @@
+{
+  "data": {
+    "user": {
+      "_id": "12345678",
+      "initials": "G8"
+    },
+    "summary": {
+      "totalParties": 2,
+      "totalQuestsWaiting": 7
+    },
+    "parties": [
+      {
+        "_id": "party_01",
+        "name": "COMP8011 Group 08",
+        "level": 6,
+        "currentXp": 400,
+        "quests": {
+          "totalOpenQuest": 5,
+          "totalMyQuest": 0,
+          "nextDue": "2026-08-17 10:00"
+        },
+        "reward": {
+          "nextLevel": 7,
+          "description": "Coffee run"
+        },
+        "members": [
+          { "_id": "u1", "initials": "LT" },
+          { "_id": "u2", "initials": "YK" },
+          { "_id": "u3", "initials": "JD" }
+        ]
+      },
+      {
+        "_id": "party_02",
+        "name": "Flat 20.01 at The Switch",
+        "level": 3,
+        "currentXp": 75,
+        "quests": {
+          "totalOpenQuest": 3,
+          "totalMyQuest": 1,
+          "nextDue": "2026-08-18 09:00"
+        },
+        "reward": {
+          "nextLevel": 4,
+          "description": "Takeout night"
+        },
+        "members": [
+          { "_id": "u1", "initials": "LT" },
+          { "_id": "u2", "initials": "YK" },
+          { "_id": "u3", "initials": "JD" }
+        ]
+      }
+    ]
+  }
+}
