@@ -10,7 +10,7 @@ import Sound from "./_components/Sound/Sound";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party", end: true },
-  { label: "Archive", to: "/" },
+  { label: "Archive", to: "/archive" },
   { label: "Manual", to: "/manual" },
   { label: "Accessibility", to: "/accessibility" },
 ];

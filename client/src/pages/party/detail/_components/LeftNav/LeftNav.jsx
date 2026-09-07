@@ -1,10 +1,9 @@
 import clsx from "clsx";
 import { Button, Link } from "../../../../../components";
 import "./LeftNav.css";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 const LeftNav = () => {
-  const navigate = useNavigate();
   const { partyId } = useParams();
 
   return (
@@ -17,6 +16,9 @@ const LeftNav = () => {
       </Link>
       <Link href={`${partyId}/setting`} className="lnv_btn">
         Setting
+      </Link>
+      <Link href="/party" className="lnv_btn">
+        ← Back to Parties
       </Link>
     </div>
   );

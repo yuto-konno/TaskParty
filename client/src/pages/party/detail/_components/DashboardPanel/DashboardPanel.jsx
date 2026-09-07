@@ -52,6 +52,11 @@ const DashboardPanel = ({ partyData, setPartyData }) => {
 
   const handleCompleteQuest = async (quest) => {
     await completeTask();
+    const oldLevel = getLevelInfo(party.totalXP ?? 0).currentLevel;
+    const newLevel = getLevelInfo((party.totalXP ?? 0) + quest.xp).currentLevel;
+    if (newLevel > oldLevel) {
+      setTimeout(() => playCue("party-level-up.wav", 70), 1000);
+    }
 
     // TODO call fetchActivityData in layout again, simulate calculating at backend,useContext insted
     setPartyData((prev) => {
@@ -147,6 +152,11 @@ const DashboardPanel = ({ partyData, setPartyData }) => {
       </Text>
       <Text className="dsb_secondary_text">
         {party.memberCount} members · created {formattedDate}
+      </Text>
+
+      <Text as="div" variant="muted" className="dsb_secondary_text">
+        !!! Completing a quest is forever - like sending a text to your ex.
+        Think before you tick.
       </Text>
 
       <nav className="dsb_quest_nav">

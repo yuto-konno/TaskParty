@@ -9,7 +9,7 @@
       "memberCount": 5,
       "createdAt": "2026-08-16",
       "currentUserId": "userid_1",
-      "totalXP": 0,
+      "totalXP": 400,
       "rewardAtNextLevel": "Coffee run"
     },
     "party_02": {
@@ -120,7 +120,7 @@
   },
   "userContribution": {
     "party_01": { "myRawXP": 0, "myXp": 0, "avgXp": 20 },
-    "party_02": { "myRawXP": 25, "myXp": 33, "avgXp": 25 }
+    "party_02": { "myRawXP": 25, "myXp": 33, "avgXp": 33 }
   },
   "recentActivity": {
     "party_01": [
