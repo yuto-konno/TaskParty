@@ -1,0 +1,9 @@
+### [AUTH-ERR-1] No token -> 401
+GET {{baseUrl}}/api/parties
+Accept: application/json
+
+###
+
+### [AUTH-ERR-2] Bad token -> 401
+GET {{baseUrl}}/api/parties
+Authorization: Bearer invalidtoken123
