@@ -6,6 +6,12 @@ import morgan from 'morgan';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import connectDB from './config/db.js';
+import { errorHandler } from './middleware/errorMiddleware.js';
+import authRoutes from './routes/api/authRoutes.js';
+import partyRoutes from './routes/api/partyRoutes.js';
+import settingRoutes from './routes/api/settingRoutes.js';
+
 // Helper for __dirname in ES Modules
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,19 +39,15 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 // MongoDB Connection
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch((err) => console.error('MongoDB connection error:', err));
 
 // Routes
-app.get('/api', (req, res) => {
-  res.json({ message: 'Welcome to the MERN Stack API' });
-});
 
-// Use Routes
-import itemsRouter from './routes/api/items.js';
-app.use('/api/items', itemsRouter);
+app.use('/api/auth', authRoutes);
+app.use('/api/parties', partyRoutes);
+app.use('/api/party', partyRoutes);
+app.use('/api/settings', settingRoutes);
+
+app.use(errorHandler); // CUOI CUNG
 
 // Serve static assets if in production
 if (process.env.NODE_ENV === 'production') {

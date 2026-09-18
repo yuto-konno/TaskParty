@@ -4,6 +4,12 @@ import bcrypt from 'bcryptjs';
 
 const userSchema = new mongoose.Schema(
   {
+    displayName: {
+      type: String,
+      trim: true,
+      maxlength: 10,
+      default: '',
+    },
     email: {
       type: String,
       required: [true, 'Please provide a password'],
@@ -57,11 +63,6 @@ const userSchema = new mongoose.Schema(
         },
 
         largerText: {
-          type: Boolean,
-          default: false,
-        },
-
-        reduceMotion: {
           type: Boolean,
           default: false,
         },
