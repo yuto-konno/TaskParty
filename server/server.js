@@ -43,11 +43,10 @@ app.use(morgan('dev'));
 // Routes
 
 app.use('/api/auth', authRoutes);
-app.use('/api/parties', partyRoutes);
 app.use('/api/party', partyRoutes);
 app.use('/api/settings', settingRoutes);
 
-app.use(errorHandler); // CUOI CUNG
+app.use(errorHandler);
 
 // Serve static assets if in production
 if (process.env.NODE_ENV === 'production') {
