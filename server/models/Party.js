@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 
+const INVITE_CODE_LENGTH = 9;
 // Party level schema
 
 const partyLevelSchema = new mongoose.Schema(
@@ -19,7 +20,6 @@ const partyLevelSchema = new mongoose.Schema(
 
     reward: {
       type: String,
-      trim: true,
       maxlength: 300,
       default: '',
     },
@@ -71,20 +71,17 @@ const partySchema = new mongoose.Schema(
     name: {
       type: String,
       required: true,
-      trim: true,
       maxlength: 100,
     },
 
     partyType: {
       type: String,
       required: true,
-      trim: true,
       maxlength: 50,
     },
 
     description: {
       type: String,
-      trim: true,
       maxlength: 500,
       default: '',
     },
@@ -162,7 +159,6 @@ const partySchema = new mongoose.Schema(
       required: true,
       unique: true,
       uppercase: true,
-      trim: true,
       minlength: INVITE_CODE_LENGTH,
       maxlength: INVITE_CODE_LENGTH,
       match: /^[A-Z0-9]{9}$/,

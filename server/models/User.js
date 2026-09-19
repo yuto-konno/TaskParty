@@ -1,20 +1,17 @@
 import bcrypt from 'bcryptjs';
 import mongoose from 'mongoose';
-import bcrypt from 'bcryptjs';
 
 const userSchema = new mongoose.Schema(
   {
     displayName: {
       type: String,
-      trim: true,
       maxlength: 10,
       default: '',
     },
     email: {
       type: String,
-      required: [true, 'Please provide a password'],
+      required: [true, 'Please use another email'],
       unique: true,
-
       maxlength: 255,
     },
 
