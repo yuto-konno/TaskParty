@@ -1,9 +1,43 @@
+@baseUrl           = http://localhost:5000
+@authToken         = <token leader's party>
+@authTokenMember   = <token members' party>
+@authTokenStranger = <token stranger>
+@partyId           = <party _id>
+@taskId            = <task _id>
+@inviteCode        = <inviteCode>
+
+
+### [HEALTH-1] Server status
+POST {{baseUrl}}/api/auth/status
+Accept: application/json
+
+### [HEALTH-2] Server status with middleware error no token
+POST {{baseUrl}}/api/auth/statusprotect
+Accept: application/json
+
+### [HEALTH-3] get token demo
+POST {{baseUrl}}/api/auth/tokendemo
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "pass1password1" }
+
+### [HEALTH-4] Server status with middleware ok w token (Run health-2, change token at line 2, run health-4)
+POST {{baseUrl}}/api/auth/statusprotect
+Accept: application/json
+Authorization: Bearer {{authToken}}
+
 ### [AUTH-ERR-1] No token -> 401
 GET {{baseUrl}}/api/parties
 Accept: application/json
 
-###
 
 ### [AUTH-ERR-2] Bad token -> 401
 GET {{baseUrl}}/api/parties
 Authorization: Bearer invalidtoken123
+
+
+### [SEED] Sign in
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "pass1password1" }
