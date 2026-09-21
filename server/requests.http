@@ -1,6 +1,5 @@
 @baseUrl           = http://localhost:5000
-### @authToken         = <token leader's party>
-@authToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhYjEyYWYwOTQ0ZDYzM2JiODcxYzAwZSIsImlhdCI6MTc4OTk5NTc5MSwiZXhwIjoxNzkyNTg3NzkxfQ.KhAATFok4GXD0HlTJH45N4hwGXwyKMSqa0Q4ML-Myj8
+@authToken         = <token leader's party>
 @authTokenMember   = <token members' party>
 @authTokenStranger = <token stranger>
 @partyId           = <party _id>
@@ -22,7 +21,7 @@ Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
 
-### [HEALTH-4] Server status with middleware ok w token (Run health-2, copy token at line 3, run health-4)
+### [HEALTH-4] Server status with middleware ok w token (Run health-2, change token at line 2, run health-4)
 POST {{baseUrl}}/api/auth/statusprotect
 Accept: application/json
 Authorization: Bearer {{authToken}}
