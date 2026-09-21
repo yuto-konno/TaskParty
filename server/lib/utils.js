@@ -1,3 +1,5 @@
+import jwt from 'jsonwebtoken';
+
 const INVITE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
 
 // 2 char initials

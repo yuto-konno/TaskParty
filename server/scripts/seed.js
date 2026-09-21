@@ -27,19 +27,19 @@ const seed = async () => {
   console.log('Cleared existing data.');
 
   const users = await User.create([
-    { displayName: 'Tai', email: 'tai@test.com', password: 'pass1password1' },
+    { displayName: 'TI', email: 'tai@test.com', password: 'pass1password1' },
     {
-      displayName: 'Thach',
+      displayName: 'TH',
       email: 'thach@test.com',
       password: 'pass2password2',
     },
     {
-      displayName: 'Malcolm',
+      displayName: 'MM',
       email: 'malcolm@test.com',
       password: 'pass3password3',
     },
-    { displayName: 'Yuto', email: 'yuto@test.com', password: 'pass4password4' },
-    { displayName: 'Quan', email: 'quan@test.com', password: 'pass5password5' },
+    { displayName: 'YO', email: 'yuto@test.com', password: 'pass4password4' },
+    { displayName: 'QN', email: 'quan@test.com', password: 'pass5password5' },
   ]);
 
   const [tai, thach, malcolm] = users;
