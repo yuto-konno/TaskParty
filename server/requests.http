@@ -1,4 +1,4 @@
-@baseUrl           = http://localhost:5000
+@baseUrl           = http://localhost:50001
 @authToken         = <token leader's party>
 @authTokenMember   = <token members' party>
 @authTokenStranger = <token stranger>
