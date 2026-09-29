@@ -1,5 +1,5 @@
 @baseUrl           = http://localhost:50001
-@authToken         = <token leader's party>
+@authToken         = {{login.response.body.$.token}}
 @authTokenMember   = <token members' party>
 @authTokenStranger = <token stranger>
 @partyId           = <party _id>
@@ -16,6 +16,7 @@ POST {{baseUrl}}/api/auth/statusprotect
 Accept: application/json
 
 ### [HEALTH-3] get token demo
+# @name login
 POST {{baseUrl}}/api/auth/tokendemo
 Content-Type: application/json
 
@@ -41,3 +42,7 @@ POST {{baseUrl}}/api/auth/signIn
 Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
+
+### [Party Details]
+GET {{baseUrl}}/api/party/detail/6abb9c436b96e3dccbd5190d
+Authorization: Bearer {{authToken}}
