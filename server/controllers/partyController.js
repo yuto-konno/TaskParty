@@ -37,7 +37,7 @@ const computeLevel = (xpTotal, levels) => {
 export const getPartyTasks = async (req, res) => {
   try {
     const { partyId } = req.params;
-
+    const userData = req.user;
     const party = await Party.findById(partyId).populate(
       'members.userId',
       'displayName'
@@ -125,6 +125,7 @@ export const getPartyTasks = async (req, res) => {
     });
 
     return res.status(200).json({
+      userData: userData,
       party: {
         _id: party._id,
         name: party.name,
