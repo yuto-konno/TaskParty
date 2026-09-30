@@ -284,3 +284,90 @@ export const deletePartyTask = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+
+// ─── createPartyTask ──────────────────────────────────────────────────────────
+// POST /api/party/:partyId/task/create  [protect]
+// Body: { title, description?, points, dueDate?, assignTo? }
+export const createPartyTask = async (req, res) => {
+  try {
+    const { partyId } = req.params;
+    const { title, description, points, dueDate, assignTo } = req.body;
+
+    if (!title) return res.status(400).json({ error: 'title is required' });
+    if (![10, 25, 50, 100].includes(Number(points)))
+      return res
+        .status(400)
+        .json({ error: 'points must be 10, 25, 50, or 100' });
+
+    const party = await Party.findById(partyId);
+    if (!party) return res.status(404).json({ error: 'Party not found' });
+
+    if (!isLeader(party, req.user._id))
+      return res
+        .status(403)
+        .json({ error: 'Only the party leader can create tasks' });
+
+    const taskData = {
+      partyId,
+      title,
+      description: description || '',
+      points: Number(points),
+      createdBy: req.user._id,
+      status: 'open',
+      dueDate: dueDate ? new Date(dueDate) : null,
+    };
+
+    if (assignTo) {
+      const assignedMember = party.members.find(
+        (m) => m.userId.toString() === assignTo.toString()
+      );
+      if (!assignedMember)
+        return res
+          .status(400)
+          .json({ error: 'assignTo user is not a member of this party' });
+      taskData.status = 'in_progress';
+      taskData.claimedBy = assignTo;
+      taskData.claimedAt = new Date();
+    }
+
+    const task = await Task.create(taskData);
+    await task.populate('claimedBy', 'displayName');
+    await task.populate('createdBy', 'displayName');
+
+    return res.status(201).json(task);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// ─── getTaskMembers ───────────────────────────────────────────────────────────
+// GET /api/party/:partyId/task/members  [protect]
+export const getTaskMembers = async (req, res) => {
+  try {
+    const { partyId } = req.params;
+
+    const party = await Party.findById(partyId).populate(
+      'members.userId',
+      'displayName'
+    );
+    if (!party) return res.status(404).json({ error: 'Party not found' });
+
+    if (!isMember(party, req.user._id))
+      return res.status(403).json({ error: 'Access denied: not a member' });
+
+    const members = [
+      { value: '', label: 'Anyone in the party' },
+      ...party.members.map((m) => ({
+        value: m.userId._id.toString(),
+        label:
+          m.userId._id.toString() === req.user._id.toString()
+            ? `${m.userId.displayName} (you)`
+            : m.userId.displayName,
+      })),
+    ];
+
+    return res.status(200).json(members);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
