@@ -66,7 +66,7 @@ Authorization: Bearer {{authTokenStranger}}
 ###
 
 ### [API5005] Get Members for Assign dropdown
-GET {{baseUrl}}/api/party/detail/{{partyId}}/member
+GET {{baseUrl}}/api/party/detail/{{partyId}}/task/members
 Authorization: Bearer {{authToken}}
 
 ###
@@ -131,3 +131,108 @@ Authorization: Bearer {{authTokenMember}}
 Content-Type: application/json
 
 { "taskId": "{{taskId}}" }
+
+### [API6001] Get Members (members[0] = leader Tai, [1] = Thach, [2] = Malcolm)
+# @name members
+GET {{baseUrl}}/api/party/detail/{{partyId}}/members
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6002] Remove Member -- leader removes Malcolm (run [API6001] first)
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[2]._id}}"] }
+
+###
+
+### [API6002] Remove Member -- leader removes self -> 400
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[0]._id}}"] }
+
+###
+
+### [API6002] Remove Member -- removeIds not an array -> 400
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": "{{members.response.body.$.member[2]._id}}" }
+
+###
+
+### [API6002] Remove Member -- non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[2]._id}}"] }
+
+###
+
+### [API6003] Regenerate invite code (generate + save in 1 step)
+# @name checkCode
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6003] Regenerate invite code -- non-leader -> 403
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6006] Save invite code -- leader
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "code": "{{checkCode.response.body.$.newCode}}" }
+
+###
+
+### [API6006] Save invite code -- missing code -> 400
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{}
+
+###
+
+### [API6006] Save invite code -- non-leader -> 403
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "code": "ABC123" }
+
+###
+
+### [API6004] Leave Party -- leader with other members -> 400
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/leaveParty
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6004] Leave Party -- regular member (Thach leaves; reseed to undo)
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/leaveParty
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6005] Archive Party -- non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member/archive
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6005] Archive Party -- leader
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member/archive
+Authorization: Bearer {{authToken}}

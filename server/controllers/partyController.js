@@ -341,7 +341,7 @@ export const createPartyTask = async (req, res) => {
 };
 
 // ─── getTaskMembers ───────────────────────────────────────────────────────────
-// GET /api/party/:partyId/task/members  [protect]
+// GET /api/party/detail/:partyId/task/members  [protect]
 export const getTaskMembers = async (req, res) => {
   try {
     const { partyId } = req.params;

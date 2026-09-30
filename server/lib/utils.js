@@ -20,6 +20,10 @@ const generateToken = (id) =>
     expiresIn: process.env.JWT_EXPIRES_IN,
   });
 
+// "4 March" style label for dates shown in the UI
+const formatDateLabel = (date) =>
+  new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+
 // members.userId may be populated (a User doc) or a raw ObjectId
 const memberId = (m) => (m.userId._id ?? m.userId).toString();
 
@@ -31,4 +35,11 @@ const isLeader = (party, userId) =>
 const isMember = (party, userId) =>
   party.members.some((m) => memberId(m) === userId.toString());
 
-export { getInitials, generateInviteCode, generateToken, isLeader, isMember };
+export {
+  getInitials,
+  generateInviteCode,
+  generateToken,
+  formatDateLabel,
+  isLeader,
+  isMember,
+};
