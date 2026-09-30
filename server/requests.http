@@ -1,6 +1,6 @@
 @baseUrl           = http://localhost:50001
 @authToken         = {{login.response.body.$.token}}
-@authTokenMember   = <token members' party>
+@authTokenMember   = {{loginMember.response.body.$.token}}
 @authTokenStranger = <token stranger>
 @partyId           = <party _id>
 @taskId            = <task _id>
@@ -24,6 +24,13 @@ POST {{baseUrl}}/api/auth/tokendemo
 Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
+
+### [HEALTH-3b] get member token demo (thach)
+# @name loginMember
+POST {{baseUrl}}/api/auth/tokendemo
+Content-Type: application/json
+
+{ "email": "thach@test.com", "password": "pass2password2" }
 
 ### [HEALTH-4] Server status with middleware ok w token (Run health-2, change token at line 2, run health-4)
 POST {{baseUrl}}/api/auth/statusprotect
@@ -63,3 +70,17 @@ Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
 { "taskId": "{{taskId}}", "status": "open" }
+
+### [Delete task] (leader only; completed task's XP is deducted from claimant)
+DELETE {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}" }
+
+### [Delete task] non-leader -> 403 bad request
+DELETE {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}" }

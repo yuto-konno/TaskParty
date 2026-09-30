@@ -235,3 +235,52 @@ export const updatePartyTask = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
+// ─── deletePartyTask ──────────────────────────────────────────────────────────
+// DELETE /api/party/:partyId/task  [protect]
+// Body: { taskId }
+export const deletePartyTask = async (req, res) => {
+  try {
+    const { partyId } = req.params;
+    const { taskId } = req.body;
+
+    if (!taskId) return res.status(400).json({ error: 'taskId required' });
+
+    const party = await Party.findById(partyId);
+    if (!party) return res.status(404).json({ error: 'Party not found' });
+
+    if (!isLeader(party, req.user._id))
+      return res
+        .status(403)
+        .json({ error: 'Only the party leader can delete tasks' });
+
+    const task = await Task.findById(taskId);
+    if (!task) return res.status(404).json({ error: 'Task not found' });
+    if (task.partyId.toString() !== partyId)
+      return res
+        .status(400)
+        .json({ error: 'Task does not belong to this party' });
+
+    // Subtract XP if the task was already completed
+    if (task.status === 'completed') {
+      party.xpTotal = Math.max(0, party.xpTotal - task.points);
+      const memberId = task.claimedBy?.toString();
+      if (memberId) {
+        const memberEntry = party.members.find(
+          (m) => m.userId.toString() === memberId
+        );
+        if (memberEntry)
+          memberEntry.xpContributed = Math.max(
+            0,
+            memberEntry.xpContributed - task.points
+          );
+      }
+      await party.save();
+    }
+
+    await Task.findByIdAndDelete(taskId);
+
+    return res.status(200).json({ message: 'Task deleted successfully' });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
