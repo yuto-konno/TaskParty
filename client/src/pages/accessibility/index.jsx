@@ -46,7 +46,6 @@ const Accessibility = () => {
         setLargerText(prefs.display.largerText);
         setScreenReader(prefs.screenReader);
         setInitials(data.user.initials);
-        setInitials(data.user.initials);
         setLoaded(true);
       })
       .catch((err) => console.error(err));
@@ -75,6 +74,55 @@ const Accessibility = () => {
     audio.play();
   };
 
+  // PUT /api/settings — persist a change to the database.
+  // Also mirrors sound/reader prefs into localStorage so party-detail screen can read.
+  const savePreferences = async (partialUpdate) => {
+    const token = localStorage.getItem("token");
+    try {
+      await fetch(import.meta.env.VITE_API_URL + "/api/settings", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+        body: JSON.stringify(partialUpdate),
+      });
+
+      // Bridge: other screens read these from localStorage
+      if (partialUpdate.sound) {
+        localStorage.setItem("soundPrefs", JSON.stringify(partialUpdate.sound));
+      }
+      if (partialUpdate.screenReader) {
+        localStorage.setItem(
+          "screenReaderPrefs",
+          JSON.stringify(partialUpdate.screenReader),
+        );
+      }
+    } catch (err) {
+      console.error("Failed to save preferences:", err);
+    }
+  };
+
+  const handleSetSound = (newSound) => {
+    setSound(newSound);
+    savePreferences({ sound: newSound });
+  };
+
+  const handleSetContrast = (newContrast) => {
+    setContrast(newContrast);
+    savePreferences({ display: { contrast: newContrast } });
+  };
+
+  const handleSetLargerText = (newLargerText) => {
+    setLargerText(newLargerText);
+    savePreferences({ display: { largerText: newLargerText } });
+  };
+
+  const handleSetScreenReader = (newScreenReader) => {
+    setScreenReader(newScreenReader);
+    savePreferences({ screenReader: newScreenReader });
+  };
+
   if (!loaded) return null;
 
   return (
@@ -94,20 +142,18 @@ const Accessibility = () => {
         </Text>
 
         <div className="ac_columns">
-          <Sound sound={sound} setSound={setSound} playCue={playCue} />
+          <Sound sound={sound} setSound={handleSetSound} playCue={playCue} />
 
           <Display
             contrast={contrast}
-            setContrast={(newValue) => {
-              setContrast(newValue);
-            }}
+            setContrast={handleSetContrast}
             largerText={largerText}
-            setLargerText={setLargerText}
+            setLargerText={handleSetLargerText}
           />
 
           <ScreenReader
             screenReader={screenReader}
-            setScreenReader={setScreenReader}
+            setScreenReader={handleSetScreenReader}
           />
         </div>
       </main>
