@@ -116,7 +116,6 @@ const DashboardPanel = ({ partyData, setPartyData }) => {
 
     playCue("quest-deleted.wav", 70);
 
-    // TODO call fetchActivityData in layout again, simulate calculating at backend, useContext insted
     setPartyData((prev) => ({
       ...prev,
       quests: prev.quests.filter((q) => q._id !== quest._id),
@@ -124,7 +123,6 @@ const DashboardPanel = ({ partyData, setPartyData }) => {
   };
 
   const handleQuestCreated = (data) => {
-    // TODO call fetchActivityData in layout again, simulate calculating at backend, useContext insted and call /api/party/{partyId}/task/create later
     const newQuest = {
       _id: `tmp_${Date.now()}`,
       title: data.title,

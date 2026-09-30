@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Outlet, useParams } from "react-router-dom";
 import { Header } from "../../../components";
 import { getLevelInfo } from "./constants";
 import "./styles.css";
-import mockData from "./mockData.json";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },
@@ -13,37 +12,26 @@ const NAV_ITEMS = [
 ];
 
 // TODO: replace with real API when backend is ready
-// GET /api/party/:partyId
+// GET /api/party/detail/:partyId
 const fetchActivityData = async (partyId) => {
-  const party = mockData.parties[partyId];
-  if (!party) throw new Error(`Party "${partyId}" not found`);
-
-  const quests = mockData.quests[partyId] ?? [];
-  const userContribution = mockData.userContribution[partyId] ?? {
-    myRawXP: 0,
-    myXp: 0,
-    avgXp: 0,
-  };
-  const recentActivity = mockData.recentActivity[partyId] ?? [];
-
-  // Compute live levelInfo from totalXP using shared constants
-  const levelInfo = getLevelInfo(party.totalXP);
-
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    import.meta.env.VITE_API_URL + "/api/party/detail/" + partyId,
+    { headers: { Authorization: "Bearer " + token } },
+  );
+  if (!res.ok) throw new Error("Failed to load party data");
+  const data = await res.json();
   return {
-    userData: mockData.userData,
-    party: {
-      ...party,
-      levelInfo: {
-        currentLevel: levelInfo.currentLevel,
-        currentXP: levelInfo.currentXP,
-        nextLevelXP: levelInfo.nextLevelXP ?? 0,
-        rewardAtNextLevel: party.rewardAtNextLevel,
-        isMaxLevel: levelInfo.isMaxLevel,
-      },
+    userData: {
+      id: JSON.parse(localStorage.getItem("user") || "{}")._id ?? null,
     },
-    quests,
-    userContribution,
-    recentActivity,
+    party: {
+      ...data.party,
+      levelInfo: data.party.levelInfo,
+    },
+    quests: data.quests,
+    userContribution: data.userContribution,
+    recentActivity: data.recentActivity,
   };
 };
 
@@ -52,7 +40,7 @@ const ActivityLayout = () => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
   useEffect(() => {
     setLoading(true);
     setError(null);
@@ -61,13 +49,27 @@ const ActivityLayout = () => {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, [partyId]);
+  const reloadData = useCallback(async () => {
+    try {
+      const freshData = await fetchActivityData(partyId);
+      setData(freshData);
+    } catch (err) {
+      console.error("reload failed:", err);
+    }
+  }, [partyId]);
 
   return (
     <>
-      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
+      <Header
+        logoHref="/"
+        navItems={NAV_ITEMS}
+        userInitials={user.displayName}
+      />
       {loading && <p>Loading…</p>}
       {error && <p>Error: {error}</p>}
-      {!loading && !error && data && <Outlet context={[data, setData]} />}
+      {!loading && !error && data && (
+        <Outlet context={[data, setData, reloadData]} />
+      )}
     </>
   );
 };
