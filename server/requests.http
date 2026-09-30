@@ -4,7 +4,7 @@
 @authTokenStranger = <token stranger>
 @partyId           = <party _id>
 @taskId            = <task _id>
-@inviteCode        = QH0DHJMTF
+@inviteCode        = <inviteCode>
 
 
 ### [HEALTH-1] Server status
@@ -43,7 +43,7 @@ Content-Type: application/json
 { "email": "tai@test.com", "password": "pass1password1" }
 
 
-### [API2002] Check Join Code -- dùng @authTokenMember (thach)
+### [API2002] Check Join Code
 POST {{baseUrl}}/api/parties/join/checkCode
 Authorization: Bearer {{authTokenMember}}
 Content-Type: application/json
