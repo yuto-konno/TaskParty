@@ -1,41 +1,74 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { Text, Button } from "../../../../../components";
 import { getLevelInfo } from "../../constants";
 import QuestCard from "../QuestCard/QuestCard";
 import NewQuestModal from "../NewQuestModal/NewQuestModal";
-
+import { useOutletContext } from "react-router-dom";
 import "./DashboardPanel.css";
 
-// TODO: API
-// PUT /api/party/:partyId/task
-const completeTask = async () => {
-  return { isCompleted: true };
+// PUT /api/party/detail/:partyId
+const completeTask = async (partyId, taskId, newStatus) => {
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ taskId, status: newStatus }),
+    },
+  );
+  if (!res.ok) throw new Error("Failed to update task");
+  return res.json();
 };
 
 // TODO: API
-// DELETE /api/party/:partyId/task
-const deleteTask = async () => {
-  return { success: true };
+// DELETE /api/party/detail/:partyId
+const deleteTask = async (partyId, taskId) => {
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    `${import.meta.env.VITE_API_URL}/api/party/${partyId}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ taskId }),
+    },
+  );
+  if (!res.ok) throw new Error("Failed to delete task");
+  return res.json();
 };
-
 const playCue = (file, volume) => {
   const audio = new Audio(`/music/${file}`);
   audio.volume = Math.max(0, Math.min(1, volume / 100));
   audio.play();
 };
-
-const DashboardPanel = ({ partyData, setPartyData }) => {
+const announce = (text) => {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = 1;
+  utterance.pitch = 1;
+  utterance.lang = "en-AU";
+  window.speechSynthesis.speak(utterance);
+};
+const DashboardPanel = () => {
   const { partyId } = useParams();
+  const [partyData, setPartyData, reloadData] = useOutletContext();
   const { party, quests, userData } = partyData;
   const [selectedType, setSelectedType] = useState("all");
   const [isNewQuestOpen, setIsNewQuestOpen] = useState(false);
-
+  const prevLevelRef = useRef(partyData?.party?.levelInfo?.currentLevel ?? 1);
   function filterQuests(questType) {
     if (questType === "done")
       return quests.filter((q) => q.status === "completed");
     if (questType === "mine")
-      return quests.filter((q) => q.assignedTo === userData.id);
+      return quests.filter((q) => q.assignedTo === userData._id);
     if (questType === "unclaimed")
       return quests.filter((q) => q.assignedTo === null);
     return quests;
@@ -50,76 +83,89 @@ const DashboardPanel = ({ partyData, setPartyData }) => {
 
   const visibleQuests = filterQuests(selectedType);
 
-  const handleCompleteQuest = async (quest) => {
-    await completeTask();
-    const oldLevel = getLevelInfo(party.totalXP ?? 0).currentLevel;
-    const newLevel = getLevelInfo((party.totalXP ?? 0) + quest.xp).currentLevel;
-    if (newLevel > oldLevel) {
-      setTimeout(() => playCue("party-level-up.wav", 70), 1000);
-    }
+  const handleCompleteQuest = async (quest, newStatus) => {
+    const resolvedStatus = newStatus ?? "completed";
 
-    // TODO call fetchActivityData in layout again, simulate calculating at backend,useContext insted
-    setPartyData((prev) => {
-      const newTotalXP = (prev.party.totalXP ?? 0) + quest.xp;
-      const newLevelInfo = getLevelInfo(newTotalXP);
+    // Optimistic UI: update checkbox immediately
+    setPartyData((prev) => ({
+      ...prev,
+      quests: prev.quests.map((q) =>
+        q._id === quest._id
+          ? {
+              ...q,
+              status:
+                resolvedStatus === "completed" ? "completed" : "uncompleted",
+            }
+          : q,
+      ),
+    }));
 
-      const isMyQuest =
-        quest.assignedTo === prev.userData.id || quest.assignedTo === null;
-      const newMyRawXP =
-        (prev.userContribution.myRawXP ?? 0) + (isMyQuest ? quest.xp : 0);
-      const newMyXpPct =
-        newTotalXP > 0 ? Math.round((newMyRawXP / newTotalXP) * 100) : 0;
-      const newAvgXpPct =
-        newTotalXP > 0
-          ? Math.round((newTotalXP / prev.party.memberCount / newTotalXP) * 100)
-          : 0;
+    try {
+      await completeTask(partyId, quest._id, resolvedStatus);
+      await reloadData(); // Re-fetch everything from backend
 
-      return {
+      // Sound
+      const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
+      const volume = (soundPrefs.volume ?? 70) / 100;
+      const enabled = soundPrefs.enabled ?? true;
+
+      if (resolvedStatus === "completed") {
+        if (enabled && (soundPrefs.questCompleted ?? true)) {
+          const audio = new Audio("/music/quest-completed.wav");
+          audio.volume = Math.max(0, Math.min(1, volume));
+          audio.play().catch(() => {});
+        }
+      }
+
+      // Screen reader: announcementDetail
+      const srPrefs = JSON.parse(
+        localStorage.getItem("screenReaderPrefs") || "{}",
+      );
+      if (
+        resolvedStatus === "completed" &&
+        (srPrefs.announcementDetail ?? false)
+      ) {
+        setTimeout(() => announce(`You earned ${quest.xp} X P`), 200);
+      }
+    } catch (err) {
+      console.error("handleCompleteQuest error:", err);
+      // Rollback on error
+      setPartyData((prev) => ({
         ...prev,
         quests: prev.quests.map((q) =>
-          q._id === quest._id
-            ? {
-                ...q,
-                status: "completed",
-                assignedTo:
-                  q.assignedTo === null ? prev.userData.id : q.assignedTo,
-                assignedToName:
-                  q.assignedTo === null ? "You" : q.assignedToName,
-              }
-            : q,
+          q._id === quest._id ? { ...q, status: quest.status } : q,
         ),
-        party: {
-          ...prev.party,
-          totalXP: newTotalXP,
-          levelInfo: {
-            currentLevel: newLevelInfo.currentLevel,
-            currentXP: newLevelInfo.currentXP,
-            nextLevelXP: newLevelInfo.nextLevelXP ?? 0,
-            rewardAtNextLevel: prev.party.levelInfo.rewardAtNextLevel,
-            isMaxLevel: newLevelInfo.isMaxLevel,
-          },
-        },
-        userContribution: {
-          ...prev.userContribution,
-          myRawXP: newMyRawXP,
-          myXp: newMyXpPct,
-          avgXp: newAvgXpPct,
-        },
-      };
-    });
+      }));
+    }
   };
 
   const handleDeleteQuest = async (quest) => {
-    await deleteTask(partyId, quest._id);
-
-    // TODO link with accessibility
-
-    playCue("quest-deleted.wav", 70);
-
+    // Optimistic UI: hide task immediately
     setPartyData((prev) => ({
       ...prev,
       quests: prev.quests.filter((q) => q._id !== quest._id),
     }));
+
+    try {
+      await deleteTask(partyId, quest._id);
+      await reloadData();
+
+      // Sound
+      const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
+      const volume = (soundPrefs.volume ?? 70) / 100;
+      if ((soundPrefs.enabled ?? true) && (soundPrefs.questDeleted ?? true)) {
+        const audio = new Audio("/music/quest-deleted.wav");
+        audio.volume = Math.max(0, Math.min(1, volume));
+        audio.play().catch(() => {});
+      }
+    } catch (err) {
+      console.error("handleDeleteQuest error:", err);
+      // Rollback: add task back
+      setPartyData((prev) => ({
+        ...prev,
+        quests: [...prev.quests, quest],
+      }));
+    }
   };
 
   const handleQuestCreated = (data) => {
@@ -137,7 +183,34 @@ const DashboardPanel = ({ partyData, setPartyData }) => {
       quests: [newQuest, ...prev.quests],
     }));
   };
+  useEffect(() => {
+    const currentLevel = partyData?.party?.levelInfo?.currentLevel ?? 1;
+    const prevLevel = prevLevelRef.current;
 
+    if (currentLevel > prevLevel) {
+      const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
+      const volume = (soundPrefs.volume ?? 70) / 100;
+      const enabled = soundPrefs.enabled ?? true;
+
+      if (enabled && (soundPrefs.partyLevelUp ?? true)) {
+        setTimeout(() => {
+          const a = new Audio("/music/party-level-up.wav");
+          a.volume = Math.max(0, Math.min(1, volume));
+          a.play().catch(() => {});
+        }, 600);
+      }
+
+      // Screen reader: "Party reached level XX"
+      const srPrefs = JSON.parse(
+        localStorage.getItem("screenReaderPrefs") || "{}",
+      );
+      if (srPrefs.announcementDetail ?? false) {
+        setTimeout(() => announce(`Party reached level ${currentLevel}`), 1800);
+      }
+    }
+
+    prevLevelRef.current = currentLevel;
+  }, [partyData?.party?.levelInfo?.currentLevel]);
   const formattedDate = new Date(party.createdAt).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "short",

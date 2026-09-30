@@ -23,7 +23,7 @@ const fetchActivityData = async (partyId) => {
   const data = await res.json();
   return {
     userData: {
-      id: JSON.parse(localStorage.getItem("user") || "{}")._id ?? null,
+      _id: data.userData?._id,
     },
     party: {
       ...data.party,

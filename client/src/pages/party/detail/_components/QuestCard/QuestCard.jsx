@@ -5,7 +5,6 @@ import "./QuestCard.css";
 
 const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
   const [isChecked, setCheck] = useState(quest.status === "completed");
-
   const handleCheck = () => {
     if (isChecked) return; // already completed — no undo
 
@@ -20,7 +19,7 @@ const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
 
   let assignedStatusMessage;
   switch (quest.assignedTo) {
-    case userData.id:
+    case userData._id:
       assignedStatusMessage = "Claimed by you";
       break;
     case null:
@@ -84,7 +83,7 @@ QuestCard.propTypes = {
     xp: PropTypes.number.isRequired,
   }).isRequired,
   userData: PropTypes.shape({
-    id: PropTypes.string.isRequired,
+    _id: PropTypes.string.isRequired,
   }).isRequired,
   onComplete: PropTypes.func,
   onDelete: PropTypes.func.isRequired,
