@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Header, Heading, Text } from "../../components";
 import { useContrast } from "../../hooks/useContrast";
 import { usePageTitle } from "../../hooks/usePageTitle";
-import mockData from "./mockData.json";
 import "./styles.css";
 import ScreenReader from "./_components/ScreenReader/ScreenReader";
 import Display from "./_components/Display/Display";
@@ -18,7 +17,12 @@ const NAV_ITEMS = [
 // TODO: API
 // GET /api/settings
 const fetchPreferences = async () => {
-  return mockData;
+  const token = localStorage.getItem("token");
+  const res = await fetch(import.meta.env.VITE_API_URL + "/api/settings", {
+    headers: { Authorization: "Bearer " + token },
+  });
+  if (!res.ok) throw new Error("Failed to load preferences");
+  return res.json();
 };
 
 const Accessibility = () => {
@@ -31,16 +35,21 @@ const Accessibility = () => {
   const [contrast, setContrast] = useState(null);
   const [largerText, setLargerText] = useState(null);
   const [screenReader, setScreenReader] = useState(null);
+  const [initials, setInitials] = useState("");
 
   useEffect(() => {
-    fetchPreferences().then((data) => {
-      const prefs = data.user.accessibilityPreferences;
-      setSound(prefs.sound);
-      setContrast(prefs.display.contrast);
-      setLargerText(prefs.display.largerText);
-      setScreenReader(prefs.screenReader);
-      setLoaded(true);
-    });
+    fetchPreferences()
+      .then((data) => {
+        const prefs = data.user.accessibilityPreferences;
+        setSound(prefs.sound);
+        setContrast(prefs.display.contrast);
+        setLargerText(prefs.display.largerText);
+        setScreenReader(prefs.screenReader);
+        setInitials(data.user.initials);
+        setInitials(data.user.initials);
+        setLoaded(true);
+      })
+      .catch((err) => console.error(err));
   }, []);
 
   useEffect(() => {
@@ -73,7 +82,7 @@ const Accessibility = () => {
       <Header
         logoHref="/"
         navItems={NAV_ITEMS}
-        userInitials={mockData.user.initials}
+        userInitials={initials}
       />
 
       <main className="ac_container">
