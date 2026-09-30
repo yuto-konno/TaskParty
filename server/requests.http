@@ -6,6 +6,9 @@
 @taskId            = <task _id>
 @inviteCode        = <inviteCode>
 
+@partyId          = 6abc950a507231a4de4e642c
+
+@taskId           = 6abc950a507231a4de4e642e
 
 ### [HEALTH-1] Server status
 POST {{baseUrl}}/api/auth/status
@@ -44,5 +47,19 @@ Content-Type: application/json
 { "email": "tai@test.com", "password": "pass1password1" }
 
 ### [Party Details]
-GET {{baseUrl}}/api/party/detail/6abb9c436b96e3dccbd5190d
+GET {{baseUrl}}/api/party/detail/{{partyId}}
 Authorization: Bearer {{authToken}}
+
+### [Mark task complete]
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "completed" }
+
+### [Mark task incomplete] (leader only; non-leader -> 403)
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "open" }
