@@ -28,4 +28,22 @@ const isLeader = (party, userId) =>
 const isMember = (party, userId) =>
   party.members.some((m) => m.userId.toString() === userId.toString());
 
-export { getInitials, generateInviteCode, generateToken, isLeader, isMember };
+const computeLevel = (xpTotal, levels) => {
+  let currentLevel = 1;
+  let cumulative = 0;
+  for (const item of levels) {
+    cumulative += item.xpRequired;
+    if (xpTotal < cumulative) break;
+    currentLevel = item.level;
+  }
+  return currentLevel;
+};
+
+export {
+  getInitials,
+  generateInviteCode,
+  generateToken,
+  isLeader,
+  isMember,
+  computeLevel,
+};
