@@ -30,7 +30,7 @@ const completeTask = async (partyId, taskId, newStatus) => {
 const deleteTask = async (partyId, taskId) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/api/party/${partyId}`,
+    `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}`,
     {
       method: "DELETE",
       headers: {
