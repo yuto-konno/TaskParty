@@ -22,7 +22,7 @@ const checkJoinCode = async (req, res) => {
     const level = computeLevel(party.xpTotal, party.levels);
 
     return res.status(200).json({
-      id: party._id,
+      _id: party._id,
       name: party.name,
       memberCount: party.members.length,
       level,

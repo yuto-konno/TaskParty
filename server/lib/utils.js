@@ -9,6 +9,7 @@ const getInitials = (name) => {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 };
 
+// Ex : 123456789
 const generateInviteCode = () =>
   Array.from(
     { length: 9 },
