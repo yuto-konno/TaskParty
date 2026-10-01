@@ -110,8 +110,6 @@ const createParty = async (req, res) => {
   }
 };
 
-// ─── getPartyTasks ────────────────────────────────────────────────────────────
-// GET /api/party/:partyId/tasks  [protect]
 // Backend calculates XP, level, contribution. Frontend only displays the result.
 const getPartyTasks = async (req, res) => {
   try {
@@ -228,8 +226,6 @@ const getPartyTasks = async (req, res) => {
   }
 };
 
-// ─── updatePartyTask ──────────────────────────────────────────────────────────
-// PUT /api/party/:partyId/task  [protect]
 // Body: { taskId, status: 'open' | 'in_progress' | 'completed' }
 const updatePartyTask = async (req, res) => {
   try {
@@ -315,8 +311,7 @@ const updatePartyTask = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
-// ─── deletePartyTask ──────────────────────────────────────────────────────────
-// DELETE /api/party/:partyId/task  [protect]
+
 // Body: { taskId }
 const deletePartyTask = async (req, res) => {
   try {
@@ -365,8 +360,6 @@ const deletePartyTask = async (req, res) => {
   }
 };
 
-// ─── createPartyTask ──────────────────────────────────────────────────────────
-// POST /api/party/:partyId/task/create  [protect]
 // Body: { title, description?, points, dueDate?, assignTo? }
 const createPartyTask = async (req, res) => {
   try {
@@ -420,8 +413,6 @@ const createPartyTask = async (req, res) => {
   }
 };
 
-// ─── getTaskMembers ───────────────────────────────────────────────────────────
-// GET /api/party/detail/:partyId/task/members  [protect]
 const getTaskMembers = async (req, res) => {
   try {
     const { partyId } = req.params;

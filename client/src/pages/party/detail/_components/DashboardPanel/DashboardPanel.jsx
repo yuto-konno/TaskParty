@@ -25,7 +25,6 @@ const completeTask = async (partyId, taskId, newStatus) => {
   return res.json();
 };
 
-// TODO: API
 // DELETE /api/party/detail/:partyId
 const deleteTask = async (partyId, taskId) => {
   const token = localStorage.getItem("token");
@@ -48,6 +47,7 @@ const playCue = (file, volume) => {
   audio.volume = Math.max(0, Math.min(1, volume / 100));
   audio.play();
 };
+
 const announce = (text) => {
   if (!window.speechSynthesis) return;
   window.speechSynthesis.cancel();
@@ -57,6 +57,7 @@ const announce = (text) => {
   utterance.lang = "en-AU";
   window.speechSynthesis.speak(utterance);
 };
+
 const DashboardPanel = () => {
   const { partyId } = useParams();
   const [partyData, setPartyData, reloadData] = useOutletContext();
@@ -86,7 +87,6 @@ const DashboardPanel = () => {
   const handleCompleteQuest = async (quest, newStatus) => {
     const resolvedStatus = newStatus ?? "completed";
 
-    // Optimistic UI: update checkbox immediately
     setPartyData((prev) => ({
       ...prev,
       quests: prev.quests.map((q) =>
@@ -140,7 +140,7 @@ const DashboardPanel = () => {
   };
 
   const handleDeleteQuest = async (quest) => {
-    // Optimistic UI: hide task immediately
+    // hide task immediately
     setPartyData((prev) => ({
       ...prev,
       quests: prev.quests.filter((q) => q._id !== quest._id),
@@ -266,6 +266,7 @@ const DashboardPanel = () => {
         isOpen={isNewQuestOpen}
         onClose={() => setIsNewQuestOpen(false)}
         onCreate={handleQuestCreated}
+        partyId={partyId}
       />
     </div>
   );
