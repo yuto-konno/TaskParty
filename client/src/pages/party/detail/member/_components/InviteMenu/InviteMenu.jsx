@@ -4,12 +4,20 @@ import { Text, Button } from "../../../../../../components";
 import PartyControl from "../PartyControl/PartyControl";
 import "./InviteMenu.css";
 
-// TODO: API
-const generateCode = async (partyId) => {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  return Array.from({ length: 9 }, () =>
-    chars.charAt(Math.floor(Math.random() * chars.length)),
-  ).join("");
+const regenerateCode = async (partyId) => {
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    import.meta.env.VITE_API_URL +
+      "/api/party/detail/" +
+      partyId +
+      "/member/checkCode",
+    {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+  if (!res.ok) throw new Error("Failed to generate code");
+  return res.json(); // returns { newCode }
 };
 
 const InviteMenu = ({ party, onLeave, onArchive }) => {
@@ -25,8 +33,10 @@ const InviteMenu = ({ party, onLeave, onArchive }) => {
   const handleRegenerate = async () => {
     setIsGenerating(true);
     try {
-      const newCode = await generateCode(party._id);
-      setInviteCode(newCode);
+      const result = await regenerateCode(party._id);
+      setInviteCode(result.newCode); // code is already saved in DB
+    } catch (err) {
+      console.error(err);
     } finally {
       setIsGenerating(false);
     }
