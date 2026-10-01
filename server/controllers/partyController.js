@@ -1,7 +1,13 @@
 import mongoose from 'mongoose';
 import Party from '../models/Party.js';
 import Task from '../models/Task.js';
-import { isLeader, isMember, computeLevel } from '../lib/utils.js';
+import {
+  isLeader,
+  isMember,
+  computeLevel,
+  timeAgo,
+  generateInviteCode,
+} from '../lib/utils.js';
 
 // Body: { code }
 const checkJoinCode = async (req, res) => {
@@ -65,39 +71,49 @@ const joinParty = async (req, res) => {
   }
 };
 
-const timeAgo = (date) => {
-  const diff = Date.now() - new Date(date).getTime();
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(diff / 3600000);
-  const days = Math.floor(diff / 86400000);
+// Body: { name, partyType, levels[]}
+const createParty = async (req, res) => {
+  try {
+    const { name, partyType, levels } = req.body;
 
-  if (minutes < 1) return 'Just now';
-  if (minutes < 60) return `${minutes} minute${minutes > 1 ? 's' : ''} ago`;
-  if (hours < 24) return `${hours} hour${hours > 1 ? 's' : ''} ago`;
-  if (days === 1) return 'Yesterday';
-  if (days < 7) return `${days} days ago`;
-  return new Intl.DateTimeFormat('en-AU', {
-    day: 'numeric',
-    month: 'short',
-  }).format(new Date(date));
-};
+    if (!name) return res.status(400).json({ error: 'Party name is required' });
+    if (!partyType)
+      return res.status(400).json({ error: 'Party type is required' });
+    if (!Array.isArray(levels) || levels.length < 1 || levels.length > 9)
+      return res
+        .status(400)
+        .json({ error: 'levels must contain more 1-9 levels (Level 2-10)' });
 
-// Parties start at level 1; each level entry's xpRequired is added on top of the previous
-const computeLevel = (xpTotal, levels) => {
-  let level = 1;
-  let cumulative = 0;
-  for (const l of [...levels].sort((a, b) => a.level - b.level)) {
-    cumulative += l.xpRequired;
-    if (xpTotal < cumulative) break;
-    level = l.level;
+    for (let i = 0; i < levels.length; i++) {
+      if (levels[i].level !== i + 2)
+        return res
+          .status(400)
+          .json({ error: `levels[${i}].level must be ${i + 2}` });
+
+      if (levels[i].xpRequired < 1)
+        return res
+          .status(400)
+          .json({ error: `Level ${i + 2}'s xpRequired cannot lower than 0` });
+    }
+
+    const party = await Party.create({
+      name,
+      partyType,
+      levels,
+      inviteCode: generateInviteCode(),
+      members: [{ userId: req.user._id, role: 'leader', xpContributed: 0 }],
+    });
+
+    return res.status(201).json(party);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
   }
-  return level;
 };
 
 // ─── getPartyTasks ────────────────────────────────────────────────────────────
 // GET /api/party/:partyId/tasks  [protect]
 // Backend calculates XP, level, contribution. Frontend only displays the result.
-export const getPartyTasks = async (req, res) => {
+const getPartyTasks = async (req, res) => {
   try {
     const { partyId } = req.params;
     const userData = req.user;
@@ -215,7 +231,7 @@ export const getPartyTasks = async (req, res) => {
 // ─── updatePartyTask ──────────────────────────────────────────────────────────
 // PUT /api/party/:partyId/task  [protect]
 // Body: { taskId, status: 'open' | 'in_progress' | 'completed' }
-export const updatePartyTask = async (req, res) => {
+const updatePartyTask = async (req, res) => {
   try {
     const { partyId } = req.params;
     const { taskId, status } = req.body;
@@ -302,7 +318,7 @@ export const updatePartyTask = async (req, res) => {
 // ─── deletePartyTask ──────────────────────────────────────────────────────────
 // DELETE /api/party/:partyId/task  [protect]
 // Body: { taskId }
-export const deletePartyTask = async (req, res) => {
+const deletePartyTask = async (req, res) => {
   try {
     const { partyId } = req.params;
     const { taskId } = req.body;
@@ -352,7 +368,7 @@ export const deletePartyTask = async (req, res) => {
 // ─── createPartyTask ──────────────────────────────────────────────────────────
 // POST /api/party/:partyId/task/create  [protect]
 // Body: { title, description?, points, dueDate?, assignTo? }
-export const createPartyTask = async (req, res) => {
+const createPartyTask = async (req, res) => {
   try {
     const { partyId } = req.params;
     const { title, description, points, dueDate, assignTo } = req.body;
@@ -406,7 +422,7 @@ export const createPartyTask = async (req, res) => {
 
 // ─── getTaskMembers ───────────────────────────────────────────────────────────
 // GET /api/party/detail/:partyId/task/members  [protect]
-export const getTaskMembers = async (req, res) => {
+const getTaskMembers = async (req, res) => {
   try {
     const { partyId } = req.params;
 
@@ -436,4 +452,13 @@ export const getTaskMembers = async (req, res) => {
   }
 };
 
-export { checkJoinCode, joinParty };
+export {
+  checkJoinCode,
+  joinParty,
+  createParty,
+  getPartyTasks,
+  updatePartyTask,
+  deletePartyTask,
+  createPartyTask,
+  getTaskMembers,
+};

@@ -1,14 +1,11 @@
 ### DONT COMMIT any lines above #### TEST AREA after changed, change it on your local environment
 
-@baseUrl           = http://localhost:50001
-@authToken         = {{login.response.body.$.token}}
-### Example: @authToken         = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhYmRlN2M4NTNjMDFjYjNkMzdhZjk5MCIsImlhdCI6MTc5MDgzMDYzNiwiZXhwIjoxNzkzNDIyNjM2fQ.Xl_C_SmI-nTrnQJRclsMsp-L6H_msb_xuoZkTfKVmIw
-@authTokenMember   = {{loginMember.response.body.$.token}}
-### Example: @authTokenMember         = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhYmRlN2M4NTNjMDFjYjNkMzdhZjk5MSIsImlhdCI6MTc5MDgzMDY1MCwiZXhwIjoxNzkzNDIyNjUwfQ.ufBFs-gNW6hA8esCe8z0Bz8dc1NChe1_IXOH-tgG7kI
-@authTokenStranger = <token stranger>
-### Example: @authTokenStranger         = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhYmRlN2M4NTNjMDFjYjNkMzdhZjk5NCIsImlhdCI6MTc5MDgzMDY2MywiZXhwIjoxNzkzNDIyNjYzfQ.XHOv4m2BLL-tyISjoLlTQQviIm-s537AtPdyYI9OXdI
+@baseUrl           = http://localhost:5000
+@authToken         = {{tokenLeader.response.body.$.token}}
+@authTokenMember   = {{tokenMember.response.body.$.token}}
+@authTokenStranger = {{tokenMember.response.body.$.token}}
 @partyId           = <party1 _id>
-### Example: @partyId         = 6abde7c853c01cb3d37af99a
+### Example: @partyId         = 6abde7c853c01cb3d37af9a1
 @party2Id           = <party2 _id>
 ### Example: @party2Id         = 6abde7c853c01cb3d37af9a2
 @partyArchivedId           = <archived party _id>
@@ -21,10 +18,6 @@
 @inviteCodePt2        = 123456789
 @inviteCodePtArchived        = 123456780
 
-@partyId          = 6abcd84a5ab74c266b377c2f
-
-@taskId           = 6abcd84a5ab74c266b377c31
-
 #### TEST AREA
 ### [HEALTH-1] Server status
 POST {{baseUrl}}/api/auth/status
@@ -35,39 +28,28 @@ POST {{baseUrl}}/api/auth/statusprotect
 Accept: application/json
 
 ### [HEALTH-3-1] get token demo - party1 leader
-# @name login
+# @name tokenLeader
 POST {{baseUrl}}/api/auth/tokendemo
 Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
 
-### [HEALTH-3b] get member token demo (thach)
-# @name loginMember
-POST {{baseUrl}}/api/auth/tokendemo
-Content-Type: application/json
-
-{ "email": "thach@test.com", "password": "pass2password2" }
-
 ### [HEALTH-3-2] get token demo - party1 member
-# @name loginMember
-POST {{baseUrl}}/api/auth/tokendemo
-Content-Type: application/json
-
-{ "email": "thach@test.com", "password": "pass2password2" }
-
-### [HEALTH-3-2] get token demo - party1 member
+# @name tokenMember
 POST {{baseUrl}}/api/auth/tokendemo
 Content-Type: application/json
 
 { "email": "thach@test.com", "password": "pass2password2" }
 
 ### [HEALTH-3-3] get token demo - party2 member
+# @name tokenMemberPt2
 POST {{baseUrl}}/api/auth/tokendemo
 Content-Type: application/json
 
 { "email": "yuto@test.com", "password": "pass4password4" }
 
 ### [HEALTH-3-4] get token demo - no party member
+# @name tokenMemberNoPt
 POST {{baseUrl}}/api/auth/tokendemo
 Content-Type: application/json
 
@@ -156,6 +138,84 @@ Content-Type: application/json
 
 { "partyId": "{{partyId}}" }
 
+### [API4001] Create Party - 400 no name
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "partyType": "study-group",
+  "levels": [
+    { "level": 2,  "xpRequired": 0,  "reward": "Matcha together" }
+  ]
+}
+
+### [API4001] Create Party - 400 no type
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "COMP8011 Group 08",
+  "partyType": "",
+  "levels": [
+    { "level": 2,  "xpRequired": 0,  "reward": "Matcha together" }
+  ]
+}
+
+### [API4001] Create Party - 400 no levels
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "COMP8011 Group 08",
+  "partyType": "study-group",
+  "levels": []
+}
+
+### [API4001] Create Party - 400 levels is not continuos
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "COMP8011 Group 08",
+  "partyType": "study-group",
+  "levels": [
+    { "level": 2,  "xpRequired": 20,  "reward": "Matcha together" },
+    { "level": 4,  "xpRequired": 60,  "reward": "" }
+  ]
+}
+
+### [API4001] Create Party - 400 xpRequired < 1
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "COMP8011 Group 08",
+  "partyType": "study-group",
+  "levels": [
+    { "level": 2,  "xpRequired": 20,  "reward": "Matcha together" },
+    { "level": 3,  "xpRequired": 0,  "reward": "" }
+  ]
+}
+
+### [API4001] Create Party - 201 ok
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "COMP8011 Group 08",
+  "partyType": "study-group",
+  "levels": [
+    { "level": 2,  "xpRequired": 20,  "reward": "Matcha together" },
+    { "level": 3,  "xpRequired": 30,  "reward": "" }
+  ]
+}
 
 ### [API5001] Get Party Tasks
 GET {{baseUrl}}/api/party/detail/{{partyId}}
