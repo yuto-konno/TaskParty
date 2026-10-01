@@ -5,22 +5,15 @@ import "./QuestCard.css";
 
 const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
   const [isChecked, setCheck] = useState(quest.status === "completed");
-
   const handleCheck = () => {
-    if (isChecked) return; // already completed — no undo
-
-    //TODO link to accessibility screen later
-    const audio = new Audio("/music/quest-completed.wav");
-    audio.volume = Math.max(0, Math.min(1, 70 / 100));
-    audio.play();
-
-    setCheck(true);
-    onComplete?.(quest);
+    const nextStatus = isChecked ? "open" : "completed";
+    setCheck(!isChecked); // optimistic toggle
+    onComplete?.(quest, nextStatus);
   };
 
   let assignedStatusMessage;
   switch (quest.assignedTo) {
-    case userData.id:
+    case userData._id:
       assignedStatusMessage = "Claimed by you";
       break;
     case null:
@@ -43,7 +36,7 @@ const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
         <Checkbox
           label={quest.title}
           checked={isChecked}
-          disabled={isCompleted}
+          disabled={false}
           onChange={handleCheck}
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />
@@ -84,7 +77,7 @@ QuestCard.propTypes = {
     xp: PropTypes.number.isRequired,
   }).isRequired,
   userData: PropTypes.shape({
-    id: PropTypes.string.isRequired,
+    _id: PropTypes.string.isRequired,
   }).isRequired,
   onComplete: PropTypes.func,
   onDelete: PropTypes.func.isRequired,

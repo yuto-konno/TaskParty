@@ -1,11 +1,14 @@
-@baseUrl           = http://localhost:5000
-@authToken         = <token leader's party>
-@authTokenMember   = <token members' party>
+@baseUrl           = http://localhost:50001
+@authToken         = {{login.response.body.$.token}}
+@authTokenMember   = {{loginMember.response.body.$.token}}
 @authTokenStranger = <token stranger>
 @partyId           = <party _id>
 @taskId            = <task _id>
 @inviteCode        = <inviteCode>
 
+@partyId          = 6abcd84a5ab74c266b377c2f
+
+@taskId           = 6abcd84a5ab74c266b377c31
 
 ### [HEALTH-1] Server status
 POST {{baseUrl}}/api/auth/status
@@ -16,10 +19,18 @@ POST {{baseUrl}}/api/auth/statusprotect
 Accept: application/json
 
 ### [HEALTH-3] get token demo
+# @name login
 POST {{baseUrl}}/api/auth/tokendemo
 Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
+
+### [HEALTH-3b] get member token demo (thach)
+# @name loginMember
+POST {{baseUrl}}/api/auth/tokendemo
+Content-Type: application/json
+
+{ "email": "thach@test.com", "password": "pass2password2" }
 
 ### [HEALTH-4] Server status with middleware ok w token (Run health-2, change token at line 2, run health-4)
 POST {{baseUrl}}/api/auth/statusprotect
@@ -41,6 +52,191 @@ POST {{baseUrl}}/api/auth/signIn
 Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
+
+### [API5001] Get Party Tasks
+GET {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API5001] Non-member -> 403
+GET {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authTokenStranger}}
+
+###
+
+### [API5005] Get Members for Assign dropdown
+GET {{baseUrl}}/api/party/detail/{{partyId}}/task/members
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API5004] Create Task (open) -- copy _id -> @taskId
+POST {{baseUrl}}/api/party/detail/{{partyId}}/createTask
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "title": "Take the bins out", "points": 10, "dueDate": "2026-08-17" }
+
+###
+
+### [API5004] Non-leader -> 403
+POST {{baseUrl}}/api/party/detail/{{partyId}}/createTask
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "title": "Unauthorized", "points": 10 }
+
+###
+
+### [API5002] Complete task
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "completed" }
+
+###
+
+### [API5002] Uncheck -- leader OK
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "open" }
+
+###
+
+### [API5002] Uncheck -- non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "open" }
+
+###
+
+### [API5003] Delete task -- leader
+DELETE {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}" }
+
+###
+
+### [API5003] Delete -- non-leader -> 403
+DELETE {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}" }
+
+### [API6001] Get Members (members[0] = leader Tai, [1] = Thach, [2] = Malcolm)
+# @name members
+GET {{baseUrl}}/api/party/detail/{{partyId}}/members
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6002] Remove Member -- leader removes Malcolm (run [API6001] first)
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[2]._id}}"] }
+
+###
+
+### [API6002] Remove Member -- leader removes self -> 400
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[0]._id}}"] }
+
+###
+
+### [API6002] Remove Member -- removeIds not an array -> 400
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": "{{members.response.body.$.member[2]._id}}" }
+
+###
+
+### [API6002] Remove Member -- non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[2]._id}}"] }
+
+###
+
+### [API6003] Regenerate invite code (generate + save in 1 step)
+# @name checkCode
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6003] Regenerate invite code -- non-leader -> 403
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6006] Save invite code -- leader
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "code": "{{checkCode.response.body.$.newCode}}" }
+
+###
+
+### [API6006] Save invite code -- missing code -> 400
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{}
+
+###
+
+### [API6006] Save invite code -- non-leader -> 403
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "code": "ABC123" }
+
+###
+
+### [API6004] Leave Party -- leader with other members -> 400
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/leaveParty
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6004] Leave Party -- regular member (Thach leaves; reseed to undo)
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/leaveParty
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6005] Archive Party -- non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member/archive
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6005] Archive Party -- leader
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member/archive
+Authorization: Bearer {{authToken}}
+
 
 ### [API9001] Get Accessibility Settings
 GET {{baseUrl}}/api/settings
