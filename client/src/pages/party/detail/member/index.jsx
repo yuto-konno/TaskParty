@@ -3,27 +3,71 @@ import { useParams } from "react-router-dom";
 import MemberList from "./_components/MemberList/MemberList";
 import ButtonContainer from "./_components/ButtonContainer/ButtonContainer";
 import InviteMenu from "./_components/InviteMenu/InviteMenu";
-import mockData from "./mockData.json";
 import "./styles.css";
 
-// TODO: API GET
+// Thay fetchMemberData:
 const fetchMemberData = async (partyId) => {
-  return mockData;
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    import.meta.env.VITE_API_URL + "/api/party/detail/" + partyId + "/members",
+    { headers: { Authorization: "Bearer " + token } },
+  );
+  if (!res.ok) throw new Error("Failed to load members");
+  return res.json();
+  // Returns: { party: { _id, name, memberCount, inviteCode, ... },
+  //            member: [{ _id, name, initials, role, status, joinedLabel, xpContributed, isCurrentUser }] }
 };
 
-// TODO: api DELETE
+// Thay deleteMember:
 const deleteMember = async (partyId, memberId) => {
-  return { success: true };
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    import.meta.env.VITE_API_URL + "/api/party/" + partyId + "/members",
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+      body: JSON.stringify({ removeIds: [memberId] }),
+    },
+  );
+  if (!res.ok) throw new Error("Failed to remove member");
+  return res.json();
 };
 
-// TODO: leave party
+// Thay leaveParty:
 const leaveParty = async (partyId) => {
-  return { success: true };
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    import.meta.env.VITE_API_URL +
+      "/api/party/" +
+      partyId +
+      "/members/leaveParty",
+    {
+      method: "POST",
+      headers: { Authorization: "Bearer " + token },
+    },
+  );
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error || "Failed to leave party");
+  }
+  return res.json();
 };
 
-// TODO: PUT archive
+// Thay archiveParty:
 const archiveParty = async (partyId) => {
-  return { success: true };
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    import.meta.env.VITE_API_URL + "/api/party/" + partyId + "/members/archive",
+    {
+      method: "PUT",
+      headers: { Authorization: "Bearer " + token },
+    },
+  );
+  if (!res.ok) throw new Error("Failed to archive party");
+  return res.json();
 };
 
 const Member = () => {
