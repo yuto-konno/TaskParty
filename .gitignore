@@ -69,3 +69,6 @@ dump.rdb
 *.tmp
 *.temp
 .cache/
+
+/Codex instruction
+.gitignore

@@ -1,4 +1,4 @@
-@baseUrl           = http://localhost:50001
+@baseUrl           = http://localhost:5000
 @authToken         = {{login.response.body.$.token}}
 @authTokenMember   = {{loginMember.response.body.$.token}}
 @authTokenStranger = <token stranger>
@@ -47,11 +47,35 @@ GET {{baseUrl}}/api/parties
 Authorization: Bearer invalidtoken123
 
 
-### [SEED] Sign in
+### [API1001] Sign In - success
 POST {{baseUrl}}/api/auth/signIn
 Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
+
+###
+
+### [API1001] Sign In - wrong password -> 401
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "wrongpassword123" }
+
+###
+
+### [API1002] Sign Up - success
+POST {{baseUrl}}/api/auth/signUp
+Content-Type: application/json
+
+{ "email": "malcolm.auth@example.com", "password": "password1234" }
+
+###
+
+### [API1002] Sign Up - duplicate -> 409
+POST {{baseUrl}}/api/auth/signUp
+Content-Type: application/json
+
+{ "email": "malcolm.auth@example.com", "password": "password1234" }
 
 ### [API5001] Get Party Tasks
 GET {{baseUrl}}/api/party/detail/{{partyId}}
