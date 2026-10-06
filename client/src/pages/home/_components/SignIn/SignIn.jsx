@@ -4,8 +4,9 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import PropTypes from "prop-types";
 import { Button, Input, Text } from "../../../../components";
-import mockData from "./mockData.json";
 import "./SignIn.css";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
 
 const signInSchema = z.object({
   email: z
@@ -15,14 +16,24 @@ const signInSchema = z.object({
   password: z.string().min(1, "Password is required."),
 });
 
-// TODO: API
 // POST /api/auth/signIn
 const signIn = async (data) => {
-  const matched = mockData.users.find((u) => u.email === data.email);
-  if (!matched) throw Object.assign(new Error("email"), { field: "email" });
-  if (matched.password !== data.password)
-    throw Object.assign(new Error("password"), { field: "password" });
-  return { user: matched };
+  const response = await fetch(`${API_BASE_URL}/api/auth/signIn`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      email: data.email,
+      password: data.password,
+    }),
+  });
+
+  if (!response.ok) {
+    throw Object.assign(new Error("Sign in failed"), {
+      status: response.status,
+    });
+  }
+
+  return response.json();
 };
 
 const SignIn = ({ onSuccess }) => {
@@ -40,13 +51,28 @@ const SignIn = ({ onSuccess }) => {
 
   const onSubmit = async (data) => {
     try {
-      await signIn(data);
+      const result = await signIn(data);
+      localStorage.setItem("token", result.token);
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          _id: result._id,
+          displayName: result.displayName,
+          email: result.email,
+        }),
+      );
       onSuccess();
     } catch (err) {
-      if (err.field === "email") {
-        setError("email", { message: "email" });
+      if (err.status === 401) {
+        setError("password", { message: "Invalid email or password" });
+      } else if (err.status === 400) {
+        setError("password", {
+          message: "Please check your email and password.",
+        });
       } else {
-        setError("password", { message: "password" });
+        setError("password", {
+          message: "Something went wrong. Try again.",
+        });
       }
     }
   };
@@ -119,7 +145,7 @@ const SignIn = ({ onSuccess }) => {
           className="si_submit"
           disabled={isSubmitting}
         >
-          Sign in
+          {isSubmitting ? "Signing in..." : "Sign in"}
         </Button>
       </div>
     </form>
