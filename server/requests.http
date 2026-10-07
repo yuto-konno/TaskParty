@@ -6,10 +6,6 @@
 @taskId            = <task _id>
 @inviteCode        = <inviteCode>
 
-@partyId          = 6ac5a65987d6b18f5df9d1a9
-
-@taskId           = 6ac5a65987d6b18f5df9d1ac
-
 ### [HEALTH-1] Server status
 POST {{baseUrl}}/api/auth/status
 Accept: application/json

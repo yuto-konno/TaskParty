@@ -5,31 +5,76 @@ import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import { getLevelInfo } from "./detail/constants";
 
-import mockData from "./mockData.json";
-import mockDueTasks from "./mockdataDueTask.json";
 import "./styles.css";
 import PartyCard from "./_components/PartyCard/PartyCard";
 import DueTaskCard from "./_components/DueTaskCard/DueTaskCard";
 import PartyActionCard from "./_components/PartyActionCard/PartyActionCard";
 import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
 
-// TODO: API
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
+const getAuthToken = () => {
+  const token = localStorage.getItem("token");
+
+  if (!token) {
+    throw Object.assign(new Error("Authentication required"), { status: 401 });
+  }
+
+  return token;
+};
+
 // GET /api/party
 const fetchParties = async () => {
-  return mockData;
+  const response = await fetch(`${API_BASE_URL}/api/party`, {
+    headers: { Authorization: `Bearer ${getAuthToken()}` },
+  });
+
+  if (!response.ok) {
+    throw Object.assign(new Error("Unable to load parties"), {
+      status: response.status,
+    });
+  }
+
+  return response.json();
 };
 
-// TODO: API
 // GET /api/party/tasks
 const fetchDueTasks = async () => {
-  return mockDueTasks;
+  const response = await fetch(`${API_BASE_URL}/api/party/tasks`, {
+    headers: { Authorization: `Bearer ${getAuthToken()}` },
+  });
+
+  if (!response.ok) {
+    throw Object.assign(new Error("Unable to load due tasks"), {
+      status: response.status,
+    });
+  }
+
+  return response.json();
 };
 
-// TODO: API
-// PUT /api/party/tasks/:taskId
-const completeTask = async (taskId) => {
-  return { taskId, isCompleted: true };
+// PUT /api/party/tasks
+const completeTask = async (taskId, isCompleted) => {
+  const response = await fetch(`${API_BASE_URL}/api/party/tasks`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${getAuthToken()}`,
+    },
+    body: JSON.stringify({ taskId, isCompleted }),
+  });
+
+  if (!response.ok) {
+    throw Object.assign(new Error("Unable to update task"), {
+      status: response.status,
+    });
+  }
+
+  return response.json();
 };
+
+const sessionErrorMessage =
+  "Your session is missing or has expired. Please sign in again.";
 
 const YourParties = () => {
   usePageTitle("Your parties");
@@ -38,21 +83,47 @@ const YourParties = () => {
 
   const [parties, setParties] = useState([]);
   const [dueTodayTasks, setDueTodayTasks] = useState([]);
+  const [summary, setSummary] = useState(null);
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
 
   useEffect(() => {
-    fetchParties().then((data) => {
-      setParties(data.data?.parties ?? []);
-    });
-  }, []);
+    let isActive = true;
 
-  useEffect(() => {
-    fetchDueTasks().then((data) => {
-      setDueTodayTasks(data.data?.tasksDueToday ?? []);
-    });
-  }, []);
+    const loadYourParties = async () => {
+      try {
+        const [partyData, taskData] = await Promise.all([
+          fetchParties(),
+          fetchDueTasks(),
+        ]);
 
-  const { summary, user } = mockData.data;
+        if (!isActive) return;
+
+        setParties(partyData.data?.parties ?? []);
+        setSummary(partyData.data?.summary ?? null);
+        setUser(partyData.data?.user ?? null);
+        setDueTodayTasks(taskData.data?.tasksDueToday ?? []);
+      } catch (requestError) {
+        if (!isActive) return;
+
+        setError(
+          requestError.status === 401
+            ? sessionErrorMessage
+            : "Unable to load your parties. Please try again.",
+        );
+      } finally {
+        if (isActive) setLoading(false);
+      }
+    };
+
+    loadYourParties();
+
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const navItems = [
     { label: "Party", to: "/party", end: true },
@@ -71,19 +142,64 @@ const YourParties = () => {
     const task = dueTodayTasks.find((t) => t._id === taskId);
     if (!task || task.isCompleted) return;
 
-    await completeTask(taskId);
-
+    setError("");
     setDueTodayTasks((prev) =>
       prev.map((t) => (t._id === taskId ? { ...t, isCompleted: true } : t)),
     );
 
-    // TODO need check with accessibility
-    playCue("quest-completed.wav", 70);
+    try {
+      await completeTask(taskId, true);
+      playCue("quest-completed.wav", 70);
+
+      try {
+        const partyData = await fetchParties();
+        setParties(partyData.data?.parties ?? []);
+        setSummary(partyData.data?.summary ?? null);
+        setUser(partyData.data?.user ?? null);
+      } catch (requestError) {
+        setError(
+          requestError.status === 401
+            ? sessionErrorMessage
+            : "Task updated, but the party summary could not be refreshed. Please try again.",
+        );
+      }
+    } catch (requestError) {
+      setDueTodayTasks((prev) =>
+        prev.map((currentTask) =>
+          currentTask._id === taskId
+            ? { ...currentTask, isCompleted: task.isCompleted }
+            : currentTask,
+        ),
+      );
+      setError(
+        requestError.status === 401
+          ? sessionErrorMessage
+          : "Unable to update the task. Please try again.",
+      );
+    }
   };
+
+  if (loading) {
+    return (
+      <>
+        <Header logoHref="/" navItems={navItems} />
+        <main className="yp_page">
+          <section className="yp_content" aria-labelledby="your-parties-title">
+            <Heading as="h1" size="xl" id="your-parties-title">
+              Your parties
+            </Heading>
+            <Text role="status" aria-live="polite">
+              Loading your parties...
+            </Text>
+          </section>
+        </main>
+      </>
+    );
+  }
 
   return (
     <>
-      <Header logoHref="/" navItems={navItems} userInitials={user.initials} />
+      <Header logoHref="/" navItems={navItems} userInitials={user?.initials} />
 
       <main className="yp_page">
         <section className="yp_content" aria-labelledby="your-parties-title">
@@ -91,11 +207,19 @@ const YourParties = () => {
             <Heading as="h1" size="xl" id="your-parties-title">
               Your parties
             </Heading>
-            <Text variant="muted">
-              {summary.totalParties} party(s) · {summary.totalQuestsWaiting}{" "}
-              quest(s) waiting on you
-            </Text>
+            {summary && (
+              <Text variant="muted">
+                {summary.totalParties} party(s) · {summary.totalQuestsWaiting}{" "}
+                quest(s) waiting on you
+              </Text>
+            )}
           </div>
+
+          {error && (
+            <Text variant="error" role="alert">
+              {error}
+            </Text>
+          )}
 
           <div className="yp_party_toolbar">
             <Link href="/archive" showArrow>
@@ -111,7 +235,7 @@ const YourParties = () => {
                 <PartyCard
                   key={party._id}
                   name={party.name}
-                  currentLevel={levelInfo.currentLevel}
+                  currentLevel={party.level}
                   xpTotal={levelInfo.currentXP}
                   openQuestCount={party.quests.totalOpenQuest}
                   yourQuestCount={party.quests.totalMyQuest}
@@ -119,7 +243,7 @@ const YourParties = () => {
                   nextLevel={
                     party.reward && !levelInfo.isMaxLevel
                       ? {
-                          level: levelInfo.currentLevel + 1,
+                          level: party.reward.nextLevel,
                           xpRequired: levelInfo.nextLevelXP,
                           reward: party.reward.description,
                         }
