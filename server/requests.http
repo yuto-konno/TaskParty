@@ -6,9 +6,9 @@
 @taskId            = <task _id>
 @inviteCode        = <inviteCode>
 
-@partyId          = 6abcd84a5ab74c266b377c2f
+@partyId          = 6ac5a65987d6b18f5df9d1a9
 
-@taskId           = 6abcd84a5ab74c266b377c31
+@taskId           = 6ac5a65987d6b18f5df9d1ac
 
 ### [HEALTH-1] Server status
 POST {{baseUrl}}/api/auth/status
@@ -38,12 +38,12 @@ Accept: application/json
 Authorization: Bearer {{authToken}}
 
 ### [AUTH-ERR-1] No token -> 401
-GET {{baseUrl}}/api/parties
+GET {{baseUrl}}/api/party
 Accept: application/json
 
 
 ### [AUTH-ERR-2] Bad token -> 401
-GET {{baseUrl}}/api/parties
+GET {{baseUrl}}/api/party
 Authorization: Bearer invalidtoken123
 
 
@@ -76,6 +76,65 @@ POST {{baseUrl}}/api/auth/signUp
 Content-Type: application/json
 
 { "email": "malcolm.auth@example.com", "password": "password1234" }
+
+### [API2001] Get Parties
+GET {{baseUrl}}/api/party
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API2001] Get Parties - no token -> 401
+GET {{baseUrl}}/api/party
+
+###
+
+### [API2004] Get Tasks Due Today
+GET {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API2005] Complete Task
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
+
+###
+
+### [API2005] Uncomplete Task
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": false }
+
+###
+
+### [API2005] No token -> 401
+PUT {{baseUrl}}/api/party/tasks
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
+
+###
+
+### [API2005] Nonexistent task -> 404
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "000000000000000000000000", "isCompleted": true }
+
+###
+
+### [API2005] User is not claimant -> 403
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
 
 ### [API5001] Get Party Tasks
 GET {{baseUrl}}/api/party/detail/{{partyId}}
