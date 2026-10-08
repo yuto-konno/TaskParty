@@ -1,6 +1,8 @@
 import express from 'express';
 import { protect } from '../../middleware/authMiddleware.js';
 import {
+  createParty,
+  getArchivedParties,
   deletePartyTask,
   getPartyTasks,
   updatePartyTask,
@@ -18,6 +20,10 @@ import {
 const router = express.Router({ mergeParams: true });
 // router and protect middleware
 router.use(protect);
+// API4001
+router.post('/create', createParty);
+// API3001
+router.get('/archive', getArchivedParties);
 router.get('/detail/:partyId', getPartyTasks);
 router.put('/detail/:partyId', updatePartyTask);
 router.delete('/detail/:partyId', deletePartyTask);

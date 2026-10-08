@@ -1,12 +1,11 @@
-@baseUrl           = http://localhost:50001
+@baseUrl           = http://localhost:5000
 @authToken         = {{login.response.body.$.token}}
 @authTokenMember   = {{loginMember.response.body.$.token}}
 @authTokenStranger = <token stranger>
-@partyId           = <party _id>
 @taskId            = <task _id>
 @inviteCode        = <inviteCode>
 
-@partyId          = 6abcd84a5ab74c266b377c2f
+@partyId          = 6ac7ab1afae6e4c8b497ae27
 
 @taskId           = 6abcd84a5ab74c266b377c31
 
@@ -236,3 +235,100 @@ Authorization: Bearer {{authTokenMember}}
 ### [API6005] Archive Party -- leader
 PUT {{baseUrl}}/api/party/detail/{{partyId}}/member/archive
 Authorization: Bearer {{authToken}}
+
+### DAO0042 — TASK 7
+### API4001 Create Party
+### API3001 Archive
+
+### [API4001] Create Party
+# @name createParty
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Jonathan Test Party",
+  "partyType": "project-team",
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "Coffee" },
+    { "level": 3, "xpRequired": 40, "reward": "Bubble tea" },
+    { "level": 4, "xpRequired": 60, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "Movie night" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "Dinner" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "Karaoke" },
+    { "level": 10, "xpRequired": 180, "reward": "Celebration" }
+  ]
+}
+
+###
+
+### [API4001] Missing name -> 400
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "partyType": "project-team",
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "" },
+    { "level": 3, "xpRequired": 40, "reward": "" },
+    { "level": 4, "xpRequired": 60, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "" },
+    { "level": 10, "xpRequired": 180, "reward": "" }
+  ]
+}
+
+###
+
+### [API4001] Invalid XP progression -> 400
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Invalid XP Party",
+  "partyType": "project-team",
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "" },
+    { "level": 3, "xpRequired": 40, "reward": "" },
+    { "level": 4, "xpRequired": 30, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "" },
+    { "level": 10, "xpRequired": 180, "reward": "" }
+  ]
+}
+
+###
+
+### [API4001] No token -> 401
+POST {{baseUrl}}/api/party/create
+Content-Type: application/json
+
+{
+  "name": "Unauthorised Party",
+  "partyType": "project-team",
+  "levels": []
+}
+
+###
+
+### [API3001] Get Archive
+GET {{baseUrl}}/api/party/archive
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API3001] No token -> 401
+GET {{baseUrl}}/api/party/archive
+
+###
