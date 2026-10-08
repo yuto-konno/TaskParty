@@ -4,6 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import PropTypes from "prop-types";
 import { Button, Input, Text } from "../../../../components";
+import { useContrast } from "../../../../hooks/useContrast";
+import { applyAccessibility } from "../../../../utils/auth";
 import "./CreateAccount.css";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "";
@@ -37,6 +39,7 @@ const signUp = async (data) => {
 };
 
 const CreateAccount = ({ onSuccess }) => {
+  const { isContrast, toggleContrast } = useContrast();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -61,6 +64,10 @@ const CreateAccount = ({ onSuccess }) => {
           email: result.email,
         }),
       );
+      const contrast = await applyAccessibility(result.token);
+      if (contrast !== null && (contrast === "high") !== isContrast) {
+        toggleContrast();
+      }
       onSuccess();
     } catch (err) {
       if (err.status === 409) {

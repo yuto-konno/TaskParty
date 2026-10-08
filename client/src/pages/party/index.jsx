@@ -132,10 +132,26 @@ const YourParties = () => {
     { label: "Accessibility", to: "/accessibility" },
   ];
 
-  const playCue = (file, volume) => {
-    const audio = new Audio(`/music/${file}`);
-    audio.volume = volume / 100;
-    audio.play();
+  const playCue = (file) => {
+    let sound = {};
+    try {
+      sound = JSON.parse(localStorage.getItem("soundPrefs") || "{}") ?? {};
+    } catch {
+      // Use defaults if saved preferences cannot be read.
+    }
+
+    if (sound.enabled === false || sound.questCompleted === false) return;
+    const volume = Number.isFinite(sound.volume)
+      ? Math.min(100, Math.max(0, sound.volume))
+      : 70;
+
+    try {
+      const audio = new Audio(`/music/${file}`);
+      audio.volume = volume / 100;
+      audio.play().catch(() => {});
+    } catch {
+      // Audio availability must not affect a successful task update.
+    }
   };
 
   const handleCompleteTask = async (taskId) => {
@@ -149,7 +165,7 @@ const YourParties = () => {
 
     try {
       await completeTask(taskId, true);
-      playCue("quest-completed.wav", 70);
+      playCue("quest-completed.wav");
 
       try {
         const partyData = await fetchParties();
