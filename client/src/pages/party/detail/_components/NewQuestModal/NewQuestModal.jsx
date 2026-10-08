@@ -12,7 +12,7 @@ import {
 import mockData from "./mockData.json";
 import "./NewQuestModal.css";
 
-const NewQuestModal = ({ isOpen, onClose, onCreate }) => {
+const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   const {
     register,
     handleSubmit,
@@ -33,16 +33,51 @@ const NewQuestModal = ({ isOpen, onClose, onCreate }) => {
     if (!isOpen) reset();
   }, [isOpen, reset]);
 
+  useEffect(() => {
+    if (!isOpen || !partyId) return;
+    const token = localStorage.getItem("token");
+    fetch(
+      import.meta.env.VITE_API_URL + "/api/party/detail/" + partyId + "/member",
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+      },
+    )
+      .then((r) => r.json())
+      .then(setPartyMembers)
+      .catch(console.error);
+  }, [isOpen, partyId]);
+
   const onSubmit = async (data) => {
+    const token = localStorage.getItem("token");
     const payload = {
       title: data.title,
-      details: data.details || undefined,
-      assignTo: data.assignTo || null,
-      dueDate: data.dueDate,
-      xp: data.xp,
+      description: data.details || undefined,
+      dueDate: data.dueDate || undefined,
+      assignTo: data.assignTo || undefined,
+      points: data.xp,
     };
     try {
-      onCreate?.(payload);
+      const res = await fetch(
+        import.meta.env.VITE_API_URL +
+          "/api/party/detail/" +
+          partyId +
+          "/createTask",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + token,
+          },
+          body: JSON.stringify(payload),
+        },
+      );
+      if (!res.ok) throw new Error("Failed to create quest");
+      const createdData = await res.json();
+      onCreate?.(createdData);
       onClose();
     } catch (err) {
       console.error("Failed to create quest:", err);

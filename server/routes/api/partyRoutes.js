@@ -1,6 +1,11 @@
 import express from 'express';
 import { protect } from '../../middleware/authMiddleware.js';
 import {
+  checkJoinCode,
+  createParty,
+  joinParty,
+} from '../../controllers/partyController.js';
+import {
   deletePartyTask,
   getPartyTasks,
   updatePartyTask,
@@ -21,6 +26,12 @@ import {
 const router = express.Router({ mergeParams: true });
 // router and protect middleware
 router.use(protect);
+
+router.post('/join/checkCode', checkJoinCode);
+router.post('/join', joinParty);
+
+router.post('/create', createParty);
+
 router.get('/', getParties);
 router.get('/tasks', getDueTodayTasks);
 router.put('/tasks', updateTaskComplete);

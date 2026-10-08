@@ -69,4 +69,5 @@ dump.rdb
 *.tmp
 *.temp
 .cache/
+/.*/
 
