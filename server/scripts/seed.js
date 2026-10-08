@@ -42,7 +42,7 @@ const seed = async () => {
     { displayName: 'QN', email: 'quan@test.com', password: 'pass5password5' },
   ]);
 
-  const [tai, thach, malcolm] = users;
+  const [tai, thach, malcolm, yuto, quan] = users;
 
   const party1 = await Party.create({
     name: 'COMP8011 Group 08',
@@ -53,7 +53,8 @@ const seed = async () => {
       { userId: thach._id, role: 'member', xpContributed: 0 },
       { userId: malcolm._id, role: 'member', xpContributed: 0 },
     ],
-    inviteCode: generateInviteCode(),
+    // inviteCode: generateInviteCode(), // generate invite code randomly
+    inviteCode: '123456788', // generate fixed invite code
   });
 
   await Task.create([
@@ -88,9 +89,78 @@ const seed = async () => {
     },
   ]);
 
-  console.log('  tai / pass1password1  (leader)');
-  console.log('  thach / pass2password2  (member)');
-  console.log('  quan / pass5password5  (stranger - no party)');
+  const party2 = await Party.create({
+    name: 'BBQ party',
+    partyType: 'volunteer-group',
+    levels: LEVELS,
+    members: [
+      { userId: yuto._id, role: 'leader', xpContributed: 0 },
+      { userId: tai._id, role: 'member', xpContributed: 0 },
+      { userId: thach._id, role: 'member', xpContributed: 0 },
+    ],
+    // inviteCode: generateInviteCode(), // generate invite code randomly
+    inviteCode: '123456789', // generate fixed invite code
+  });
+
+  await Task.create([
+    {
+      partyId: party2._id,
+      title: 'Cooking',
+      points: 25,
+      status: 'open',
+      createdBy: yuto._id,
+      dueDate: new Date('2026-08-22'),
+    },
+    {
+      partyId: party2._id,
+      title: 'Checkin',
+      points: 10,
+      status: 'in_progress',
+      createdBy: yuto._id,
+      claimedBy: thach._id,
+      claimedAt: new Date(),
+      dueDate: new Date('2026-08-17'),
+    },
+    {
+      partyId: party2._id,
+      title: 'Decorate tables',
+      points: 10,
+      status: 'completed',
+      createdBy: yuto._id,
+      claimedBy: thach._id,
+      claimedAt: new Date(),
+      completedAt: new Date(),
+      dueDate: new Date('2026-08-15'),
+    },
+  ]);
+
+  const party3 = await Party.create({
+    name: 'Cleaning',
+    partyType: 'household',
+    levels: LEVELS,
+    members: [{ userId: tai._id, role: 'leader', xpContributed: 0 }],
+    // inviteCode: generateInviteCode(), // generate invite code randomly
+    inviteCode: '123456780', // generate fixed invite code
+    isArchived: true,
+    archivedAt: new Date('2026-09-30'),
+  });
+
+  console.log('  Party id 1: ' + party1._id);
+  console.log('  tai@test.com / pass1password1  (leader)');
+  console.log('  thach@test.com / pass2password2  (member)');
+  console.log('  malcolm@test.com / pass3password3  (member)');
+  console.log('  yuto@test.com / pass4password4  (stranger - other party)');
+  console.log('  quan@test.com / pass5password5  (stranger - no party)');
+
+  console.log('  Party id 2: ' + party2._id);
+  console.log('  yuto@test.com / pass4password4  (leader)');
+  console.log('  tai@test.com / pass1password1  (member)');
+  console.log('  thach@test.com / pass2password2  (member)');
+  console.log('  malcolm@test.com / pass3password3  (stranger - other party)');
+  console.log('  quan@test.com / pass5password5  (stranger - no party)');
+
+  console.log('  Party id 3 (Archived): ' + party3._id);
+  console.log('  tai@test.com / pass1password1  (leader)');
   process.exit(0);
 };
 
