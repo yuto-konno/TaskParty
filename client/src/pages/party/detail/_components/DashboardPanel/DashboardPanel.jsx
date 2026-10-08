@@ -169,19 +169,20 @@ const DashboardPanel = () => {
   };
 
   const handleQuestCreated = (data) => {
-    const newQuest = {
-      _id: `tmp_${Date.now()}`,
-      title: data.title,
-      status: "uncompleted",
-      assignedTo: data.assignTo || null,
-      assignedToName: data.assignTo ? "You" : null,
-      dueDate: data.dueDate,
-      xp: data.xp,
-    };
-    setPartyData((prev) => ({
-      ...prev,
-      quests: [newQuest, ...prev.quests],
-    }));
+    // const newQuest = {
+    //   _id: `tmp_${Date.now()}`,
+    //   title: data.title,
+    //   status: "uncompleted",
+    //   assignedTo: data.assignTo || null,
+    //   assignedToName: data.assignTo ? "You" : null,
+    //   dueDate: data.dueDate,
+    //   xp: data.xp,
+    // };
+    // setPartyData((prev) => ({
+    //   ...prev,
+    //   quests: [newQuest, ...prev.quests],
+    // }));
+    await reloadData();
   };
   useEffect(() => {
     const currentLevel = partyData?.party?.levelInfo?.currentLevel ?? 1;
