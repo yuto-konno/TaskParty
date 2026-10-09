@@ -1,4 +1,5 @@
 import express from 'express';
+import { getPartySetting } from '../../controllers/settingController.js';
 import { protect } from '../../middleware/authMiddleware.js';
 import {
   createParty,
@@ -35,5 +36,6 @@ router.post('/detail/:partyId/member/checkCode', checkCode);
 router.post('/detail/:partyId/member/saveCode', saveCode);
 router.post('/detail/:partyId/member/leaveParty', leaveParty);
 router.put('/detail/:partyId/member/archive', archiveParty);
-
+// API7001
+router.get('/detail/:partyId/setting', getPartySetting);
 export default router;
