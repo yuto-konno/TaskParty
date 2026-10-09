@@ -1,5 +1,4 @@
 import express from 'express';
-import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import morgan from 'morgan';
@@ -16,18 +15,9 @@ import settingRoutes from './routes/api/settingRoutes.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load environment variables
-
-// Load default configurations from config.env first
-// These variables will be set in process.env
-dotenv.config({ path: './config.env' });
-
-// Load variables from .env if it exists.
-// By default (without 'override: true'), dotenv will NOT overwrite any environment variables
-// that are already set. So, if a variable is in both config.env and .env,
-// the value from config.env will be used.
-// .env is primarily for adding variables not present in config.env (e.g., secrets).
-dotenv.config(); // Loads from default '.env' path
+// Load defaults, then allow the local .env to override them.
+dotenv.config({ path: path.resolve(__dirname, 'config.env') });
+dotenv.config({ path: path.resolve(__dirname, '.env'), override: true });
 
 // MongoDB Connection
 connectDB();
@@ -37,17 +27,23 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(cors());
+app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:3000' }));
 app.use(express.json());
 app.use(morgan('dev'));
 
 // Routes
+app.get('/api/status', (req, res) => {
+  res.status(200).json({ status: 'API Online' });
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/party', partyRoutes);
 app.use('/api/settings', settingRoutes);
+app.use('/api/accessibility', settingRoutes);
 
-app.use(errorHandler);
+app.use('/api', (req, res) => {
+  res.status(404).json({ success: false, message: 'API route not found' });
+});
 
 // Serve static assets if in production
 if (process.env.NODE_ENV === 'production') {
@@ -60,6 +56,8 @@ if (process.env.NODE_ENV === 'production') {
     );
   });
 }
+
+app.use(errorHandler);
 
 // Start server with port fallback
 const startServer = (port) => {

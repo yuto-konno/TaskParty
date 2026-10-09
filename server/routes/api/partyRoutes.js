@@ -11,6 +11,9 @@ import {
   updatePartyTask,
   createPartyTask,
   getTaskMembers,
+  getParties,
+  getDueTodayTasks,
+  updateTaskComplete,
 } from '../../controllers/partyController.js';
 import {
   getMembers,
@@ -29,6 +32,9 @@ router.post('/join', joinParty);
 
 router.post('/create', createParty);
 
+router.get('/', getParties);
+router.get('/tasks', getDueTodayTasks);
+router.put('/tasks', updateTaskComplete);
 router.get('/detail/:partyId', getPartyTasks);
 router.put('/detail/:partyId', updatePartyTask);
 router.delete('/detail/:partyId', deletePartyTask);

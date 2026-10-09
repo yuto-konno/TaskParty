@@ -4,7 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import PropTypes from "prop-types";
 import { Button, Input, Text } from "../../../../components";
+import { useContrast } from "../../../../hooks/useContrast";
+import { applyAccessibility } from "../../../../utils/auth";
 import "./CreateAccount.css";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
 
 const createAccountSchema = z.object({
   email: z
@@ -14,23 +18,34 @@ const createAccountSchema = z.object({
   password: z.string().min(12, "Password must contain at least 12 characters."),
 });
 
-// TODO: API
 // POST /api/auth/signUp
 const signUp = async (data) => {
-  return {
-    user: {
-      displayName: data.email.split("@")[0],
+  const response = await fetch(`${API_BASE_URL}/api/auth/signUp`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
       email: data.email,
-    },
-  };
+      password: data.password,
+    }),
+  });
+
+  if (!response.ok) {
+    throw Object.assign(new Error("Sign up failed"), {
+      status: response.status,
+    });
+  }
+
+  return response.json();
 };
 
 const CreateAccount = ({ onSuccess }) => {
+  const { isContrast, toggleContrast } = useContrast();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(createAccountSchema),
@@ -38,8 +53,37 @@ const CreateAccount = ({ onSuccess }) => {
   });
 
   const onSubmit = async (data) => {
-    await signUp(data);
-    onSuccess(data);
+    try {
+      const result = await signUp(data);
+      localStorage.setItem("token", result.token);
+      localStorage.setItem(
+        "user",
+        JSON.stringify({
+          _id: result._id,
+          displayName: result.displayName,
+          email: result.email,
+        }),
+      );
+      const contrast = await applyAccessibility(result.token);
+      if (contrast !== null && (contrast === "high") !== isContrast) {
+        toggleContrast();
+      }
+      onSuccess();
+    } catch (err) {
+      if (err.status === 409) {
+        setError("email", {
+          message: "An account with this email already exists.",
+        });
+      } else if (err.status === 400) {
+        setError("password", {
+          message: "Please check your email and password.",
+        });
+      } else {
+        setError("email", {
+          message: "Something went wrong. Try again.",
+        });
+      }
+    }
   };
 
   return (
@@ -110,7 +154,7 @@ const CreateAccount = ({ onSuccess }) => {
           className="ca_submit"
           disabled={isSubmitting}
         >
-          Create an account
+          {isSubmitting ? "Creating account..." : "Create an account"}
         </Button>
       </div>
     </form>

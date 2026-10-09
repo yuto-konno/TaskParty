@@ -7,6 +7,8 @@ import {
   computeLevel,
   timeAgo,
   generateInviteCode,
+  formatDateLabel,
+  getInitials,
 } from '../lib/utils.js';
 
 // Body: { code }
@@ -110,6 +112,186 @@ const createParty = async (req, res) => {
   }
 };
 
+// GET /api/party [protect]
+export const getParties = async (req, res) => {
+  try {
+    const parties = await Party.find({
+      'members.userId': req.user._id,
+      isArchived: false,
+    }).populate('members.userId', 'displayName');
+
+    const partyIds = parties.map((party) => party._id);
+    const tasks = await Task.find({ partyId: { $in: partyIds } }).sort({
+      dueDate: 1,
+    });
+    const tasksByParty = new Map();
+
+    for (const task of tasks) {
+      const partyId = task.partyId.toString();
+      const partyTasks = tasksByParty.get(partyId) || [];
+      partyTasks.push(task);
+      tasksByParty.set(partyId, partyTasks);
+    }
+
+    const formattedParties = parties.map((party) => {
+      const partyTasks = tasksByParty.get(party._id.toString()) || [];
+      const activeTasks = partyTasks.filter(
+        (task) => task.status !== 'completed'
+      );
+      const myTasks = partyTasks.filter(
+        (task) =>
+          task.status === 'in_progress' &&
+          task.claimedBy?.toString() === req.user._id.toString()
+      );
+      const nextDueTask = activeTasks.find((task) => task.dueDate);
+      const level = computeLevel(party.xpTotal, party.levels);
+      const nextLevel = [...party.levels]
+        .sort((a, b) => a.level - b.level)
+        .find((entry) => entry.level > level);
+
+      return {
+        _id: party._id,
+        name: party.name,
+        level,
+        currentXp: party.xpTotal,
+        quests: {
+          totalOpenQuest: activeTasks.length,
+          totalMyQuest: myTasks.length,
+          nextDue: nextDueTask
+            ? formatDateLabel(nextDueTask.dueDate)
+            : 'No due date',
+        },
+        reward: nextLevel
+          ? {
+              nextLevel: nextLevel.level,
+              description: nextLevel.reward,
+            }
+          : null,
+        members: party.members
+          .filter((member) => member.userId)
+          .map((member) => ({
+            _id: member.userId._id,
+            initials: getInitials(member.userId.displayName),
+          })),
+      };
+    });
+
+    return res.status(200).json({
+      data: {
+        user: {
+          _id: req.user._id,
+          initials: getInitials(req.user.displayName),
+        },
+        summary: {
+          totalParties: formattedParties.length,
+          totalQuestsWaiting: formattedParties.reduce(
+            (total, party) => total + party.quests.totalMyQuest,
+            0
+          ),
+        },
+        parties: formattedParties,
+      },
+    });
+  } catch {
+    return res.status(500).json({ error: 'Server error' });
+  }
+};
+
+// GET /api/party/tasks [protect]
+export const getDueTodayTasks = async (req, res) => {
+  try {
+    const parties = await Party.find({
+      'members.userId': req.user._id,
+      isArchived: false,
+    }).select('_id');
+    const startOfDay = new Date();
+    const endOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    endOfDay.setHours(23, 59, 59, 999);
+
+    const tasks = await Task.find({
+      partyId: { $in: parties.map((party) => party._id) },
+      claimedBy: req.user._id,
+      dueDate: { $gte: startOfDay, $lte: endOfDay },
+    })
+      .populate('partyId', 'name')
+      .sort({ dueDate: 1 });
+
+    return res.status(200).json({
+      data: {
+        tasksDueToday: tasks
+          .filter((task) => task.partyId)
+          .map((task) => ({
+            _id: task._id,
+            title: task.title,
+            partyName: task.partyId.name,
+            isAssigned: true,
+            assignedTo: task.claimedBy,
+            dueDate: task.dueDate,
+            xp: task.points,
+            isCompleted: task.status === 'completed',
+          })),
+      },
+    });
+  } catch {
+    return res.status(500).json({ error: 'Server error' });
+  }
+};
+
+// PUT /api/party/tasks [protect]
+// Body: { taskId, isCompleted }
+export const updateTaskComplete = async (req, res) => {
+  try {
+    const { taskId, isCompleted } = req.body;
+
+    if (!taskId) return res.status(400).json({ error: 'taskId is required' });
+    if (typeof isCompleted !== 'boolean')
+      return res.status(400).json({ error: 'isCompleted must be a boolean' });
+    if (!mongoose.isValidObjectId(taskId))
+      return res.status(404).json({ error: 'Task not found' });
+
+    const task = await Task.findById(taskId);
+    if (!task) return res.status(404).json({ error: 'Task not found' });
+
+    const party = await Party.findById(task.partyId);
+    if (!party) return res.status(404).json({ error: 'Party not found' });
+    if (!isMember(party, req.user._id))
+      return res.status(403).json({ error: 'Access denied: not a member' });
+    if (!task.claimedBy)
+      return res.status(400).json({ error: 'Task has not been claimed' });
+    if (task.claimedBy.toString() !== req.user._id.toString())
+      return res
+        .status(403)
+        .json({ error: 'Only the claimant can update task' });
+
+    const wasCompleted = task.status === 'completed';
+    const member = party.members.find(
+      (entry) => entry.userId.toString() === req.user._id.toString()
+    );
+
+    if (isCompleted && !wasCompleted) {
+      task.status = 'completed';
+      task.completedAt = new Date();
+      party.xpTotal += task.points;
+      member.xpContributed += task.points;
+      await task.save();
+      await party.save();
+    } else if (!isCompleted && wasCompleted) {
+      task.status = 'in_progress';
+      task.completedAt = null;
+      party.xpTotal = Math.max(0, party.xpTotal - task.points);
+      member.xpContributed = Math.max(0, member.xpContributed - task.points);
+      await task.save();
+      await party.save();
+    }
+
+    return res
+      .status(200)
+      .json({ status: isCompleted ? 'completed' : 'uncompleted' });
+  } catch {
+    return res.status(500).json({ error: 'Server error' });
+  }
+};
 // Backend calculates XP, level, contribution. Frontend only displays the result.
 const getPartyTasks = async (req, res) => {
   try {

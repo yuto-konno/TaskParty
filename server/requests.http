@@ -19,6 +19,33 @@
 @inviteCodePtArchived        = 123456780
 
 #### TEST AREA
+### [T13-VERIFY] Public server status -> 200
+# Reuse [API2001-1] (401), [API2001] (200), and [API9001] (legacy /api/settings, 200).
+
+GET {{baseUrl}}/api/status
+Accept: application/json
+
+### [T13-VERIFY] Official accessibility endpoint - no token -> 401
+GET {{baseUrl}}/api/accessibility
+
+### [T13-VERIFY] Official accessibility endpoint with JWT -> 200
+# Run tokenLeader first to populate @authToken.
+GET {{baseUrl}}/api/accessibility
+Authorization: Bearer {{authToken}}
+
+### [T13-VERIFY] Official accessibility PUT - no token -> 401
+PUT {{baseUrl}}/api/accessibility
+Content-Type: application/json
+
+{}
+
+### [T13-VERIFY] Official accessibility PUT with JWT - invalid contrast -> 400
+PUT {{baseUrl}}/api/accessibility
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "display": { "contrast": "ultra-dark" } }
+
 ### [HEALTH-1] Server status
 POST {{baseUrl}}/api/auth/status
 Accept: application/json
@@ -69,12 +96,103 @@ Accept: application/json
 POST {{baseUrl}}/api/auth/statusprotect
 Authorization: Bearer invalidtoken123
 
+### [API2001-1] No token -> 401
+GET {{baseUrl}}/api/party
+Accept: application/json
 
-### [DEMO] Sign in
+
+### [API2001-2] Bad token -> 401
+GET {{baseUrl}}/api/party
+Authorization: Bearer invalidtoken123
+
+### [API1001] Sign In - success
 POST {{baseUrl}}/api/auth/signIn
 Content-Type: application/json
 
 { "email": "tai@test.com", "password": "pass1password1" }
+
+###
+
+### [API1001] Sign In - wrong password -> 401
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "wrongpassword123" }
+
+###
+
+### [API1002] Sign Up - success
+POST {{baseUrl}}/api/auth/signUp
+Content-Type: application/json
+
+{ "email": "malcolm.auth@example.com", "password": "password1234" }
+
+###
+
+### [API1002] Sign Up - duplicate -> 409
+POST {{baseUrl}}/api/auth/signUp
+Content-Type: application/json
+
+{ "email": "malcolm.auth@example.com", "password": "password1234" }
+
+### [API2001] Get Parties
+GET {{baseUrl}}/api/party
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API2001] Get Parties - no token -> 401
+GET {{baseUrl}}/api/party
+
+###
+
+### [API2004] Get Tasks Due Today
+GET {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API2005] Complete Task
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
+
+###
+
+### [API2005] Uncomplete Task
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": false }
+
+###
+
+### [API2005] No token -> 401
+PUT {{baseUrl}}/api/party/tasks
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
+
+###
+
+### [API2005] Nonexistent task -> 404
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "000000000000000000000000", "isCompleted": true }
+
+###
+
+### [API2005] User is not claimant -> 403
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
 
 
 ### [API2002] Check Join Code - 400 no code

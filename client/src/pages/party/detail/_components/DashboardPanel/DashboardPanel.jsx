@@ -168,7 +168,7 @@ const DashboardPanel = () => {
     }
   };
 
-  const handleQuestCreated = (data) => {
+  const handleQuestCreated = async (data) => {
     // const newQuest = {
     //   _id: `tmp_${Date.now()}`,
     //   title: data.title,
