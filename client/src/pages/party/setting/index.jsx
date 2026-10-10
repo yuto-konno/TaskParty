@@ -1,8 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   Button,
-  Header,
   Heading,
   Input,
   Link,
@@ -13,28 +12,10 @@ import { usePageTitle } from "../../../hooks/usePageTitle";
 import PartyPreview from "./_components/PartyPreview/PartyPreview";
 import RewardField from "./_components/RewardField/RewardField";
 import { PARTY_TYPE_OPTIONS } from "./constants";
-import mockData from "./mockData.json";
 import "./styles.css";
 
-const createNavItems = (partyId) => [
-  { label: "Party", to: "/party", end: true },
-  { label: "Activity", to: `/party/detail/${partyId}` },
-  { label: "Manual", to: "/manual" },
-  { label: "Accessibility", to: "/accessibility" },
-];
-
-const getInitials = (displayName) => {
-  const nameParts = displayName.trim().split(/\s+/);
-
-  if (nameParts.length === 1) {
-    return nameParts[0].slice(0, 2).toUpperCase();
-  }
-
-  return `${nameParts[0][0]}${nameParts.at(-1)[0]}`.toUpperCase();
-};
-
 const createInitialRewards = (party) =>
-  party.levels.map(({ level, xpRequired, reward }) => ({
+  (party?.levels ?? []).map(({ level, xpRequired, reward }) => ({
     level,
     xpRequired,
     reward: reward ?? "",
@@ -59,27 +40,71 @@ const PartySetting = () => {
   const { partyId } = useParams();
   const navigate = useNavigate();
 
-  const sourceParty =
-    mockData.parties.find((party) => party._id === partyId) ??
-    mockData.parties[0];
-
-  const currentUser = mockData.users.find(
-    (user) => user._id === mockData.currentUserId,
+  const [savedParty, setSavedParty] = useState(null);
+  const [partyName, setPartyName] = useState("");
+  const [partyType, setPartyType] = useState(
+    PARTY_TYPE_OPTIONS[0]?.value ?? "",
   );
-
-  usePageTitle(`${sourceParty.name} settings`);
-
-  const [savedParty, setSavedParty] = useState(sourceParty);
-  const [partyName, setPartyName] = useState(sourceParty.name);
-  const [partyType, setPartyType] = useState(sourceParty.partyType);
-  const [rewards, setRewards] = useState(() =>
-    createInitialRewards(sourceParty),
-  );
+  const [rewards, setRewards] = useState([]);
   const [partyNameError, setPartyNameError] = useState("");
   const [showRewardHelp, setShowRewardHelp] = useState(false);
   const [showSavedConfirmation, setShowSavedConfirmation] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [loadError, setLoadError] = useState("");
 
-  const currentLevel = calculateLevel(sourceParty.xpTotal, rewards);
+  usePageTitle(
+    savedParty?.name ? `${savedParty.name} settings` : "Party settings",
+  );
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    const loadPartySetting = async () => {
+      const token = localStorage.getItem("token");
+
+      setLoading(true);
+      setLoadError("");
+
+      try {
+        const response = await fetch(
+          `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}/setting`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            signal: controller.signal,
+          },
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Failed to load party settings.");
+        }
+
+        setSavedParty(data);
+        setPartyName(data.name);
+        setPartyType(data.partyType);
+        setRewards(createInitialRewards(data));
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          console.error(error);
+          setLoadError(error.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadPartySetting();
+
+    return () => controller.abort();
+  }, [partyId]);
+
+  const currentLevel = calculateLevel(savedParty?.xpTotal ?? 0, rewards);
   const nextReward = rewards.find(({ level }) => level > currentLevel) ?? null;
 
   const leftRewards = rewards.slice(0, 5);
@@ -114,7 +139,7 @@ const PartySetting = () => {
     );
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const trimmedPartyName = partyName.trim();
@@ -125,19 +150,77 @@ const PartySetting = () => {
       return;
     }
 
-    setPartyName(trimmedPartyName);
-    setSavedParty({
-      ...savedParty,
-      name: trimmedPartyName,
-      partyType,
-      levels: rewards.map(({ level, xpRequired, reward }) => ({
-        level,
-        xpRequired,
-        reward: reward.trim(),
-      })),
-    });
-    setShowSavedConfirmation(true);
+    const token = localStorage.getItem("token");
+
+    setSaving(true);
+    setPartyNameError("");
+    setShowSavedConfirmation(false);
+
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}/setting`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            name: trimmedPartyName,
+            partyType,
+            levels: rewards.map(({ level, xpRequired, reward }) => ({
+              level,
+              xpRequired,
+              reward: reward.trim(),
+            })),
+            showContributionToEveryone:
+              savedParty?.showContributionToEveryone ?? false,
+          }),
+        },
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setPartyNameError(data.error || "Failed to save party settings.");
+        return;
+      }
+
+      setSavedParty(data);
+      setPartyName(data.name);
+      setPartyType(data.partyType);
+      setRewards(createInitialRewards(data));
+      setShowSavedConfirmation(true);
+    } catch (error) {
+      console.error(error);
+      setPartyNameError("Network error. Please try again.");
+    } finally {
+      setSaving(false);
+    }
   };
+
+  if (loading) {
+    return (
+      <main className="ps_main">
+        <Text role="status">Loading party settings...</Text>
+      </main>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <main className="ps_main">
+        <Text role="alert">{loadError}</Text>
+        <Button
+          type="button"
+          variant="secondary"
+          onClick={() => navigate(`/party/detail/${partyId}`)}
+        >
+          Back
+        </Button>
+      </main>
+    );
+  }
 
   return (
     <>
@@ -295,8 +378,8 @@ const PartySetting = () => {
               <PartyPreview
                 partyName={partyName}
                 level={currentLevel}
-                questCount={sourceParty.questCount}
-                xpTotal={sourceParty.xpTotal}
+                questCount={savedParty?.questCount ?? 0}
+                xpTotal={savedParty?.xpTotal ?? 0}
                 nextReward={nextReward}
               />
 
@@ -316,8 +399,9 @@ const PartySetting = () => {
                   variant="primary"
                   size="lg"
                   className="ps_actionButton"
+                  disabled={saving || loading}
                 >
-                  Save changes
+                  {saving ? "Saving..." : "Save changes"}
                 </Button>
               </div>
 
@@ -327,7 +411,7 @@ const PartySetting = () => {
                   aria-live="polite"
                   className="ps_saveStatus"
                 >
-                  Changes to {savedParty.name} saved locally.
+                  Changes to {savedParty?.name} saved.
                 </Text>
               )}
             </aside>
