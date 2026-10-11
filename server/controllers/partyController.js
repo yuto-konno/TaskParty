@@ -139,7 +139,7 @@ const getParties = async (req, res) => {
       );
       const myTasks = partyTasks.filter(
         (task) =>
-          task.status === 'in_progress' &&
+          // task.status === 'in_progress' &&
           task.claimedBy?.toString() === req.user._id.toString()
       );
       const nextDueTask = activeTasks.find((task) => task.dueDate);
@@ -310,7 +310,7 @@ const getPartyTasks = async (req, res) => {
       .populate('createdBy', 'displayName')
       .sort({ dueDate: 1 });
 
-    // ── XP contribution (Backend calculates, Frontend only displays) ──────────
+    // XP contribution (Backend calculates, Frontend only displays)
     const currentMember = party.members.find(
       (m) => m.userId._id.toString() === req.user._id.toString()
     );
@@ -322,7 +322,7 @@ const getPartyTasks = async (req, res) => {
         ? Math.round(party.xpTotal / party.members.length)
         : 0;
 
-    // ── Level calculation ─────────────────────────────────────────────────────
+    //  Level calculation
     const currentLevel = computeLevel(party.xpTotal, party.levels);
     const nextLevelEntry = party.levels.find((l) => l.level > currentLevel);
     const cumulativeXpForCurrentLevel = party.levels
@@ -333,7 +333,7 @@ const getPartyTasks = async (req, res) => {
       (cumulativeXpForCurrentLevel -
         (party.levels.find((l) => l.level === currentLevel)?.xpRequired || 0));
 
-    // ── Format quests ─────────────────────────────────────────────────────────
+    // Format quests
     const quests = tasks.map((t) => ({
       _id: t._id,
       title: t.title,
@@ -348,7 +348,7 @@ const getPartyTasks = async (req, res) => {
       xp: t.points,
     }));
 
-    // ── Recent activity (top 10, sorted by updatedAt DESC) ───────────────────
+    // Recent activity (top 10, sorted by updatedAt DESC)
     const recentTasks = await Task.find({ partyId })
       .populate('claimedBy', 'displayName')
       .populate('createdBy', 'displayName')
@@ -361,10 +361,12 @@ const getPartyTasks = async (req, res) => {
       if (t.status === 'completed' && t.claimedBy) {
         action = 'completed';
         actor = t.claimedBy;
-      } else if (t.status === 'in_progress' && t.claimedBy) {
-        action = 'claimed';
-        actor = t.claimedBy;
-      } else {
+      }
+      // else if (t.status === 'in_progress' && t.claimedBy) { // TODO xoa in_progress
+      //   action = 'claimed';
+      //   actor = t.claimedBy;
+      // }
+      else {
         action = 'created';
         actor = t.createdBy;
       }
@@ -407,17 +409,18 @@ const getPartyTasks = async (req, res) => {
   }
 };
 
-// Body: { taskId, status: 'open' | 'in_progress' | 'completed' }
+// Body: { taskId, status: 'open' |  'completed' }
 const updatePartyTask = async (req, res) => {
   try {
     const { partyId } = req.params;
     const { taskId, status } = req.body;
 
     if (!taskId) return res.status(400).json({ error: 'taskId required' });
-    if (!['open', 'in_progress', 'completed'].includes(status))
+    if (!['open', 'completed'].includes(status))
+      // TODO xoa in_progress
       return res
         .status(400)
-        .json({ error: 'status must be open, in_progress, or completed' });
+        .json({ error: 'status must be open or completed' });
 
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
@@ -425,9 +428,9 @@ const updatePartyTask = async (req, res) => {
     if (!isMember(party, req.user._id))
       return res.status(403).json({ error: 'Access denied: not a member' });
 
-    // Only leader can uncheck (set back to open or in_progress)
+    // Only leader can uncheck (set back to open)
     if (
-      (status === 'open' || status === 'in_progress') &&
+      status === 'open' && // TODO xoa in_progress
       !isLeader(party, req.user._id)
     )
       return res
@@ -479,10 +482,11 @@ const updatePartyTask = async (req, res) => {
     } else if (status === 'open') {
       task.claimedBy = null;
       task.claimedAt = null;
-    } else if (status === 'in_progress' && !task.claimedBy) {
-      task.claimedBy = req.user._id;
-      task.claimedAt = new Date();
     }
+    // else if (status === 'in_progress' && !task.claimedBy) {
+    //   task.claimedBy = req.user._id;
+    //   task.claimedAt = new Date();
+    // }
 
     await task.save();
     await party.save();
@@ -571,18 +575,18 @@ const createPartyTask = async (req, res) => {
       dueDate: dueDate ? new Date(dueDate) : null,
     };
 
-    if (assignTo) {
-      const assignedMember = party.members.find(
-        (m) => m.userId.toString() === assignTo.toString()
-      );
-      if (!assignedMember)
-        return res
-          .status(400)
-          .json({ error: 'assignTo user is not a member of this party' });
-      taskData.status = 'in_progress';
-      taskData.claimedBy = assignTo;
-      taskData.claimedAt = new Date();
-    }
+    // if (assignTo) { // TODO xoa in_progress
+    //   const assignedMember = party.members.find(
+    //     (m) => m.userId.toString() === assignTo.toString()
+    //   );
+    //   if (!assignedMember)
+    //     return res
+    //       .status(400)
+    //       .json({ error: 'assignTo user is not a member of this party' });
+    //   taskData.status = 'in_progress';
+    //   taskData.claimedBy = assignTo;
+    //   taskData.claimedAt = new Date();
+    // }
 
     const task = await Task.create(taskData);
     await task.populate('claimedBy', 'displayName');
