@@ -13,6 +13,7 @@ import PartyPreview from "./_components/PartyPreview/PartyPreview";
 import RewardField from "./_components/RewardField/RewardField";
 import { PARTY_TYPE_OPTIONS } from "./constants";
 import "./styles.css";
+import { API_BASE_URL } from "../../../utils/constants";
 
 const createInitialRewards = (party) =>
   (party?.levels ?? []).map(({ level, xpRequired, reward }) => ({
@@ -120,7 +121,7 @@ const PartySetting = () => {
     setPartyName(value);
     setShowSavedConfirmation(false);
 
-    if (partyNameError && value.trim()) {
+    if (partyNameError && value) {
       setPartyNameError("");
     }
   };
@@ -142,7 +143,7 @@ const PartySetting = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const trimmedPartyName = partyName.trim();
+    const trimmedPartyName = partyName;
 
     if (!trimmedPartyName) {
       setPartyNameError("Enter a name for your party.");
@@ -171,7 +172,7 @@ const PartySetting = () => {
             levels: rewards.map(({ level, xpRequired, reward }) => ({
               level,
               xpRequired,
-              reward: reward.trim(),
+              reward: reward,
             })),
             showContributionToEveryone:
               savedParty?.showContributionToEveryone ?? false,

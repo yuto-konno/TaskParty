@@ -4,7 +4,7 @@ import "./styles.css";
 
 const RewardField = ({ level, xpRequired, value, onChange }) => {
   const inputId = `party-setting-reward-${level}`;
-  const hasReward = value.trim().length > 0;
+  const hasReward = value.length > 0;
 
   return (
     <div className="ps_rewardRow">

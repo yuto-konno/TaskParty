@@ -9,9 +9,9 @@ const PartyPreview = ({
   xpTotal,
   nextReward,
 }) => {
-  const trimmedPartyName = partyName.trim();
+  const trimmedPartyName = partyName;
   const hasPartyName = trimmedPartyName.length > 0;
-  const hasNextReward = Boolean(nextReward?.reward?.trim());
+  const hasNextReward = Boolean(nextReward?.reward);
 
   const displayName = hasPartyName ? trimmedPartyName : "Party name";
   const nextRewardLevel = nextReward?.level ?? Math.min(level + 1, 10);

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import PropTypes from "prop-types";
 import Modal from "../../../../../components/Modal/Modal";
@@ -11,9 +11,10 @@ import {
 } from "../../../../../components";
 import mockData from "./mockData.json";
 import "./NewQuestModal.css";
-import { API_BASE_URL } from "../../../../../utils/constants";
+import { API_BASE_URL, xpOptions } from "../../../../../utils/constants";
 
 const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
+  const [partyMembers, setPartyMembers] = useState([]);
   const {
     register,
     handleSubmit,
@@ -37,7 +38,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   useEffect(() => {
     if (!isOpen || !partyId) return;
     const token = localStorage.getItem("token");
-    fetch(`${API_BASE_URL}/api/party/detail/${partyId}/member`, {
+    fetch(`${API_BASE_URL}/api/party/detail/${partyId}/task/member`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -144,7 +145,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
                 {...field}
                 id="nqm_assign"
                 label="Assign to"
-                options={mockData.partyMembers}
+                options={partyMembers}
                 error={errors.assignTo?.message}
                 className="nqm_assign_select"
               />
@@ -175,7 +176,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
           </div>
         </div>
 
-        {/* ── XP selection ── */}
+        {/*  XP selection  */}
         <div className="nqm_xp_section">
           <Text as="p" size="sm" bold className="nqm_xp_heading">
             How big is it?
@@ -190,7 +191,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
             rules={{ required: "Please select an XP value." }}
             render={({ field }) => (
               <div className="nqm_xp_row">
-                {mockData.xpOptions.map((opt) => (
+                {xpOptions.map((opt) => (
                   <BoxButton
                     key={opt.value}
                     type="button"
@@ -211,7 +212,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
           )}
         </div>
 
-        {/* ── Actions ── */}
+        {/*  Actions  */}
         <div className="nqm_actions">
           <Button
             type="button"

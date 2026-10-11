@@ -43,12 +43,7 @@ const registerUser = async (req, res) => {
   try {
     const { email, password } = req.body ?? {};
 
-    if (typeof email !== 'string' || typeof password !== 'string') {
-      return res.status(400).json({ error: 'Email and password are required' });
-    }
-
-    const normalizedEmail = email.trim().toLowerCase();
-    if (!EMAIL_PATTERN.test(normalizedEmail)) {
+    if (!EMAIL_PATTERN.test(email)) {
       return res.status(400).json({ error: 'A valid email is required' });
     }
     if (password.length < 12) {
@@ -57,7 +52,7 @@ const registerUser = async (req, res) => {
         .json({ error: 'Password must be at least 12 characters' });
     }
 
-    const userExists = await User.exists({ email: normalizedEmail });
+    const userExists = await User.exists({ email });
     if (userExists) {
       return res.status(409).json({ error: 'User already exists' });
     }

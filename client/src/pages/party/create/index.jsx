@@ -41,8 +41,7 @@ const CreateParty = () => {
   const [showRewardHelp, setShowRewardHelp] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const firstReward =
-    rewards.find(({ reward }) => reward.trim().length > 0) ?? null;
+  const firstReward = rewards.find(({ reward }) => reward.length > 0) ?? null;
 
   const leftRewards = rewards.slice(0, 5);
   const rightRewards = rewards.slice(5);
@@ -50,7 +49,7 @@ const CreateParty = () => {
   const handlePartyNameChange = (event) => {
     setPartyName(event.target.value);
 
-    if (partyNameError && event.target.value.trim()) {
+    if (partyNameError && event.target.value) {
       setPartyNameError("");
     }
   };
@@ -70,7 +69,7 @@ const CreateParty = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const trimmedPartyName = partyName.trim();
+    const trimmedPartyName = partyName;
 
     if (!trimmedPartyName) {
       setPartyNameError("Enter a name for your party.");
@@ -96,7 +95,7 @@ const CreateParty = () => {
           levels: rewards.map(({ level, xpRequired, reward }) => ({
             level,
             xpRequired,
-            reward: reward.trim(),
+            reward: reward,
           })),
         }),
       });
