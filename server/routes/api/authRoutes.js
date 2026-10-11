@@ -12,6 +12,7 @@ const router = express.Router();
 router.post('/status', statusApi);
 router.post('/statusprotect', protect, statusApi);
 router.post('/tokendemo', getTokenDemo);
+
 router.post('/signUp', registerUser);
 router.post('/signIn', loginUser);
 

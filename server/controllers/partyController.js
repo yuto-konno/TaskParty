@@ -244,20 +244,19 @@ const updateTaskComplete = async (req, res) => {
     const { taskId, isCompleted } = req.body;
 
     if (!taskId) return res.status(400).json({ error: 'taskId is required' });
-    if (typeof isCompleted !== 'boolean')
-      return res.status(400).json({ error: 'isCompleted must be a boolean' });
-    if (!mongoose.isValidObjectId(taskId))
-      return res.status(404).json({ error: 'Task not found' });
 
     const task = await Task.findById(taskId);
     if (!task) return res.status(404).json({ error: 'Task not found' });
 
     const party = await Party.findById(task.partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
+
     if (!isMember(party, req.user._id))
       return res.status(403).json({ error: 'Access denied: not a member' });
+
     if (!task.claimedBy)
       return res.status(400).json({ error: 'Task has not been claimed' });
+
     if (task.claimedBy.toString() !== req.user._id.toString())
       return res
         .status(403)
@@ -276,7 +275,8 @@ const updateTaskComplete = async (req, res) => {
       await task.save();
       await party.save();
     } else if (!isCompleted && wasCompleted) {
-      task.status = 'in_progress';
+      // TODO check uncompleted
+      task.status = 'open';
       task.completedAt = null;
       party.xpTotal = Math.max(0, party.xpTotal - task.points);
       member.xpContributed = Math.max(0, member.xpContributed - task.points);
@@ -291,7 +291,7 @@ const updateTaskComplete = async (req, res) => {
     return res.status(500).json({ error: 'Server error' });
   }
 };
-// Backend calculates XP, level, contribution. Frontend only displays the result.
+
 const getPartyTasks = async (req, res) => {
   try {
     const { partyId } = req.params;
