@@ -1,9 +1,10 @@
-import { forwardRef } from "react";
+﻿import { forwardRef } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import Logo from "../Logo/Logo";
 import Avatar from "../Avatar/Avatar";
 import Button from "../Button/Button";
+import { signOut } from "../../utils/auth";
 import "./Header.css";
 import PropTypes from "prop-types";
 
@@ -29,6 +30,11 @@ const Header = forwardRef(function Header(
   ref,
 ) {
   const navigate = useNavigate();
+
+  const handleSignOut = () => {
+    signOut();
+    navigate("/");
+  };
 
   return (
     <header ref={ref} className={clsx("header_root", className)} {...props}>
@@ -68,7 +74,7 @@ const Header = forwardRef(function Header(
                     variant="secondary"
                     size="sm"
                     className="header_signout"
-                    onClick={() => navigate("/")}
+                    onClick={handleSignOut}
                   >
                     Sign out
                   </Button>

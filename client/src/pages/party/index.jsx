@@ -35,7 +35,7 @@ const fetchParties = async () => {
     });
   }
 
-  return response.json();
+  return await response.json();
 };
 
 // GET /api/party/tasks
@@ -50,7 +50,7 @@ const fetchDueTasks = async () => {
     });
   }
 
-  return response.json();
+  return await response.json();
 };
 
 // PUT /api/party/tasks

@@ -707,7 +707,6 @@ const getArchivedParties = async (req, res) => {
     })
       .populate('members.userId', 'displayName')
       .sort({ archivedAt: -1 });
-
     const partiesData = await Promise.all(
       parties.map(async (party) => {
         const totalQuest = await Task.countDocuments({

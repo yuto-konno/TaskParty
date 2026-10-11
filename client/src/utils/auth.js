@@ -1,5 +1,5 @@
-export const applyAccessibility = async (token) => {
-  if (typeof token !== "string" || !token.trim()) return null;
+﻿export const applyAccessibility = async (token) => {
+  if (!token) return null;
 
   let timeout;
   try {
@@ -53,4 +53,15 @@ export const applyAccessibility = async (token) => {
   } finally {
     clearTimeout(timeout);
   }
+};
+
+export const signOut = () => {
+  localStorage.removeItem("token");
+  localStorage.removeItem("user");
+
+  localStorage.removeItem("soundPrefs");
+  localStorage.removeItem("screenReaderPrefs");
+  localStorage.removeItem("tp-contrast");
+
+  document.documentElement.classList.remove("larger-text");
 };

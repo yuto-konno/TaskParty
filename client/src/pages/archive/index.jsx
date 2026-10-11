@@ -12,6 +12,8 @@ const NAV_ITEMS = [
   { label: "Accessibility", to: "/accessibility" },
 ];
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
 const formatArchivedDate = (value) => {
   const date = new Date(value);
   return new Intl.DateTimeFormat("en-AU", {
@@ -22,27 +24,21 @@ const formatArchivedDate = (value) => {
   }).format(date);
 };
 
-// TODO: API
 // GET /api/party/archive
 const fetchArchivedParties = async () => {
   const token = localStorage.getItem("token");
 
-  const response = await fetch(
-    `${import.meta.env.VITE_API_URL}/api/party/archive`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+  const response = await fetch(`${API_BASE_URL}/api/party/archive`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
     },
-  );
-
-  const data = await response.json();
+  });
 
   if (!response.ok) {
     throw new Error(data.error || "Failed to load archived parties.");
   }
 
-  return data;
+  return await response.json();
 };
 
 const Archive = () => {
