@@ -86,19 +86,11 @@ const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body ?? {};
 
-    if (
-      typeof email !== 'string' ||
-      !email.trim() ||
-      typeof password !== 'string' ||
-      !password
-    ) {
+    if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail }).select(
-      '+password'
-    );
+    const user = await User.findOne({ email }).select('+password');
     const credentialsAreValid =
       user && (await bcrypt.compare(password, user.password));
 

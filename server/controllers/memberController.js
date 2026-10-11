@@ -6,8 +6,7 @@ import {
   isLeader,
 } from '../lib/utils.js';
 
-// ─── getMembers ───────────────────────────────────────────────────────────────
-// GET /api/party/detail/:partyId/members  [protect]
+// GET /api/party/detail/:partyId/member  [protect]
 const getMembers = async (req, res) => {
   try {
     const { partyId } = req.params;
@@ -35,7 +34,7 @@ const getMembers = async (req, res) => {
         name: party.name,
         memberCount: party.members.length,
         inviteCode: party.inviteCode,
-        inviteCodeExpiresLabel: 'Contact leader to regenerate',
+        inviteCodeExpiresLabel: 'Contact leader to regenerate', // TODO xem xet xoa expiredate
         archiveAtLevel: 10,
         archiveDateLabel: party.archivedAt
           ? formatDateLabel(party.archivedAt)
@@ -48,7 +47,6 @@ const getMembers = async (req, res) => {
   }
 };
 
-// ─── updateMembers ────────────────────────────────────────────────────────────
 // PUT /api/party/detail/:partyId/member  [protect]
 // Body: { removeIds: [] }
 const updateMembers = async (req, res) => {

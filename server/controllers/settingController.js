@@ -3,7 +3,7 @@ import Task from '../models/Task.js';
 import { isLeader, isMember } from '../lib/utils.js';
 
 // GET /api/party/detail/:partyId/setting
-export const getPartySetting = async (req, res) => {
+const getPartySetting = async (req, res) => {
   try {
     const { partyId } = req.params;
 
@@ -42,15 +42,10 @@ export const getPartySetting = async (req, res) => {
 };
 
 // PUT /api/party/detail/:partyId/setting
-export const updatePartySetting = async (req, res) => {
+const updatePartySetting = async (req, res) => {
   try {
     const { partyId } = req.params;
-    const {
-      name,
-      partyType,
-      levels,
-      showContributionToEveryone,
-    } = req.body;
+    const { name, partyType, levels, showContributionToEveryone } = req.body;
 
     const party = await Party.findById(partyId);
 
@@ -66,42 +61,23 @@ export const updatePartySetting = async (req, res) => {
 
     const updates = {};
 
-    if (name !== undefined) {
-      if (typeof name !== 'string' || !name.trim()) {
-        return res.status(400).json({
-          error: 'Party name cannot be empty',
-        });
-      }
-
-      updates.name = name.trim();
+    if (name !== undefined && !name) {
+      return res.status(400).json({
+        error: 'Party name cannot be empty',
+      });
     }
 
-    if (partyType !== undefined) {
-      if (typeof partyType !== 'string' || !partyType.trim()) {
-        return res.status(400).json({
-          error: 'Party type cannot be empty',
-        });
-      }
-
-      updates.partyType = partyType.trim();
-    }
-
-    if (showContributionToEveryone !== undefined) {
-      if (typeof showContributionToEveryone !== 'boolean') {
-        return res.status(400).json({
-          error: 'showContributionToEveryone must be a boolean',
-        });
-      }
-
-      updates.showContributionToEveryone =
-        showContributionToEveryone;
+    if (partyType !== undefined && !partyType) {
+      return res.status(400).json({
+        error: 'Party type cannot be empty',
+      });
     }
 
     if (levels !== undefined) {
-      if (!Array.isArray(levels) || levels.length !== 9) {
-        return res.status(400).json({
-          error: 'levels must contain exactly 9 entries',
-        });
+      if (!Array.isArray(levels) || levels.length < 1 || levels.length > 9) {
+        return res
+          .status(400)
+          .json({ error: 'levels must contain more 1-9 levels (Level 2-10)' });
       }
 
       const normalizedLevels = [];
@@ -116,42 +92,25 @@ export const updatePartySetting = async (req, res) => {
           });
         }
 
-        if (!Number.isFinite(xpRequired) || xpRequired < 1) {
-          return res.status(400).json({
-            error: `levels[${i}].xpRequired must be a positive number`,
-          });
-        }
-
-        if (
-          i > 0 &&
-          xpRequired <= Number(levels[i - 1].xpRequired)
-        ) {
-          return res.status(400).json({
-            error: 'xpRequired must be strictly increasing',
-          });
-        }
+        if (levels[i].xpRequired < 1)
+          return res
+            .status(400)
+            .json({ error: `Level ${i + 2}'s xpRequired cannot lower than 0` });
 
         normalizedLevels.push({
           level: expectedLevel,
           xpRequired,
-          reward:
-            typeof levels[i].reward === 'string'
-              ? levels[i].reward.trim()
-              : '',
+          reward: levels[i].reward,
         });
       }
 
       updates.levels = normalizedLevels;
     }
 
-    const updated = await Party.findByIdAndUpdate(
-      partyId,
-      updates,
-      {
-        new: true,
-        runValidators: true,
-      }
-    );
+    const updated = await Party.findByIdAndUpdate(partyId, updates, {
+      new: true,
+      runValidators: true,
+    });
 
     const questCount = await Task.countDocuments({ partyId });
 
@@ -166,8 +125,7 @@ export const updatePartySetting = async (req, res) => {
       xpTotal: updated.xpTotal,
       questCount,
       levels: updated.levels,
-      showContributionToEveryone:
-        updated.showContributionToEveryone,
+      showContributionToEveryone: updated.showContributionToEveryone,
       leaderId: leaderEntry ? leaderEntry.userId : null,
     });
   } catch (error) {
@@ -178,3 +136,5 @@ export const updatePartySetting = async (req, res) => {
     return res.status(500).json({ error: error.message });
   }
 };
+
+export { getPartySetting, updatePartySetting };
