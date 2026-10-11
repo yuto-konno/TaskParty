@@ -30,7 +30,7 @@ const NAV_ITEMS = [
 
 const CreateParty = () => {
   usePageTitle("Create a party");
-
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
   const navigate = useNavigate();
 
   const [partyName, setPartyName] = useState("");
@@ -117,7 +117,7 @@ const CreateParty = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
+      <Header navItems={NAV_ITEMS} userInitials={user?.initials} />
 
       <main className="cp_main" aria-labelledby="create-party-title">
         <header className="cp_pageIntro">

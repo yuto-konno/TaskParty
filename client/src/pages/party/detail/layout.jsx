@@ -15,7 +15,7 @@ const NAV_ITEMS = [
 // GET /api/party/detail/:partyId
 const fetchActivityData = async (partyId) => {
   const token = localStorage.getItem("token");
-  const res = await fetch(`${API_BASE_URL}/api/party/detail/` + partyId, {
+  const res = await fetch(`${API_BASE_URL}/api/party/detail/${partyId}`, {
     headers: { Authorization: "Bearer " + token },
   });
   if (!res.ok) throw new Error("Failed to load party data");
@@ -136,11 +136,7 @@ const ActivityLayout = () => {
 
   return (
     <>
-      <Header
-        logoHref="/"
-        navItems={NAV_ITEMS}
-        userInitials={user.displayName}
-      />
+      <Header navItems={NAV_ITEMS} userInitials={user.displayName} />
       {loading && <p>Loading…</p>}
       {error && <p>Error: {error}</p>}
       {!loading && !error && data && (

@@ -127,7 +127,7 @@ const Accessibility = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={NAV_ITEMS} userInitials={initials} />
+      <Header navItems={NAV_ITEMS} userInitials={initials} />
 
       <main className="ac_container">
         <Heading as="h1" size="xl" className="ac_pageTitle">

@@ -197,7 +197,7 @@ const YourParties = () => {
   if (loading) {
     return (
       <>
-        <Header logoHref="/" navItems={navItems} />
+        <Header navItems={navItems} />
         <main className="yp_page">
           <section className="yp_content" aria-labelledby="your-parties-title">
             <Heading as="h1" size="xl" id="your-parties-title">
@@ -214,7 +214,7 @@ const YourParties = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={navItems} userInitials={user?.initials} />
+      <Header navItems={navItems} userInitials={user?.initials} />
 
       <main className="yp_page">
         <section className="yp_content" aria-labelledby="your-parties-title">

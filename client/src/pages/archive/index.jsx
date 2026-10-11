@@ -42,6 +42,7 @@ const fetchArchivedParties = async () => {
 
 const Archive = () => {
   usePageTitle("Archive");
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   const navigate = useNavigate();
   const [parties, setParties] = useState([]);
@@ -96,7 +97,7 @@ const Archive = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
+      <Header navItems={NAV_ITEMS} userInitials={user?.initials} />
 
       <main className="ar_main" aria-labelledby="archive-title">
         <Heading as="h1" size="xl" id="archive-title">

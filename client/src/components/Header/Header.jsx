@@ -22,7 +22,7 @@ const Header = forwardRef(function Header(
   {
     navItems = [],
     userInitials,
-    logoHref = "/",
+    logoHref = "/party",
     className,
     rightSlot,
     ...props
@@ -35,11 +35,11 @@ const Header = forwardRef(function Header(
     signOut();
     navigate("/");
   };
-
+  const logoUrl = logoHref ?? (userInitials ? "/party" : "/");
   return (
     <header ref={ref} className={clsx("header_root", className)} {...props}>
       <div className="header_inner">
-        <Logo href={logoHref} size="md" className="header_logo" />
+        <Logo href={logoUrl} size="md" className="header_logo" />
 
         {navItems.length > 0 && (
           <nav className="header_nav" aria-label="Main navigation">

@@ -24,6 +24,7 @@ const SECTIONS = [
 
 // text contents
 const Manual = () => {
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
   usePageTitle("Manual");
 
   // click section pill -> jump to the section
@@ -37,7 +38,7 @@ const Manual = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
+      <Header navItems={NAV_ITEMS} userInitials={user?.initials} />
 
       <main className="mn_container">
         {/* Page title */}
