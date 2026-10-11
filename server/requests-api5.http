@@ -1,0 +1,128 @@
+### DONT COMMIT any lines above #### TEST AREA after changed, change it on your local environment
+
+@baseUrl           = http://localhost:5000
+@authToken         = {{tokenLeader.response.body.$.token}}
+@authTokenMember   = {{tokenMember.response.body.$.token}}
+@authTokenStranger = {{tokenMemberNoPt.response.body.$.token}}
+@partyId           = 6abe0db2329e03dd2f11b777
+### Example: @partyId         = 6abde7c853c01cb3d37af9a1
+@party2Id           = <party2 _id>
+### Example: @party2Id         = 6abde7c853c01cb3d37af9a2
+@partyArchivedId           = 6abe0db2329e03dd2f11b787
+### Example: @partyArchivedId         = 6abde7c853c01cb3d37af9aa
+@partyIdErr           = 6abde7c853c01cb3d37af123
+### Example: @partyIdErr         = 6abde7c853c01cb3d37af123
+@taskId            = 6abe0db2329e03dd2f11b77a
+### Example: @taskId         = 6abde7c853c01cb3d37af99c
+@inviteCode        = 123456788
+@inviteCodePt2        = 123456789
+@inviteCodePtArchived        = 123456780
+
+#### TEST AREA
+
+### [API1001] get token demo - party1 leader
+# @name tokenLeader
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "pass1password1" }
+
+### [API1001] get token demo - party1 member
+# @name tokenMember
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "thach@test.com", "password": "pass2password2" }
+
+### [API1001] get token demo - party2 member
+# @name tokenMemberPt2
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "yuto@test.com", "password": "pass4password4" }
+
+### [API1001] get token demo - no party member
+# @name tokenMemberNoPt
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "quan@test.com", "password": "pass5password5" }
+
+### [API5001] Get Party Tasks - 401 no token
+GET {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API5001] Non-member -> 403
+GET {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authTokenStranger}}
+
+###
+
+### [API5005] Get Members for Assign dropdown
+GET {{baseUrl}}/api/party/detail/{{partyId}}/task/member
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API5004] Create Task (open) -- copy _id -> @taskId
+POST {{baseUrl}}/api/party/detail/{{partyId}}/task/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "title": "Take the bins out", "points": 10, "dueDate": "2026-08-17" }
+
+###
+
+### [API5004] Non-leader -> 403
+POST {{baseUrl}}/api/party/detail/{{partyId}}/task/create
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "title": "Unauthorized", "points": 10 }
+
+###
+
+### [API5002] Complete task
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "completed" }
+
+###
+
+### [API5002] Uncheck -- leader OK ---TODO only delete task
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "open" }
+
+###
+
+### [API5002] Uncheck -- non-leader -> 403---TODO only delete task
+PUT {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "status": "open" }
+
+###
+
+### [API5003] Delete task -- leader
+DELETE {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}" }
+
+###
+
+### [API5003] Delete -- non-leader -> 403
+DELETE {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}" }

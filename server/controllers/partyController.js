@@ -608,7 +608,6 @@ const getTaskMembers = async (req, res) => {
       return res.status(403).json({ error: 'Access denied: not a member' });
 
     const members = [
-      { value: '', label: 'Anyone in the party' },
       ...party.members.map((m) => ({
         value: m.userId._id.toString(),
         label:
