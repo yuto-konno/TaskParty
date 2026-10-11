@@ -38,6 +38,7 @@ const CreateParty = () => {
 
   const [partyNameError, setPartyNameError] = useState("");
   const [showRewardHelp, setShowRewardHelp] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const firstReward =
     rewards.find(({ reward }) => reward.trim().length > 0) ?? null;
@@ -65,7 +66,7 @@ const CreateParty = () => {
     );
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     const trimmedPartyName = partyName.trim();
@@ -76,28 +77,45 @@ const CreateParty = () => {
       return;
     }
 
-    const selectedType = PARTY_TYPE_OPTIONS.find(
-      ({ value }) => value === partyType,
-    );
+    const token = localStorage.getItem("token");
 
-    const createdParty = {
-      _id: `local-party-${Date.now()}`,
-      name: trimmedPartyName,
-      partyType: selectedType?.label ?? "Study Group",
-      xpTotal: 0,
-      isArchived: false,
-      levels: rewards.map(({ level, xpRequired, reward }) => ({
-        level,
-        xpRequired,
-        reward: reward.trim(),
-      })),
-    };
+    setLoading(true);
+    setPartyNameError("");
 
-    /*
-     * Assessment 2.1 uses router state as a temporary hand-off to the Parties
-     * screen. Assessment 2.2 will replace this with POST /api/party/create.
-     */
-    navigate("/party", { state: { createdParty } });
+    try {
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/party/create`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            name: trimmedPartyName,
+            partyType,
+            levels: rewards.map(({ level, xpRequired, reward }) => ({
+              level,
+              xpRequired,
+              reward: reward.trim(),
+            })),
+          }),
+        },
+      );
+
+      if (!response.ok) {
+        const data = await response.json();
+        setPartyNameError(data.error || "Failed to create party.");
+        return;
+      }
+
+      navigate("/party");
+    } catch (error) {
+      console.error(error);
+      setPartyNameError("Network error. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -291,8 +309,9 @@ const CreateParty = () => {
                   variant="primary"
                   size="lg"
                   className="cp_actionButton"
+                  disabled={loading}
                 >
-                  Create party
+                  {loading ? "Creating..." : "Create party"}
                 </Button>
               </div>
             </div>

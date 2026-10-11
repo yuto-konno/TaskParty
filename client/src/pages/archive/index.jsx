@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { Button, Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchivedPartyCard from "./_components/ArchivedPartyCard/ArchivedPartyCard";
-import mockData from "./mockData.json";
 import "./styles.css";
 
 const NAV_ITEMS = [
@@ -26,7 +25,24 @@ const formatArchivedDate = (value) => {
 // TODO: API
 // GET /api/party/archive
 const fetchArchivedParties = async () => {
-  return mockData;
+  const token = localStorage.getItem("token");
+
+  const response = await fetch(
+    `${import.meta.env.VITE_API_URL}/api/party/archive`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    },
+  );
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Failed to load archived parties.");
+  }
+
+  return data;
 };
 
 const Archive = () => {
@@ -34,24 +50,53 @@ const Archive = () => {
 
   const navigate = useNavigate();
   const [parties, setParties] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
-    fetchArchivedParties().then((data) => {
-      const mapped = (data.data?.parties ?? []).map((party) => ({
-        id: party._id,
-        name: party.name,
-        level: party.level,
-        questCount: party.totalQuest,
-        archivedAt: party.achivedDate,
-        archivedLabel: formatArchivedDate(party.achivedDate),
-        members: party.members.map((m) => ({
-          id: m._id,
-          initials: m.initials,
-          displayName: m.initials,
-        })),
-      }));
-      setParties(mapped);
-    });
+    let active = true;
+
+    const loadArchivedParties = async () => {
+      setLoading(true);
+      setLoadError("");
+
+      try {
+        const data = await fetchArchivedParties();
+
+        if (!active) return;
+
+        const mapped = (data.data?.parties ?? []).map((party) => ({
+          id: party._id,
+          name: party.name,
+          level: party.level,
+          questCount: party.totalQuest,
+          archivedAt: party.achivedDate,
+          archivedLabel: formatArchivedDate(party.achivedDate),
+          members: (party.members ?? []).map((member) => ({
+            id: member._id,
+            initials: member.initials,
+            displayName: member.initials,
+          })),
+        }));
+
+        setParties(mapped);
+      } catch (error) {
+        if (active) {
+          console.error(error);
+          setLoadError(error.message);
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadArchivedParties();
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -73,7 +118,15 @@ const Archive = () => {
           Back
         </Button>
 
-        {parties.length > 0 ? (
+        {loading ? (
+          <Text role="status" variant="muted" className="ar_emptyState">
+            Loading archived parties...
+          </Text>
+        ) : loadError ? (
+          <Text role="alert" className="ar_emptyState">
+            {loadError}
+          </Text>
+        ) : parties.length > 0 ? (
           <section className="ar_grid" aria-label="Archived parties">
             {parties.map((party) => (
               <ArchivedPartyCard key={party.id} party={party} />
