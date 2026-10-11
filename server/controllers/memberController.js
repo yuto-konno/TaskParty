@@ -8,7 +8,7 @@ import {
 
 // ─── getMembers ───────────────────────────────────────────────────────────────
 // GET /api/party/detail/:partyId/members  [protect]
-export const getMembers = async (req, res) => {
+const getMembers = async (req, res) => {
   try {
     const { partyId } = req.params;
 
@@ -51,7 +51,7 @@ export const getMembers = async (req, res) => {
 // ─── updateMembers ────────────────────────────────────────────────────────────
 // PUT /api/party/detail/:partyId/member  [protect]
 // Body: { removeIds: [] }
-export const updateMembers = async (req, res) => {
+const updateMembers = async (req, res) => {
   try {
     const { partyId } = req.params;
     const { removeIds } = req.body;
@@ -85,10 +85,8 @@ export const updateMembers = async (req, res) => {
   }
 };
 
-// ─── checkCode (generate + save in 1 request) ────────────────────────────────
 // POST /api/party/detail/:partyId/member/checkCode  [protect]
-// Requirement B2: generate AND save the new code in a single request
-export const checkCode = async (req, res) => {
+const checkCode = async (req, res) => {
   try {
     const { partyId } = req.params;
 
@@ -122,9 +120,8 @@ export const checkCode = async (req, res) => {
   }
 };
 
-// ─── saveCode (kept for backward compatibility) ───────────────────────────────
 // POST /api/party/detail/:partyId/member/saveCode  [protect]
-export const saveCode = async (req, res) => {
+const saveCode = async (req, res) => {
   try {
     const { partyId } = req.params;
     const { code } = req.body;
@@ -157,9 +154,8 @@ export const saveCode = async (req, res) => {
   }
 };
 
-// ─── leaveParty ───────────────────────────────────────────────────────────────
 // POST /api/party/detail/:partyId/member/leaveParty  [protect]
-export const leaveParty = async (req, res) => {
+const leaveParty = async (req, res) => {
   try {
     const { partyId } = req.params;
 
@@ -185,9 +181,8 @@ export const leaveParty = async (req, res) => {
   }
 };
 
-// ─── archiveParty ─────────────────────────────────────────────────────────────
 // PUT /api/party/detail/:partyId/member/archive  [protect]
-export const archiveParty = async (req, res) => {
+const archiveParty = async (req, res) => {
   try {
     const { partyId } = req.params;
 
@@ -207,4 +202,13 @@ export const archiveParty = async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
+};
+
+export {
+  getMembers,
+  updateMembers,
+  checkCode,
+  saveCode,
+  leaveParty,
+  archiveParty,
 };
