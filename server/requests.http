@@ -3,10 +3,8 @@
 @authTokenMember   = {{loginMember.response.body.$.token}}
 @authTokenStranger = <token stranger>
 @inviteCode        = <inviteCode>
-
-@partyId          = 6ac7a4558d55aa5aa3aad535
-
-@taskId           = 6abcd84a5ab74c266b377c31
+@partyId           = <party _id>
+@taskId            = <task _id>
 
 ### [HEALTH-1] Server status
 POST {{baseUrl}}/api/auth/status
@@ -333,8 +331,49 @@ GET {{baseUrl}}/api/party/archive
 ###
 
 ### DAO0042 - TASK 10
+
 ### [API7001] Get Party Setting
 GET {{baseUrl}}/api/party/detail/{{partyId}}/setting
 Authorization: Bearer {{authToken}}
+
+###
+
+### [API7001] No token -> 401
+GET {{baseUrl}}/api/party/detail/{{partyId}}/setting
+
+###
+
+### [API7002] Update Party Setting
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Party",
+  "partyType": "project-team",
+  "showContributionToEveryone": true,
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "Coffee" },
+    { "level": 3, "xpRequired": 40, "reward": "Bubble tea" },
+    { "level": 4, "xpRequired": 60, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "Movie" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "Dinner" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "Karaoke" },
+    { "level": 10, "xpRequired": 180, "reward": "Celebration" }
+  ]
+}
+
+###
+
+### [API7002] Non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{
+  "name": "Unauthorised rename"
+}
 
 ###
