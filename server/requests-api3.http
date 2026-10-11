@@ -1,0 +1,60 @@
+### DONT COMMIT any lines above #### TEST AREA after changed, change it on your local environment
+
+@baseUrl           = http://localhost:5000
+@authToken         = {{tokenLeader.response.body.$.token}}
+@authTokenMember   = {{tokenMember.response.body.$.token}}
+@authTokenStranger = {{tokenMemberNoPt.response.body.$.token}}
+@partyId           = 6abe0db2329e03dd2f11b777
+### Example: @partyId         = 6abde7c853c01cb3d37af9a1
+@party2Id           = <party2 _id>
+### Example: @party2Id         = 6abde7c853c01cb3d37af9a2
+@partyArchivedId           = 6abe0db2329e03dd2f11b787
+### Example: @partyArchivedId         = 6abde7c853c01cb3d37af9aa
+@partyIdErr           = 6abde7c853c01cb3d37af123
+### Example: @partyIdErr         = 6abde7c853c01cb3d37af123
+@taskId            = 6abe0db2329e03dd2f11b77a
+### Example: @taskId         = 6abde7c853c01cb3d37af99c
+@inviteCode        = 123456788
+@inviteCodePt2        = 123456789
+@inviteCodePtArchived        = 123456780
+
+#### TEST AREA
+
+### [API1001] get token demo - party1 leader
+# @name tokenLeader
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "pass1password1" }
+
+### [API1001] get token demo - party1 member
+# @name tokenMember
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "thach@test.com", "password": "pass2password2" }
+
+### [API1001] get token demo - party2 member
+# @name tokenMemberPt2
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "yuto@test.com", "password": "pass4password4" }
+
+### [API1001] get token demo - no party member
+# @name tokenMemberNoPt
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "quan@test.com", "password": "pass5password5" }
+
+### [API3001] Get Archive
+GET {{baseUrl}}/api/party/archive
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API3001] No token -> 401
+GET {{baseUrl}}/api/party/archive
+
+###
