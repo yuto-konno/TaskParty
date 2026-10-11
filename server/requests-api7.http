@@ -1,0 +1,239 @@
+### DONT COMMIT any lines above #### TEST AREA after changed, change it on your local environment
+
+@baseUrl           = http://localhost:5000
+@authToken         = {{tokenLeader.response.body.$.token}}
+@authTokenMember   = {{tokenMember.response.body.$.token}}
+@authTokenStranger = {{tokenMemberNoPt.response.body.$.token}}
+@partyId           = 6abe0db2329e03dd2f11b777
+### Example: @partyId         = 6abde7c853c01cb3d37af9a1
+@party2Id           = <party2 _id>
+### Example: @party2Id         = 6abde7c853c01cb3d37af9a2
+@partyArchivedId           = 6abe0db2329e03dd2f11b787
+### Example: @partyArchivedId         = 6abde7c853c01cb3d37af9aa
+@partyIdErr           = 6abde7c853c01cb3d37af123
+### Example: @partyIdErr         = 6abde7c853c01cb3d37af123
+@taskId            = 6abe0db2329e03dd2f11b77a
+### Example: @taskId         = 6abde7c853c01cb3d37af99c
+@inviteCode        = 123456788
+@inviteCodePt2        = 123456789
+@inviteCodePtArchived        = 123456780
+
+#### TEST AREA
+
+### [API1001] get token demo - party1 leader
+# @name tokenLeader
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "pass1password1" }
+
+### [API1001] get token demo - party1 member
+# @name tokenMember
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "thach@test.com", "password": "pass2password2" }
+
+### [API1001] get token demo - party2 member
+# @name tokenMemberPt2
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "yuto@test.com", "password": "pass4password4" }
+
+### [API1001] get token demo - no party member
+# @name tokenMemberNoPt
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "quan@test.com", "password": "pass5password5" }
+
+### [API7001] Get Party Setting
+GET {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API7001] No token -> 401
+GET {{baseUrl}}/api/party/detail/{{partyId}}/setting
+
+###
+
+### [API7002] Update Party Setting
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Party",
+  "partyType": "project-team",
+  "showContributionToEveryone": true,
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "Coffee" },
+    { "level": 3, "xpRequired": 40, "reward": "Bubble tea" },
+    { "level": 4, "xpRequired": 60, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "Movie" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "Dinner" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "Karaoke" },
+    { "level": 10, "xpRequired": 180, "reward": "Celebration" }
+  ]
+}
+
+###
+
+### [API7002] Non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{
+  "name": "Unauthorised rename"
+}
+
+###
+
+### DAO0042 — TASK 7
+### API4001 Create Party
+### API3001 Archive
+
+### [API4001] Create Party
+# @name createParty
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Jonathan Test Party",
+  "partyType": "project-team",
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "Coffee" },
+    { "level": 3, "xpRequired": 40, "reward": "Bubble tea" },
+    { "level": 4, "xpRequired": 60, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "Movie night" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "Dinner" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "Karaoke" },
+    { "level": 10, "xpRequired": 180, "reward": "Celebration" }
+  ]
+}
+
+###
+
+### [API4001] Missing name -> 400
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "partyType": "project-team",
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "" },
+    { "level": 3, "xpRequired": 40, "reward": "" },
+    { "level": 4, "xpRequired": 60, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "" },
+    { "level": 10, "xpRequired": 180, "reward": "" }
+  ]
+}
+
+###
+
+### [API4001] Invalid XP progression -> 400
+POST {{baseUrl}}/api/party/create
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Invalid XP Party",
+  "partyType": "project-team",
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "" },
+    { "level": 3, "xpRequired": 40, "reward": "" },
+    { "level": 4, "xpRequired": 30, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "" },
+    { "level": 10, "xpRequired": 180, "reward": "" }
+  ]
+}
+
+###
+
+### [API4001] No token -> 401
+POST {{baseUrl}}/api/party/create
+Content-Type: application/json
+
+{
+  "name": "Unauthorised Party",
+  "partyType": "project-team",
+  "levels": []
+}
+
+###
+
+### [API3001] Get Archive
+GET {{baseUrl}}/api/party/archive
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API3001] No token -> 401
+GET {{baseUrl}}/api/party/archive
+
+###
+
+### DAO0042 - TASK 10
+
+### [API7001] Get Party Setting
+GET {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API7001] No token -> 401
+GET {{baseUrl}}/api/party/detail/{{partyId}}/setting
+
+###
+
+### [API7002] Update Party Setting
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Party",
+  "partyType": "project-team",
+  "showContributionToEveryone": true,
+  "levels": [
+    { "level": 2, "xpRequired": 20, "reward": "Coffee" },
+    { "level": 3, "xpRequired": 40, "reward": "Bubble tea" },
+    { "level": 4, "xpRequired": 60, "reward": "" },
+    { "level": 5, "xpRequired": 80, "reward": "Movie" },
+    { "level": 6, "xpRequired": 100, "reward": "" },
+    { "level": 7, "xpRequired": 120, "reward": "Dinner" },
+    { "level": 8, "xpRequired": 140, "reward": "" },
+    { "level": 9, "xpRequired": 160, "reward": "Karaoke" },
+    { "level": 10, "xpRequired": 180, "reward": "Celebration" }
+  ]
+}
+
+###
+
+### [API7002] Non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{
+  "name": "Unauthorised rename"
+}
+
