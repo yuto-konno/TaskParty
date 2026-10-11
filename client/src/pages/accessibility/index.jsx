@@ -15,7 +15,7 @@ const NAV_ITEMS = [
   { label: "Accessibility", to: "/accessibility" },
 ];
 
-// GET /api/settings
+// GET /api/accessibility
 const fetchPreferences = async () => {
   const token = localStorage.getItem("token");
   const res = await fetch(`${API_BASE_URL}/api/accessibility`, {
@@ -74,12 +74,12 @@ const Accessibility = () => {
     audio.play();
   };
 
-  // PUT /api/settings — persist a change to the database.
+  // PUT /api/accessibility — persist a change to the database.
   // Also mirrors sound/reader prefs into localStorage so party-detail screen can read.
   const savePreferences = async (partialUpdate) => {
     const token = localStorage.getItem("token");
     try {
-      await fetch(`${API_BASE_URL}/api/settings`, {
+      await fetch(`${API_BASE_URL}/api/accessibility`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
