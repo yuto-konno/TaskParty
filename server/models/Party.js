@@ -109,7 +109,7 @@ const partySchema = new mongoose.Schema(
           return leaderCount === 1;
         },
 
-        message: 'A Party must contain unique members and exactly one leader.',
+        message: 'A Party must contain unique members and one leader.',
       },
     },
 
@@ -135,7 +135,7 @@ const partySchema = new mongoose.Schema(
               return false;
             }
 
-            if (i > 0 && levels[i].xpRequired <= levels[i - 1].xpRequired) {
+            if (levels[i].xpRequired < 1) {
               return false;
             }
           }
@@ -144,7 +144,7 @@ const partySchema = new mongoose.Schema(
         },
 
         message:
-          'Party levels must start from Level 2, be sequential, and have increasing XP requirements.',
+          'Party levels must start from Level 2, be sequential, and have XP > 0',
       },
     },
 

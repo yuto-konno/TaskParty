@@ -1,5 +1,10 @@
 import express from 'express';
-import { getTokenDemo, statusApi } from '../../controllers/authController.js';
+import {
+  getTokenDemo,
+  loginUser,
+  registerUser,
+  statusApi,
+} from '../../controllers/authController.js';
 import { protect } from '../../middleware/authMiddleware.js';
 
 const router = express.Router();
@@ -7,5 +12,7 @@ const router = express.Router();
 router.post('/status', statusApi);
 router.post('/statusprotect', protect, statusApi);
 router.post('/tokendemo', getTokenDemo);
+router.post('/signUp', registerUser);
+router.post('/signIn', loginUser);
 
 export default router;

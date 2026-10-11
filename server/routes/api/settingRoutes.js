@@ -1,8 +1,10 @@
-import express from 'express';
-import { protect } from '../../middleware/authMiddleware.js';
+import express from "express";
+import { protect } from "../../middleware/authMiddleware.js";
+import { getSettings, updateSettings } from "../../controllers/userController.js";
 
 const router = express.Router();
 
-// router
+router.get("/", protect, getSettings);
+router.put("/", protect, updateSettings);
 
 export default router;

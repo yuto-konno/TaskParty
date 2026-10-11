@@ -5,6 +5,16 @@ import {
 } from '../../controllers/settingController.js';
 import { protect } from '../../middleware/authMiddleware.js';
 import {
+  checkJoinCode,
+  createParty,
+  joinParty,
+} from '../../controllers/partyController.js';
+import {
+  checkJoinCode,
+  createParty,
+  joinParty,
+} from '../../controllers/partyController.js';
+import {
   createParty,
   getArchivedParties,
   deletePartyTask,
@@ -12,6 +22,9 @@ import {
   updatePartyTask,
   createPartyTask,
   getTaskMembers,
+  getParties,
+  getDueTodayTasks,
+  updateTaskComplete,
 } from '../../controllers/partyController.js';
 import {
   getMembers,
@@ -24,6 +37,15 @@ import {
 const router = express.Router({ mergeParams: true });
 // router and protect middleware
 router.use(protect);
+
+router.post('/join/checkCode', checkJoinCode);
+router.post('/join', joinParty);
+
+router.post('/create', createParty);
+
+router.get('/', getParties);
+router.get('/tasks', getDueTodayTasks);
+router.put('/tasks', updateTaskComplete);
 // API4001
 router.post('/create', createParty);
 // API3001
