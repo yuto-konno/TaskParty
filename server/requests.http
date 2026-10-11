@@ -2,10 +2,9 @@
 @authToken         = {{login.response.body.$.token}}
 @authTokenMember   = {{loginMember.response.body.$.token}}
 @authTokenStranger = <token stranger>
-@taskId            = <task _id>
 @inviteCode        = <inviteCode>
 
-@partyId          = 6ac7ab1afae6e4c8b497ae27
+@partyId          = 6ac7a4558d55aa5aa3aad535
 
 @taskId           = 6abcd84a5ab74c266b377c31
 
@@ -330,5 +329,12 @@ Authorization: Bearer {{authToken}}
 
 ### [API3001] No token -> 401
 GET {{baseUrl}}/api/party/archive
+
+###
+
+### DAO0042 - TASK 10
+### [API7001] Get Party Setting
+GET {{baseUrl}}/api/party/detail/{{partyId}}/setting
+Authorization: Bearer {{authToken}}
 
 ###
