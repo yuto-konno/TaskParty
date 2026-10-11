@@ -6,6 +6,7 @@ import "./styles.css";
 import ScreenReader from "./_components/ScreenReader/ScreenReader";
 import Display from "./_components/Display/Display";
 import Sound from "./_components/Sound/Sound";
+import { API_BASE_URL } from "../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party", end: true },
@@ -14,11 +15,10 @@ const NAV_ITEMS = [
   { label: "Accessibility", to: "/accessibility" },
 ];
 
-// TODO: API
 // GET /api/settings
 const fetchPreferences = async () => {
   const token = localStorage.getItem("token");
-  const res = await fetch(import.meta.env.VITE_API_URL + "/api/settings", {
+  const res = await fetch(`${API_BASE_URL}/api/accessibility`, {
     headers: { Authorization: "Bearer " + token },
   });
   if (!res.ok) throw new Error("Failed to load preferences");
@@ -79,7 +79,7 @@ const Accessibility = () => {
   const savePreferences = async (partialUpdate) => {
     const token = localStorage.getItem("token");
     try {
-      await fetch(import.meta.env.VITE_API_URL + "/api/settings", {
+      await fetch(`${API_BASE_URL}/api/settings`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -127,11 +127,7 @@ const Accessibility = () => {
 
   return (
     <>
-      <Header
-        logoHref="/"
-        navItems={NAV_ITEMS}
-        userInitials={initials}
-      />
+      <Header logoHref="/" navItems={NAV_ITEMS} userInitials={initials} />
 
       <main className="ac_container">
         <Heading as="h1" size="xl" className="ac_pageTitle">

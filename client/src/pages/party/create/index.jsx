@@ -19,6 +19,7 @@ import {
   TOTAL_REWARD_XP,
 } from "./constants";
 import "./styles.css";
+import { API_BASE_URL } from "../../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },
@@ -83,25 +84,22 @@ const CreateParty = () => {
     setPartyNameError("");
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/party/create`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            name: trimmedPartyName,
-            partyType,
-            levels: rewards.map(({ level, xpRequired, reward }) => ({
-              level,
-              xpRequired,
-              reward: reward.trim(),
-            })),
-          }),
+      const response = await fetch(`${API_BASE_URL}/api/party/create`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-      );
+        body: JSON.stringify({
+          name: trimmedPartyName,
+          partyType,
+          levels: rewards.map(({ level, xpRequired, reward }) => ({
+            level,
+            xpRequired,
+            reward: reward.trim(),
+          })),
+        }),
+      });
 
       if (!response.ok) {
         const data = await response.json();

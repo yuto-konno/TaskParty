@@ -6,21 +6,19 @@ import QuestCard from "../QuestCard/QuestCard";
 import NewQuestModal from "../NewQuestModal/NewQuestModal";
 import { useOutletContext } from "react-router-dom";
 import "./DashboardPanel.css";
+import { API_BASE_URL } from "../../../../../utils/constants";
 
 // PUT /api/party/detail/:partyId
 const completeTask = async (partyId, taskId, newStatus) => {
   const token = localStorage.getItem("token");
-  const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}`,
-    {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ taskId, status: newStatus }),
+  const res = await fetch(`${API_BASE_URL}/api/party/detail/${partyId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
-  );
+    body: JSON.stringify({ taskId, status: newStatus }),
+  });
   if (!res.ok) throw new Error("Failed to update task");
   return res.json();
 };
@@ -28,17 +26,14 @@ const completeTask = async (partyId, taskId, newStatus) => {
 // DELETE /api/party/detail/:partyId
 const deleteTask = async (partyId, taskId) => {
   const token = localStorage.getItem("token");
-  const res = await fetch(
-    `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}`,
-    {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ taskId }),
+  const res = await fetch(`${API_BASE_URL}/api/party/detail/${partyId}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
-  );
+    body: JSON.stringify({ taskId }),
+  });
   if (!res.ok) throw new Error("Failed to delete task");
   return res.json();
 };

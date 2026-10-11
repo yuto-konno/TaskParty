@@ -3,21 +3,19 @@ import PropTypes from "prop-types";
 import { Text, Button } from "../../../../../../components";
 import PartyControl from "../PartyControl/PartyControl";
 import "./InviteMenu.css";
+import { API_BASE_URL } from "../../../../../../utils/constants";
 
 const regenerateCode = async (partyId) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
-    import.meta.env.VITE_API_URL +
-      "/api/party/detail/" +
-      partyId +
-      "/member/checkCode",
+    `${API_BASE_URL}/api/party/detail/${partyId}/member/checkCode`,
     {
       method: "POST",
       headers: { Authorization: `Bearer ${token}` },
     },
   );
   if (!res.ok) throw new Error("Failed to generate code");
-  return res.json(); // returns { newCode }
+  return await res.json();
 };
 
 const InviteMenu = ({ party, onLeave, onArchive }) => {

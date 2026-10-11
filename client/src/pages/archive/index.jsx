@@ -4,6 +4,7 @@ import { Button, Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchivedPartyCard from "./_components/ArchivedPartyCard/ArchivedPartyCard";
 import "./styles.css";
+import { API_BASE_URL } from "../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party", end: true },
@@ -11,8 +12,6 @@ const NAV_ITEMS = [
   { label: "Manual", to: "/manual" },
   { label: "Accessibility", to: "/accessibility" },
 ];
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || "";
 
 const formatArchivedDate = (value) => {
   const date = new Date(value);

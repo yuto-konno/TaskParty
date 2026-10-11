@@ -10,8 +10,7 @@ import PartyCard from "./_components/PartyCard/PartyCard";
 import DueTaskCard from "./_components/DueTaskCard/DueTaskCard";
 import PartyActionCard from "./_components/PartyActionCard/PartyActionCard";
 import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+import { API_BASE_URL } from "../../utils/constants";
 
 const getAuthToken = () => {
   const token = localStorage.getItem("token");

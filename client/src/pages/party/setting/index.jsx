@@ -68,7 +68,7 @@ const PartySetting = () => {
 
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}/setting`,
+          `${API_BASE_URL}/api/party/detail/${partyId}/setting`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -158,7 +158,7 @@ const PartySetting = () => {
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}/setting`,
+        `${API_BASE_URL}/api/party/detail/${partyId}/setting`,
         {
           method: "PUT",
           headers: {

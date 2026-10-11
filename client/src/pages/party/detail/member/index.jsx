@@ -4,25 +4,22 @@ import MemberList from "./_components/MemberList/MemberList";
 import ButtonContainer from "./_components/ButtonContainer/ButtonContainer";
 import InviteMenu from "./_components/InviteMenu/InviteMenu";
 import "./styles.css";
+import { API_BASE_URL } from "../../../../utils/constants";
 
-// Thay fetchMemberData:
 const fetchMemberData = async (partyId) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
-    import.meta.env.VITE_API_URL + "/api/party/detail/" + partyId + "/members",
+    `${API_BASE_URL}/api/party/detail/${partyId}/member`,
     { headers: { Authorization: "Bearer " + token } },
   );
   if (!res.ok) throw new Error("Failed to load members");
-  return res.json();
-  // Returns: { party: { _id, name, memberCount, inviteCode, ... },
-  //            member: [{ _id, name, initials, role, status, joinedLabel, xpContributed, isCurrentUser }] }
+  return await res.json();
 };
 
-// Thay deleteMember:
 const deleteMember = async (partyId, memberId) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
-    import.meta.env.VITE_API_URL + "/api/party/" + partyId + "/members",
+    `${API_BASE_URL}/api/party/detail/${partyId}/member`,
     {
       method: "PUT",
       headers: {
@@ -36,14 +33,10 @@ const deleteMember = async (partyId, memberId) => {
   return res.json();
 };
 
-// Thay leaveParty:
 const leaveParty = async (partyId) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
-    import.meta.env.VITE_API_URL +
-      "/api/party/" +
-      partyId +
-      "/members/leaveParty",
+    `${API_BASE_URL}/api/party/detail/${partyId}/member/leaveParty`,
     {
       method: "POST",
       headers: { Authorization: "Bearer " + token },
@@ -60,7 +53,7 @@ const leaveParty = async (partyId) => {
 const archiveParty = async (partyId) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
-    import.meta.env.VITE_API_URL + "/api/party/" + partyId + "/members/archive",
+    `${API_BASE_URL}/api/party/detail/${partyId}/member/archive`,
     {
       method: "PUT",
       headers: { Authorization: "Bearer " + token },

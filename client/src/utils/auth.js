@@ -5,13 +5,10 @@
   try {
     const controller = new AbortController();
     timeout = setTimeout(() => controller.abort(), 5000);
-    const response = await fetch(
-      `${import.meta.env.VITE_API_URL || ""}/api/accessibility`,
-      {
-        headers: { Authorization: `Bearer ${token}` },
-        signal: controller.signal,
-      },
-    );
+    const response = await fetch(`${API_BASE_URL}/api/accessibility`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: controller.signal,
+    });
     if (!response.ok) return null;
 
     const data = await response.json();

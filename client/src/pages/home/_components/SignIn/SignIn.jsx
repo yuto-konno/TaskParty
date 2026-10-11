@@ -7,8 +7,7 @@ import { Button, Input, Text } from "../../../../components";
 import { useContrast } from "../../../../hooks/useContrast";
 import { applyAccessibility } from "../../../../utils/auth";
 import "./SignIn.css";
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+import { API_BASE_URL } from "../../../../utils/constants";
 
 const signInSchema = z.object({
   email: z

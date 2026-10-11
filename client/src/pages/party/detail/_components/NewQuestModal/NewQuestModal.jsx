@@ -11,6 +11,7 @@ import {
 } from "../../../../../components";
 import mockData from "./mockData.json";
 import "./NewQuestModal.css";
+import { API_BASE_URL } from "../../../../../utils/constants";
 
 const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   const {
@@ -36,16 +37,13 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   useEffect(() => {
     if (!isOpen || !partyId) return;
     const token = localStorage.getItem("token");
-    fetch(
-      import.meta.env.VITE_API_URL + "/api/party/detail/" + partyId + "/member",
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: "Bearer " + token,
-        },
+    fetch(`${API_BASE_URL}/api/party/detail/${partyId}/member`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
       },
-    )
+    })
       .then((r) => r.json())
       .then(setPartyMembers)
       .catch(console.error);
@@ -62,10 +60,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
     };
     try {
       const res = await fetch(
-        import.meta.env.VITE_API_URL +
-          "/api/party/detail/" +
-          partyId +
-          "/createTask",
+        `${API_BASE_URL}/api/party/detail/${partyId}/task/create`,
         {
           method: "POST",
           headers: {

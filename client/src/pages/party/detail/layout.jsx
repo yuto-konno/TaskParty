@@ -3,6 +3,7 @@ import { Outlet, useParams } from "react-router-dom";
 import { Header } from "../../../components";
 import { getLevelInfo } from "./constants";
 import "./styles.css";
+import { API_BASE_URL } from "../../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },
@@ -14,10 +15,9 @@ const NAV_ITEMS = [
 // GET /api/party/detail/:partyId
 const fetchActivityData = async (partyId) => {
   const token = localStorage.getItem("token");
-  const res = await fetch(
-    import.meta.env.VITE_API_URL + "/api/party/detail/" + partyId,
-    { headers: { Authorization: "Bearer " + token } },
-  );
+  const res = await fetch(`${API_BASE_URL}/api/party/detail/` + partyId, {
+    headers: { Authorization: "Bearer " + token },
+  });
   if (!res.ok) throw new Error("Failed to load party data");
   const data = await res.json();
   return {
