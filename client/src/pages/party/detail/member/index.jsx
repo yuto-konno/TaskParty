@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useForm, FormProvider } from "react-hook-form";
 import MemberList from "./_components/MemberList/MemberList";
 import ButtonContainer from "./_components/ButtonContainer/ButtonContainer";
 import InviteMenu from "./_components/InviteMenu/InviteMenu";
@@ -16,7 +17,7 @@ const fetchMemberData = async (partyId) => {
   return await res.json();
 };
 
-const deleteMember = async (partyId, memberId) => {
+const saveMembers = async (partyId, removeIds) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
     `${API_BASE_URL}/api/party/detail/${partyId}/member`,
@@ -26,10 +27,27 @@ const deleteMember = async (partyId, memberId) => {
         "Content-Type": "application/json",
         Authorization: "Bearer " + token,
       },
-      body: JSON.stringify({ removeIds: [memberId] }),
+      body: JSON.stringify({ removeIds }),
     },
   );
-  if (!res.ok) throw new Error("Failed to remove member");
+  if (!res.ok) throw new Error("Failed to update members");
+  return res.json();
+};
+
+const saveInviteCode = async (partyId, code) => {
+  const token = localStorage.getItem("token");
+  const res = await fetch(
+    `${API_BASE_URL}/api/party/detail/${partyId}/member/saveCode`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+      body: JSON.stringify({ code }),
+    },
+  );
+  if (!res.ok) throw new Error("Failed to save invite code");
   return res.json();
 };
 
@@ -49,7 +67,6 @@ const leaveParty = async (partyId) => {
   return res.json();
 };
 
-// Thay archiveParty:
 const archiveParty = async (partyId) => {
   const token = localStorage.getItem("token");
   const res = await fetch(
@@ -69,6 +86,12 @@ const Member = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const [pendingRemoveIds, setPendingRemoveIds] = useState([]);
+
+  const [pendingCode, setPendingCode] = useState(null);
+
+  const methods = useForm();
+
   useEffect(() => {
     fetchMemberData(partyId)
       .then(setMemberData)
@@ -76,9 +99,12 @@ const Member = () => {
       .finally(() => setLoading(false));
   }, [partyId]);
 
-  const handleRemoveMember = async (memberId) => {
-    await deleteMember(partyId, memberId);
+  const handleRemoveMember = (memberId) => {
+    setPendingRemoveIds((prev) =>
+      prev.includes(memberId) ? prev : [...prev, memberId],
+    );
     setMemberData((prev) => {
+      // TODO fix gach ten user sau
       const updated = prev.member.filter((m) => m._id !== memberId);
       return {
         ...prev,
@@ -87,6 +113,27 @@ const Member = () => {
       };
     });
   };
+
+  const handleCodeChange = (newCode) => {
+    setPendingCode(newCode);
+  };
+
+  const handleSave = methods.handleSubmit(async () => {
+    const tasks = [];
+
+    if (pendingRemoveIds.length > 0) {
+      tasks.push(saveMembers(partyId, pendingRemoveIds));
+    }
+
+    if (pendingCode !== null) {
+      tasks.push(saveInviteCode(partyId, pendingCode));
+    }
+
+    await Promise.all(tasks);
+
+    setPendingRemoveIds([]);
+    setPendingCode(null);
+  });
 
   const handleLeaveParty = async () => {
     await leaveParty(partyId);
@@ -100,19 +147,24 @@ const Member = () => {
   if (error) return <p>{error}</p>;
 
   return (
-    <div className="mbr_body">
-      <MemberList
-        party={memberData.party}
-        members={memberData.member}
-        onRemove={handleRemoveMember}
-      />
-      <ButtonContainer />
-      <InviteMenu
-        party={memberData.party}
-        onLeave={handleLeaveParty}
-        onArchive={handleArchive}
-      />
-    </div>
+    <FormProvider {...methods}>
+      <form onSubmit={handleSave} noValidate>
+        <div className="mbr_body">
+          <MemberList
+            party={memberData.party}
+            members={memberData.member}
+            onRemove={handleRemoveMember}
+          />
+          <ButtonContainer />
+          <InviteMenu
+            party={memberData.party}
+            onLeave={handleLeaveParty}
+            onArchive={handleArchive}
+            onCodeChange={handleCodeChange}
+          />
+        </div>
+      </form>
+    </FormProvider>
   );
 };
 

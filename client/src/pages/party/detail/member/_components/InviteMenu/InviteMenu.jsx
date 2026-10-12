@@ -18,7 +18,7 @@ const regenerateCode = async (partyId) => {
   return await res.json();
 };
 
-const InviteMenu = ({ party, onLeave, onArchive }) => {
+const InviteMenu = ({ party, onLeave, onArchive, onCodeChange }) => {
   const [inviteCode, setInviteCode] = useState(party.inviteCode);
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -32,7 +32,9 @@ const InviteMenu = ({ party, onLeave, onArchive }) => {
     setIsGenerating(true);
     try {
       const result = await regenerateCode(party._id);
-      setInviteCode(result.newCode); // code is already saved in DB
+
+      setInviteCode(result.newCode);
+      onCodeChange?.(result.newCode);
     } catch (err) {
       console.error(err);
     } finally {
@@ -94,6 +96,8 @@ InviteMenu.propTypes = {
   }).isRequired,
   onLeave: PropTypes.func.isRequired,
   onArchive: PropTypes.func.isRequired,
+  /** Called with the newly generated code so the parent can save it on Submit */
+  onCodeChange: PropTypes.func,
 };
 
 export default InviteMenu;
