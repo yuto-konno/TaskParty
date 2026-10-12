@@ -57,13 +57,13 @@ const registerUser = async (req, res) => {
       return res.status(409).json({ error: 'User already exists' });
     }
 
-    const localPart = normalizedEmail.split('@')[0];
+    const localPart = email.split('@')[0];
     const displayName = (
       localPart[0] + localPart[localPart.length - 1]
     ).toUpperCase();
     const user = await User.create({
       displayName,
-      email: normalizedEmail,
+      email,
       password,
     });
 

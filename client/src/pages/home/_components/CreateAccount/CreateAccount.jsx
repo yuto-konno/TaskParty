@@ -34,7 +34,7 @@ const signUp = async (data) => {
     });
   }
 
-  return response.json();
+  return await response.json();
 };
 
 const CreateAccount = ({ onSuccess }) => {
