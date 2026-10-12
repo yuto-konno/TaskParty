@@ -17,7 +17,7 @@ import {
   DEFAULT_PARTY_TYPE,
   PARTY_TYPE_OPTIONS,
   TOTAL_REWARD_XP,
-} from "./constants";
+} from "../constants";
 import "./styles.css";
 import { API_BASE_URL } from "../../../utils/constants";
 

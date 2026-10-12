@@ -7,6 +7,7 @@ import clsx from "clsx";
 import { Button, Badge, Text, Input, Modal } from "../../../../components";
 import mockData from "./mockData.json";
 import "./JoinPartyModal.css";
+import { API_BASE_URL } from "../../../../utils/constants";
 
 const inputSchema = z
   .string()
@@ -19,11 +20,20 @@ const joinSchema = z.object({
   segment3: inputSchema,
 });
 
-// mockdata
-const mockLookupParty = async (inviteCode) => {
-  await new Promise((resolve) => setTimeout(resolve, 400));
-  const normalized = inviteCode.toUpperCase();
-  return mockData.validCodes[normalized] ?? null;
+const lookupParty = async (inviteCode) => {
+  const token = localStorage.getItem("token");
+  const res = await fetch(`${API_BASE_URL}/api/party/join/checkCode`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + token,
+    },
+    body: JSON.stringify({ code: inviteCode }),
+  });
+  if (res.status === 404 || res.status === 410 || res.status === 409)
+    return null;
+  if (!res.ok) return null;
+  return await res.json();
 };
 
 const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
@@ -62,10 +72,19 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
   const onSubmit = async (data) => {
     const inviteCode =
       `${data.segment1}${data.segment2}${data.segment3}`.toUpperCase();
+    const token = localStorage.getItem("token");
+    console.log("foundParty-onSubmit", foundParty);
     const payload = { inviteCode };
     try {
-      /// TODO call api
-      console.log("POST", mockData.joinPartyEndpoint, payload);
+      const res = await fetch(`${API_BASE_URL}/api/party/join`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + token,
+        },
+        body: JSON.stringify({ partyId: foundParty._id }),
+      });
+      if (!res.ok) throw new Error("Failed to join party");
       onClose();
     } catch (err) {
       console.error("Failed to join party:", err);
@@ -82,7 +101,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
     setLookupState("loading");
     setFoundParty(null);
     try {
-      const party = await mockLookupParty(`${s1}${s2}${s3}`);
+      const party = await lookupParty(`${s1}${s2}${s3}`);
       if (party) {
         setLookupState("found");
         setFoundParty(party);

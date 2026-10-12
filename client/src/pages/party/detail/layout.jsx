@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { Outlet, useParams } from "react-router-dom";
 import { Header } from "../../../components";
-import { getLevelInfo } from "./constants";
 import "./styles.css";
 import { API_BASE_URL } from "../../../utils/constants";
 

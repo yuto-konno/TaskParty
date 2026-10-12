@@ -11,7 +11,7 @@ import {
 import { usePageTitle } from "../../../hooks/usePageTitle";
 import PartyPreview from "./_components/PartyPreview/PartyPreview";
 import RewardField from "./_components/RewardField/RewardField";
-import { PARTY_TYPE_OPTIONS } from "./constants";
+import { PARTY_TYPE_OPTIONS } from "../constants";
 import "./styles.css";
 import { API_BASE_URL } from "../../../utils/constants";
 
@@ -402,7 +402,7 @@ const PartySetting = () => {
                   className="ps_actionButton"
                   disabled={saving || loading}
                 >
-                  {saving ? "Saving..." : "Save changes"}
+                  Save changes
                 </Button>
               </div>
 

@@ -109,9 +109,6 @@ const checkCode = async (req, res) => {
       await Party.findOne({ inviteCode: newCode, _id: { $ne: partyId } })
     );
 
-    party.inviteCode = newCode;
-    await party.save();
-
     return res.status(200).json({ newCode });
   } catch (error) {
     res.status(500).json({ error: error.message });
