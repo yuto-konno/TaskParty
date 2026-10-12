@@ -60,6 +60,12 @@ Authorization: Bearer {{authTokenStranger}}
 
 ###
 
+### [API5001] get data 200
+GET {{baseUrl}}/api/party/detail/{{partyId}}
+Authorization: Bearer {{authToken}}
+
+###
+
 ### [API5005] Get Members for Assign dropdown
 GET {{baseUrl}}/api/party/detail/{{partyId}}/task/member
 Authorization: Bearer {{authToken}}

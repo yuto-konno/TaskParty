@@ -164,7 +164,7 @@ const DashboardPanel = () => {
   };
 
   const handleQuestCreated = async (data) => {
-    // const newQuest = {
+    // const newQuest = { // TODO mock delete later
     //   _id: `tmp_${Date.now()}`,
     //   title: data.title,
     //   status: "uncompleted",
@@ -242,7 +242,7 @@ const DashboardPanel = () => {
           className="dsb_new_quest"
           onClick={() => setIsNewQuestOpen(true)}
         >
-          + New Quest
+          + New Quest {/* // // TODO  Bug only leader show this button */}
         </Button>
       </nav>
 

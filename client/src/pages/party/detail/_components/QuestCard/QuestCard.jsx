@@ -44,7 +44,7 @@ const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
           <Button
             variant="secondary"
             className="qc_delete_btn"
-            aria-label={`Delete quest: ${quest.title}`}
+            aria-label={`Delete quest: ${quest.title}`} // TODO BUG only admin can see X icon
             onClick={() => onDelete(quest)}
           >
             X
