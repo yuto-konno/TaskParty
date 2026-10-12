@@ -5,7 +5,6 @@ import { ContrastProvider } from "./contexts/ContrastContext";
 import "./index.css";
 import Archive from "./pages/archive/index.jsx";
 
-import App from "./App.jsx";
 import YourParties from "./pages/party/index.jsx";
 import Manual from "./pages/manual/index.jsx";
 import Accessibility from "./pages/accessibility/index.jsx";
@@ -26,8 +25,6 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     >
       <ContrastProvider>
         <Routes>
-          <Route path="/be" element={<App />} />
-
           <Route path="/">
             <Route index element={<Home />} />
           </Route>
