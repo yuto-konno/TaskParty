@@ -1,10 +1,11 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import PropTypes from "prop-types";
 import { Button, Input, Text } from "../../../../components";
 import { useContrast } from "../../../../hooks/useContrast";
+import { useLargerText } from "../../../../hooks/useLargerText";
 import { applyAccessibility } from "../../../../utils/auth";
 import "./SignIn.css";
 import { API_BASE_URL } from "../../../../utils/constants";
@@ -22,23 +23,19 @@ const signIn = async (data) => {
   const response = await fetch(`${API_BASE_URL}/api/auth/signIn`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email: data.email,
-      password: data.password,
-    }),
+    body: JSON.stringify({ email: data.email, password: data.password }),
   });
-
   if (!response.ok) {
     throw Object.assign(new Error("Sign in failed"), {
       status: response.status,
     });
   }
-
   return response.json();
 };
 
 const SignIn = ({ onSuccess }) => {
-  const { isContrast, toggleContrast } = useContrast();
+  const { applyContrast } = useContrast();
+  const { applyLargerText } = useLargerText();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -51,9 +48,9 @@ const SignIn = ({ onSuccess }) => {
     defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (formData) => {
     try {
-      const result = await signIn(data);
+      const result = await signIn(formData);
       localStorage.setItem("token", result.token);
       localStorage.setItem(
         "user",
@@ -63,10 +60,11 @@ const SignIn = ({ onSuccess }) => {
           email: result.email,
         }),
       );
-      const contrast = await applyAccessibility(result.token);
-      if (contrast !== null && (contrast === "high") !== isContrast) {
-        toggleContrast();
-      }
+
+      await applyAccessibility(result.token, {
+        applyContrast,
+        applyLargerText,
+      });
       onSuccess();
     } catch (err) {
       if (err.status === 401) {
@@ -76,9 +74,7 @@ const SignIn = ({ onSuccess }) => {
           message: "Please check your email and password.",
         });
       } else {
-        setError("password", {
-          message: "Something went wrong. Try again.",
-        });
+        setError("password", { message: "Something went wrong. Try again." });
       }
     }
   };

@@ -7,6 +7,8 @@ import Button from "../Button/Button";
 import { signOut } from "../../utils/auth";
 import "./Header.css";
 import PropTypes from "prop-types";
+import { useContrast } from "../../hooks/useContrast";
+import { useLargerText } from "../../hooks/useLargerText";
 
 /**
  * Header component — top navigation bar used across all screens.
@@ -30,11 +32,14 @@ const Header = forwardRef(function Header(
   ref,
 ) {
   const navigate = useNavigate();
+  const { applyContrast } = useContrast();
+  const { applyLargerText } = useLargerText();
 
   const handleSignOut = () => {
-    signOut();
+    signOut({ applyContrast, applyLargerText });
     navigate("/");
   };
+
   const logoUrl = logoHref ?? (userInitials ? "/party" : "/");
   return (
     <header ref={ref} className={clsx("header_root", className)} {...props}>

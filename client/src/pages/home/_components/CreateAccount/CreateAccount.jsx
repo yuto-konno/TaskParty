@@ -1,10 +1,11 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import PropTypes from "prop-types";
 import { Button, Input, Text } from "../../../../components";
 import { useContrast } from "../../../../hooks/useContrast";
+import { useLargerText } from "../../../../hooks/useLargerText";
 import { applyAccessibility } from "../../../../utils/auth";
 import "./CreateAccount.css";
 import { API_BASE_URL } from "../../../../utils/constants";
@@ -22,23 +23,19 @@ const signUp = async (data) => {
   const response = await fetch(`${API_BASE_URL}/api/auth/signUp`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      email: data.email,
-      password: data.password,
-    }),
+    body: JSON.stringify({ email: data.email, password: data.password }),
   });
-
   if (!response.ok) {
     throw Object.assign(new Error("Sign up failed"), {
       status: response.status,
     });
   }
-
-  return await response.json();
+  return response.json();
 };
 
 const CreateAccount = ({ onSuccess }) => {
-  const { isContrast, toggleContrast } = useContrast();
+  const { applyContrast } = useContrast();
+  const { applyLargerText } = useLargerText();
   const [showPassword, setShowPassword] = useState(false);
 
   const {
@@ -51,9 +48,9 @@ const CreateAccount = ({ onSuccess }) => {
     defaultValues: { email: "", password: "" },
   });
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (formData) => {
     try {
-      const result = await signUp(data);
+      const result = await signUp(formData);
       localStorage.setItem("token", result.token);
       localStorage.setItem(
         "user",
@@ -63,10 +60,11 @@ const CreateAccount = ({ onSuccess }) => {
           email: result.email,
         }),
       );
-      const contrast = await applyAccessibility(result.token);
-      if (contrast !== null && (contrast === "high") !== isContrast) {
-        toggleContrast();
-      }
+      // Apply contrast + largerText from API into context before navigating
+      await applyAccessibility(result.token, {
+        applyContrast,
+        applyLargerText,
+      });
       onSuccess();
     } catch (err) {
       if (err.status === 409) {
@@ -78,9 +76,7 @@ const CreateAccount = ({ onSuccess }) => {
           message: "Please check your email and password.",
         });
       } else {
-        setError("email", {
-          message: "Something went wrong. Try again.",
-        });
+        setError("email", { message: "Something went wrong. Try again." });
       }
     }
   };

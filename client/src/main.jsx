@@ -15,6 +15,7 @@ import ActivityLayout from "./pages/party/detail/layout.jsx";
 import ActivityDashboard from "./pages/party/detail/index.jsx";
 import Member from "./pages/party/detail/member/index.jsx";
 import PartySetting from "./pages/party/setting/index.jsx";
+import { LargerTextProvider } from "./contexts/LargerTextContext.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter
@@ -23,31 +24,33 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         v7_startTransition: true,
       }}
     >
-      <ContrastProvider>
-        <Routes>
-          <Route path="/">
-            <Route index element={<Home />} />
-          </Route>
-
-          <Route path="/archive" element={<Archive />} />
-
-          <Route path="party">
-            <Route index element={<YourParties />} />
-            <Route path="create" element={<CreateParty />} />
-            <Route path="detail/:partyId" element={<ActivityLayout />}>
-              <Route index element={<ActivityDashboard />} />
-              <Route path="member" element={<Member />} />
-              <Route path="setting" element={<PartySetting />} />
+      <LargerTextProvider>
+        <ContrastProvider>
+          <Routes>
+            <Route path="/">
+              <Route index element={<Home />} />
             </Route>
-          </Route>
 
-          <Route path="/manual" element={<Manual />} />
+            <Route path="/archive" element={<Archive />} />
 
-          <Route path="/accessibility" element={<Accessibility />} />
-          {/* 404 */}
-          <Route path="*" element={<Navigate to="/be" replace />} />
-        </Routes>
-      </ContrastProvider>
+            <Route path="party">
+              <Route index element={<YourParties />} />
+              <Route path="create" element={<CreateParty />} />
+              <Route path="detail/:partyId" element={<ActivityLayout />}>
+                <Route index element={<ActivityDashboard />} />
+                <Route path="member" element={<Member />} />
+                <Route path="setting" element={<PartySetting />} />
+              </Route>
+            </Route>
+
+            <Route path="/manual" element={<Manual />} />
+
+            <Route path="/accessibility" element={<Accessibility />} />
+            {/* 404 */}
+            <Route path="*" element={<Navigate to="/be" replace />} />
+          </Routes>
+        </ContrastProvider>
+      </LargerTextProvider>
     </BrowserRouter>
   </React.StrictMode>,
 );

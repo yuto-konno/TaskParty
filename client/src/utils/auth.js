@@ -1,4 +1,6 @@
-﻿export const applyAccessibility = async (token) => {
+﻿import { API_BASE_URL } from "./constants";
+
+export const fetchAccessibilityPrefs = async (token) => {
   if (!token) return null;
 
   let timeout;
@@ -38,27 +40,32 @@
 
     localStorage.setItem("soundPrefs", JSON.stringify(sound));
     localStorage.setItem("screenReaderPrefs", JSON.stringify(screenReader));
-    document.documentElement.classList.toggle(
-      "larger-text",
-      display.largerText,
-    );
-
-    return display.contrast;
+    return { contrast: display.contrast, largerText: display.largerText };
   } catch {
-    // Accessibility is optional; authentication must still succeed.
     return null;
   } finally {
     clearTimeout(timeout);
   }
 };
 
-export const signOut = () => {
+export const applyAccessibility = async (
+  token,
+  { applyContrast, applyLargerText },
+) => {
+  const prefs = await fetchAccessibilityPrefs(token);
+  if (!prefs) return;
+  applyContrast(prefs.contrast === "high");
+  applyLargerText(prefs.largerText === true);
+};
+
+export const signOut = ({ applyContrast, applyLargerText }) => {
+  applyContrast(false);
+  applyLargerText(false);
+
   localStorage.removeItem("token");
   localStorage.removeItem("user");
-
   localStorage.removeItem("soundPrefs");
   localStorage.removeItem("screenReaderPrefs");
   localStorage.removeItem("tp-contrast");
-
-  document.documentElement.classList.remove("larger-text");
+  localStorage.removeItem("tp-larger-text");
 };
