@@ -97,7 +97,7 @@ const Archive = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials={user?.initials} />
+      <Header navItems={NAV_ITEMS} userInitials={user?.displayName} />
 
       <main className="ar_main" aria-labelledby="archive-title">
         <Heading as="h1" size="xl" id="archive-title">

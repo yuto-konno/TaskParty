@@ -23,7 +23,7 @@ import { API_BASE_URL } from "../../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },
-  { label: "Activity", to: "/" },
+  { label: "Archive", to: "/archive" },
   { label: "Manual", to: "/manual" },
   { label: "Accessibility", to: "/accessibility" },
 ];
@@ -117,7 +117,7 @@ const CreateParty = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials={user?.initials} />
+      <Header navItems={NAV_ITEMS} userInitials={user?.displayName} />
 
       <main className="cp_main" aria-labelledby="create-party-title">
         <header className="cp_pageIntro">

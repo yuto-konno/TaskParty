@@ -38,7 +38,7 @@ const Manual = () => {
 
   return (
     <>
-      <Header navItems={NAV_ITEMS} userInitials={user?.initials} />
+      <Header navItems={NAV_ITEMS} userInitials={user?.displayName} />
 
       <main className="mn_container">
         {/* Page title */}
