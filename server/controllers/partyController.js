@@ -324,7 +324,9 @@ const getPartyTasks = async (req, res) => {
 
     //  Level calculation
     const currentLevel = computeLevel(party.xpTotal, party.levels);
-    const nextLevelEntry = party.levels.find((l) => l.level > currentLevel);
+    const nextLevelEntry = [...party.levels]
+      .sort((a, b) => a.level - b.level)
+      .find((l) => l.level > currentLevel);
     const cumulativeXpForCurrentLevel = party.levels
       .filter((l) => l.level <= currentLevel)
       .reduce((sum, l) => sum + l.xpRequired, 0);
