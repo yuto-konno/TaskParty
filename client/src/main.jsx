@@ -17,6 +17,7 @@ import Member from "./pages/party/detail/member/index.jsx";
 import PartySetting from "./pages/party/setting/index.jsx";
 import { LargerTextProvider } from "./contexts/LargerTextContext.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import PublicRoute from "./components/PublicRoute.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter
@@ -29,7 +30,14 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <ContrastProvider>
           <Routes>
             <Route path="/">
-              <Route index element={<Home />} />
+              <Route
+                index
+                element={
+                  <PublicRoute>
+                    <Home />
+                  </PublicRoute>
+                }
+              />
             </Route>
 
             <Route
