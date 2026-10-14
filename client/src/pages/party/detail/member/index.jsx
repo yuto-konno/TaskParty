@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+﻿import { useEffect, useState } from "react";
+import { useOutletContext, useParams } from "react-router-dom";
 import { useForm, FormProvider } from "react-hook-form";
 import MemberList from "./_components/MemberList/MemberList";
 import ButtonContainer from "./_components/ButtonContainer/ButtonContainer";
 import InviteMenu from "./_components/InviteMenu/InviteMenu";
 import "./styles.css";
 import { API_BASE_URL } from "../../../../utils/constants";
+import { usePageTitle } from "../../../../hooks/usePageTitle";
 
 const fetchMemberData = async (partyId) => {
   const token = localStorage.getItem("token");
@@ -82,6 +83,7 @@ const archiveParty = async (partyId) => {
 
 const Member = () => {
   const { partyId } = useParams();
+  const [partyData, setPartyData, reloadData] = useOutletContext();
   const [memberData, setMemberData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -91,6 +93,8 @@ const Member = () => {
   const [pendingCode, setPendingCode] = useState(null);
 
   const methods = useForm();
+
+  usePageTitle(partyData?.party?.name);
 
   useEffect(() => {
     fetchMemberData(partyId)

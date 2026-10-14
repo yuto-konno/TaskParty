@@ -7,7 +7,7 @@ import { usePageTitle } from "../../../hooks/usePageTitle";
 const Dashboard = () => {
   const [partyData, setPartyData] = useOutletContext();
   const { party, userContribution, recentActivity } = partyData;
-  usePageTitle(party.name + "- TaskParty");
+  usePageTitle(party.name);
   return (
     <div className="activity_body">
       <LeftNav />
