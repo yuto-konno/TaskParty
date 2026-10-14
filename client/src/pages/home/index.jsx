@@ -14,7 +14,7 @@ const Home = () => {
 
   const [activeSection, setActiveSection] = useState("signin");
 
-  usePageTitle(activeSection === "signin" ? "Sign in" : "Sign up");
+  usePageTitle(activeSection === "signup" ? "Sign up" : "Sign in");
 
   const handleSignInSuccess = () => {
     navigate("/party");
@@ -58,7 +58,9 @@ const Home = () => {
               title="Sign in"
               description="Come back to your parties!"
               isOpen={activeSection === "signin"}
-              onToggle={() => setActiveSection("signin")}
+              onToggle={() =>
+                setActiveSection((prev) => (prev === "signin" ? null : "signin"))
+              }
             >
               <SignIn onSuccess={handleSignInSuccess} />
             </AuthSection>
@@ -70,7 +72,9 @@ const Home = () => {
               }
               description="Get your name on the list and start a party yourself."
               isOpen={activeSection === "signup"}
-              onToggle={() => setActiveSection("signup")}
+              onToggle={() =>
+                setActiveSection((prev) => (prev === "signup" ? null : "signup"))
+              }
             >
               <CreateAccount onSuccess={handleCreateAccountSuccess} />
             </AuthSection>
