@@ -35,7 +35,7 @@ const Home = () => {
               id="auth-main-title"
               className="auth_title"
             >
-              Everything is better with a
+              Everything is better with a{" "}
               <span className="auth_title_accent"> party</span>
             </Heading>
 
