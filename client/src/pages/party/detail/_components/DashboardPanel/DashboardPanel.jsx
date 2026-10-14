@@ -221,11 +221,6 @@ const DashboardPanel = () => {
         {party.memberCount} members · created {formattedDate}
       </Text>
 
-      <Text as="div" variant="muted" className="dsb_secondary_text">
-        !!! Completing a quest is forever - like sending a text to your ex.
-        Think before you tick.
-      </Text>
-
       <nav className="dsb_quest_nav">
         <div className="dsb_quest_left">
           {Object.entries(questsSummary).map(([questType, count]) => (
