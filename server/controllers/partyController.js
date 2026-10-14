@@ -390,6 +390,7 @@ const getPartyTasks = async (req, res) => {
         _id: party._id,
         name: party.name,
         isArchived: party.isArchived,
+        partyType: party.partyType,
         memberCount: party.members.length,
         totalXP: party.xpTotal,
         createdAt: party.createdAt,

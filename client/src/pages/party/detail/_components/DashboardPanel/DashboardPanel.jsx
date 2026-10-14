@@ -7,6 +7,7 @@ import NewQuestModal from "../NewQuestModal/NewQuestModal";
 import { useOutletContext } from "react-router-dom";
 import "./DashboardPanel.css";
 import { API_BASE_URL } from "../../../../../utils/constants";
+import { PARTY_TYPE_OPTIONS } from "../../../constants";
 
 // PUT /api/party/detail/:partyId
 const completeTask = async (partyId, taskId, newStatus) => {
@@ -211,14 +212,17 @@ const DashboardPanel = () => {
     day: "numeric",
     month: "short",
   });
-
+  const partyTypeLabel =
+    PARTY_TYPE_OPTIONS.find((o) => o.value === party.partyType)?.label ??
+    party.partyType;
+  
   return (
     <div className="dsb_wrapper">
       <Text as="div" bold className="dsb_header">
         {party.name}
       </Text>
       <Text className="dsb_secondary_text">
-        {party.memberCount} members · created {formattedDate}
+        {partyTypeLabel} · {party.memberCount} members · created {formattedDate}
       </Text>
 
       <nav className="dsb_quest_nav">
