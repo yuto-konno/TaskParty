@@ -575,23 +575,21 @@ const createPartyTask = async (req, res) => {
       dueDate: dueDate ? new Date(dueDate) : null,
     };
 
-    // if (assignTo) { // TODO xoa in_progress
-    //   const assignedMember = party.members.find(
-    //     (m) => m.userId.toString() === assignTo.toString()
-    //   );
-    //   if (!assignedMember)
-    //     return res
-    //       .status(400)
-    //       .json({ error: 'assignTo user is not a member of this party' });
-    //   taskData.status = 'in_progress';
-    //   taskData.claimedBy = assignTo;
-    //   taskData.claimedAt = new Date();
-    // }
+    if (assignTo) {
+      const assignedMember = party.members.find(
+        (m) => m.userId.toString() === assignTo.toString()
+      );
+      if (!assignedMember)
+        return res
+          .status(400)
+          .json({ error: 'assignTo user is not a member of this party' });
+      taskData.claimedBy = assignTo;
+      taskData.claimedAt = new Date();
+    }
 
     const task = await Task.create(taskData);
     await task.populate('claimedBy', 'displayName');
     await task.populate('createdBy', 'displayName');
-
     return res.status(201).json(task);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -612,6 +610,7 @@ const getTaskMembers = async (req, res) => {
       return res.status(403).json({ error: 'Access denied: not a member' });
 
     const members = [
+      { value: '', label: 'Anyone in the party' },
       ...party.members.map((m) => ({
         value: m.userId._id.toString(),
         label:
@@ -626,77 +625,6 @@ const getTaskMembers = async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 };
-
-// TODO update process create party
-// // POST /api/party/create
-// const createParty = async (req, res) => {
-//   try {
-//     const { name, partyType, levels } = req.body;
-
-//     const trimmedName = typeof name === 'string' ? name.trim() : '';
-//     const trimmedPartyType =
-//       typeof partyType === 'string' ? partyType.trim() : '';
-
-//     if (!trimmedName) {
-//       return res.status(400).json({ error: 'Party name is required' });
-//     }
-
-//     if (!trimmedPartyType) {
-//       return res.status(400).json({ error: 'Party type is required' });
-//     }
-
-//     if (!Array.isArray(levels) || levels.length !== 9) {
-//       return res.status(400).json({
-//         error: 'levels must contain exactly 9 entries (level 2-10)',
-//       });
-//     }
-
-//     for (let i = 0; i < levels.length; i++) {
-//       const expectedLevel = i + 2;
-//       const xpRequired = Number(levels[i].xpRequired);
-
-//       if (levels[i].level !== expectedLevel) {
-//         return res.status(400).json({
-//           error: `levels[${i}].level must be ${expectedLevel}`,
-//         });
-//       }
-
-//       if (!Number.isFinite(xpRequired) || xpRequired < 1) {
-//         return res.status(400).json({
-//           error: `levels[${i}].xpRequired must be a positive number`,
-//         });
-//       }
-
-//       if (i > 0 && xpRequired <= Number(levels[i - 1].xpRequired)) {
-//         return res.status(400).json({
-//           error: 'xpRequired must be strictly increasing',
-//         });
-//       }
-//     }
-
-//     const party = await Party.create({
-//       name: trimmedName,
-//       partyType: trimmedPartyType,
-//       levels,
-//       inviteCode: generateInviteCode(),
-//       members: [
-//         {
-//           userId: req.user._id,
-//           role: 'leader',
-//           xpContributed: 0,
-//         },
-//       ],
-//     });
-
-//     return res.status(201).json(party);
-//   } catch (error) {
-//     if (error?.name === 'ValidationError') {
-//       return res.status(400).json({ error: error.message });
-//     }
-
-//     return res.status(500).json({ error: error.message });
-//   }
-// };
 
 // GET /api/party/archive
 const getArchivedParties = async (req, res) => {
