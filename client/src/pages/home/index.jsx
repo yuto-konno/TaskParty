@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import AuthSection from "./_components/AuthSection/AuthSection";
@@ -9,6 +9,8 @@ import "./styles.css";
 
 const Home = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectMessage = location.state?.message;
 
   const [activeSection, setActiveSection] = useState("signin");
 
@@ -43,6 +45,11 @@ const Home = () => {
               Share a task list with your peers to earn XP to level up and get
               the rewards together.
             </Text>
+            {redirectMessage && (
+              <Text variant="error" className="auth_redirect_notice">
+                {redirectMessage}
+              </Text>
+            )}
           </section>
 
           <div className="auth_sections">

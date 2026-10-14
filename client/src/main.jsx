@@ -16,6 +16,7 @@ import ActivityDashboard from "./pages/party/detail/index.jsx";
 import Member from "./pages/party/detail/member/index.jsx";
 import PartySetting from "./pages/party/setting/index.jsx";
 import { LargerTextProvider } from "./contexts/LargerTextContext.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter
@@ -31,12 +32,40 @@ ReactDOM.createRoot(document.getElementById("root")).render(
               <Route index element={<Home />} />
             </Route>
 
-            <Route path="/archive" element={<Archive />} />
+            <Route
+              path="/archive"
+              element={
+                <ProtectedRoute>
+                  <Archive />
+                </ProtectedRoute>
+              }
+            />
 
             <Route path="party">
-              <Route index element={<YourParties />} />
-              <Route path="create" element={<CreateParty />} />
-              <Route path="detail/:partyId" element={<ActivityLayout />}>
+              <Route
+                index
+                element={
+                  <ProtectedRoute>
+                    <YourParties />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="create"
+                element={
+                  <ProtectedRoute>
+                    <CreateParty />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="detail/:partyId"
+                element={
+                  <ProtectedRoute>
+                    <ActivityLayout />
+                  </ProtectedRoute>
+                }
+              >
                 <Route index element={<ActivityDashboard />} />
                 <Route path="member" element={<Member />} />
                 <Route path="setting" element={<PartySetting />} />
@@ -45,9 +74,16 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 
             <Route path="/manual" element={<Manual />} />
 
-            <Route path="/accessibility" element={<Accessibility />} />
+            <Route
+              path="/accessibility"
+              element={
+                <ProtectedRoute>
+                  <Accessibility />
+                </ProtectedRoute>
+              }
+            />
             {/* 404 */}
-            <Route path="*" element={<Navigate to="/be" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </ContrastProvider>
       </LargerTextProvider>
