@@ -12,12 +12,13 @@ const QuestCard = ({
 }) => {
   const isCompleted = quest.status === "completed";
 
-  // Tickable if: unassigned (Anyone), assigned to you, or you're the leader.
+  // Tickable if: unassigned (Anyone), assigned to you and uncomplete, or you're the leader.
   const canToggle =
     isLeader ||
-    quest.assignedTo === null ||
-    quest.assignedTo === undefined ||
-    String(quest.assignedTo) === String(userData._id);
+    ((quest.assignedTo === null ||
+      quest.assignedTo === undefined ||
+      String(quest.assignedTo) === String(userData._id)) &&
+      !isCompleted);
 
   const [isChecked, setCheck] = useState(isCompleted);
 
@@ -61,7 +62,7 @@ const QuestCard = ({
           <Button
             variant="secondary"
             className="qc_delete_btn"
-            aria-label={`Delete quest: ${quest.title}`} // TODO BUG only admin can see X icon
+            aria-label={`Delete quest: ${quest.title}`}
             onClick={() => onDelete(quest)}
           >
             X

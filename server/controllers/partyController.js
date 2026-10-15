@@ -139,9 +139,7 @@ const getParties = async (req, res) => {
         (task) => task.status !== 'completed'
       );
       const myTasks = partyTasks.filter(
-        (task) =>
-          // task.status === 'in_progress' &&
-          task.claimedBy?.toString() === req.user._id.toString()
+        (task) => task.claimedBy?.toString() === req.user._id.toString()
       );
       const nextDueTask = activeTasks.find((task) => task.dueDate);
       const {
