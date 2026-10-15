@@ -10,7 +10,6 @@ const QuestCard = ({ quest, userData, onComplete, onDelete, partyData }) => {
     setCheck(!isChecked); // optimistic toggle
     onComplete?.(quest, nextStatus);
   };
-
   let assignedStatusMessage;
   switch (quest.assignedTo) {
     case userData._id:
@@ -33,13 +32,23 @@ const QuestCard = ({ quest, userData, onComplete, onDelete, partyData }) => {
   return (
     <li className="qc_list qc_list_menu_open">
       <div className="qc_top">
-        <Checkbox
-          label={quest.title}
-          checked={isChecked}
-          disabled={false}
-          onChange={handleCheck}
-          className={isChecked ? "qc_title qc_crossout" : "qc_title"}
-        />
+        {partyData.isLeader ? (
+          <Checkbox
+            label={quest.title}
+            checked={isChecked}
+            disabled={false}
+            onChange={handleCheck}
+            className={isChecked ? "qc_title qc_crossout" : "qc_title"}
+          />
+        ) : (
+          <Checkbox
+            label={quest.title}
+            checked={isChecked}
+            disabled={isChecked && true}
+            onChange={handleCheck}
+            className={isChecked ? "qc_title qc_crossout" : "qc_title"}
+          ></Checkbox>
+        )}
         {!isCompleted && partyData.isLeader && (
           <Button
             variant="secondary"
