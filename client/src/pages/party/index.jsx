@@ -292,6 +292,10 @@ const YourParties = () => {
           <JoinPartyModal
             isOpen={isJoinModalOpen}
             onClose={() => setIsJoinModalOpen(false)}
+            onJoined={(partyId) => {
+              setIsJoinModalOpen(false);
+              navigate(`/party/detail/${partyId}`);
+            }}
           />
 
           {/* Due today — data from GET /api/party/tasks */}

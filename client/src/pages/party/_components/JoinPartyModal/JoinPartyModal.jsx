@@ -20,7 +20,7 @@ const joinSchema = z.object({
   segment3: inputSchema,
 });
 
-const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
+const JoinPartyModal = ({ isOpen, onClose, onJoined }) => {
   const [lookupState, setLookupState] = useState("idle"); // idle | loading | found | notFound | membered
   const [foundParty, setFoundParty] = useState(null);
 
@@ -37,7 +37,8 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
     handleSubmit,
     setValue,
     reset,
-    formState: { isSubmitting },
+    clearErrors,
+    formState: { isSubmitting, errors },
   } = useForm({
     resolver: zodResolver(joinSchema),
     defaultValues: { segment1: "", segment2: "", segment3: "" },
@@ -47,13 +48,16 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
   useEffect(() => {
     if (!isOpen) {
       reset();
+      clearErrors("segment1");
+      clearErrors("segment2");
+      clearErrors("segment3");
       setSeg1Val("");
       setSeg2Val("");
       setSeg3Val("");
       setLookupState("idle");
       setFoundParty(null);
     }
-  }, [isOpen, reset]);
+  }, [isOpen, reset, clearErrors]);
 
   const onSubmit = async (data) => {
     if (lookupState !== "found") return;
@@ -71,6 +75,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
         body: JSON.stringify({ partyId: foundParty._id }),
       });
       if (!res.ok) throw new Error("Failed to join party");
+      onJoined?.(foundParty._id);
       onClose();
     } catch (err) {
       console.error("Failed to join party:", err);
@@ -130,6 +135,9 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
 
     if (pasted.length === 0) return;
     e.preventDefault();
+    clearErrors("segment1");
+    clearErrors("segment2");
+    clearErrors("segment3");
 
     const s1 = pasted.slice(0, 3);
     const s2 = pasted.slice(3, 6);
@@ -187,6 +195,9 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
                 .toUpperCase();
               setSeg1Val(val);
               setValue("segment1", val, { shouldValidate: false });
+              clearErrors("segment1");
+              clearErrors("segment2");
+              clearErrors("segment3");
             }}
           />
 
@@ -197,7 +208,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
             className="jpm_dash"
             aria-hidden="true"
           >
-            –
+            -
           </Text>
 
           {/* Segment 2 */}
@@ -222,6 +233,9 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
                 .toUpperCase();
               setSeg2Val(val);
               setValue("segment2", val, { shouldValidate: false });
+              clearErrors("segment1");
+              clearErrors("segment2");
+              clearErrors("segment3");
             }}
           />
 
@@ -232,7 +246,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
             className="jpm_dash"
             aria-hidden="true"
           >
-            –
+            -
           </Text>
 
           {/* Segment 3 */}
@@ -257,12 +271,35 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
                 .toUpperCase();
               setSeg3Val(val);
               setValue("segment3", val, { shouldValidate: false });
+              clearErrors("segment1");
+              clearErrors("segment2");
+              clearErrors("segment3");
             }}
           />
         </div>
 
+        {(errors.segment1 || errors.segment2 || errors.segment3) && (
+          <div className="jpm_error" role="alert">
+            {errors.segment1 && (
+              <Text as="p" size="sm" variant="error">
+                Block 1: {errors.segment1.message}
+              </Text>
+            )}
+            {errors.segment2 && (
+              <Text as="p" size="sm" variant="error">
+                Block 2: {errors.segment2.message}
+              </Text>
+            )}
+            {errors.segment3 && (
+              <Text as="p" size="sm" variant="error">
+                Block 3: {errors.segment3.message}
+              </Text>
+            )}
+          </div>
+        )}
+
         {lookupState === "notFound" && (
-          <div className="jpm_not_found" role="alert">
+          <div className="jpm_error" role="alert">
             <Text as="span" size="sm" variant="error">
               Party not found. Try again.
             </Text>
@@ -270,7 +307,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
         )}
 
         {lookupState === "membered" && (
-          <div className="jpm_not_found" role="alert">
+          <div className="jpm_error" role="alert">
             <Text as="span" size="sm" variant="error">
               You are already a member of this party
             </Text>
