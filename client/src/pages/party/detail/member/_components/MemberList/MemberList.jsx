@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { Avatar, Text, Badge, Button } from "../../../../../../components";
 import "./MemberList.css";
 
-const MemberList = ({ party, members, onRemove }) => {
+const MemberList = ({ isLeader, party, members, onRemove }) => {
   const currentUser = members.find((e) => e.isCurrentUser);
   const isCurrentUserLeader = currentUser.role == "leader";
   return (
@@ -53,6 +53,7 @@ const MemberList = ({ party, members, onRemove }) => {
 };
 
 MemberList.propTypes = {
+  isLeader: PropTypes.bool,
   party: PropTypes.shape({
     name: PropTypes.string.isRequired,
     memberCount: PropTypes.number.isRequired,

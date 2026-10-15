@@ -29,7 +29,7 @@ const taskSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ['open', 'completed'], // TODO xoa in_progress
+      enum: ['open', 'completed'],
       default: 'open',
       required: true,
     },

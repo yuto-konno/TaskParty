@@ -4,9 +4,8 @@ import { Text, Button } from "../../../../../../components";
 import PartyControl from "../PartyControl/PartyControl";
 import "./InviteMenu.css";
 
-const InviteMenu = ({ party, onLeave, onArchive, leaveError }) => {
+const InviteMenu = ({ isLeader, party, onLeave, onArchive, leaveError }) => {
   const [inviteCode, setInviteCode] = useState(party.inviteCode);
-
   const formattedCode = inviteCode.match(/.{1,3}/g) ?? [];
 
   const handleCopyCode = () => {
@@ -39,17 +38,20 @@ const InviteMenu = ({ party, onLeave, onArchive, leaveError }) => {
         onClick={onLeave}
         leaveError={leaveError}
       />
-      <PartyControl
-        header="Archiving"
-        subText={`This party archives automatically at level ${party.archiveAtLevel} or on ${party.archiveDateLabel}. You can archive it early.`}
-        btnText="Archive now"
-        onClick={onArchive}
-      />
+      {isLeader && (
+        <PartyControl
+          header="Archiving"
+          subText={`You can archive it early.`}
+          btnText="Archive now"
+          onClick={onArchive}
+        />
+      )}
     </div>
   );
 };
 
 InviteMenu.propTypes = {
+  isLeader: PropTypes.bool,
   party: PropTypes.shape({
     _id: PropTypes.string.isRequired,
     inviteCode: PropTypes.string.isRequired,

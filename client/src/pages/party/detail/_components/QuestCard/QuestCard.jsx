@@ -57,7 +57,7 @@ const QuestCard = ({
           onChange={handleCheck}
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />
-        {!isCompleted && (
+        {!isCompleted && isLeader && (
           <Button
             variant="secondary"
             className="qc_delete_btn"

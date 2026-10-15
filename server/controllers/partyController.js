@@ -419,7 +419,6 @@ const updatePartyTask = async (req, res) => {
 
     if (!taskId) return res.status(400).json({ error: 'taskId required' });
     if (!['open', 'completed'].includes(status))
-      // TODO xoa in_progress
       return res
         .status(400)
         .json({ error: 'status must be open or completed' });

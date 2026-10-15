@@ -181,7 +181,6 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
                 {...field}
                 id="nqm_assign"
                 label="Assign to"
-                placeholder="Select a member"
                 options={partyMembers}
                 error={errors.claimedBy?.message}
                 className="nqm_assign_select"

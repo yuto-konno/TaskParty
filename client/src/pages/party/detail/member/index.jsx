@@ -84,7 +84,6 @@ const archiveParty = async (partyId) => {
 const Member = () => {
   const navigate = useNavigate();
   const { partyId } = useParams();
-  const navigate = useNavigate();
   const [partyData, setPartyData, reloadData] = useOutletContext();
   const [memberData, setMemberData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -110,7 +109,6 @@ const Member = () => {
       prev.includes(memberId) ? prev : [...prev, memberId],
     );
     setMemberData((prev) => {
-      // TODO fix gach ten user sau
       const updated = prev.member.filter((m) => m._id !== memberId);
       return {
         ...prev,
@@ -167,18 +165,22 @@ const Member = () => {
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
-
+  const currentUser = memberData.member.find((e) => e.isCurrentUser);
+  const isCurrentUserLeader = currentUser.role == "leader";
   return (
     <FormProvider {...methods}>
       <form onSubmit={handleSave} noValidate>
         <div className="mbr_body">
           <MemberList
+            isLeader={isCurrentUserLeader}
             party={memberData.party}
             members={memberData.member}
             onRemove={handleRemoveMember}
+            isLeader
           />
-          <ButtonContainer />
+          <ButtonContainer isLeader={isCurrentUserLeader} />
           <InviteMenu
+            isLeader={isCurrentUserLeader}
             party={memberData.party}
             onLeave={handleLeaveParty}
             onArchive={handleArchive}
