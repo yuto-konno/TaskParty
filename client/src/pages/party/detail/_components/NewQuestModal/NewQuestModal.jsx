@@ -28,7 +28,7 @@ const newQuestSchema = z.object({
     .optional()
     .or(z.literal("")),
 
-  assignTo: z.string().optional().or(z.literal("")),
+  claimedBy: z.string().optional().or(z.literal("")),
 
   dueDate: z.iso
     .date("Please pick a valid date.")
