@@ -88,7 +88,7 @@ const Member = () => {
   const [memberData, setMemberData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  const [leaveError, setLeaveError] = useState(null);
   const [pendingRemoveIds, setPendingRemoveIds] = useState([]);
 
   const [pendingCode, setPendingCode] = useState(null);
@@ -142,8 +142,13 @@ const Member = () => {
   });
 
   const handleLeaveParty = async () => {
-    await leaveParty(partyId);
-    navigate("/party");
+    setLeaveError(null);
+    try {
+      await leaveParty(partyId);
+      navigate("/party");
+    } catch (err) {
+      setLeaveError("Leader can't leave the party. Archive party instead.");
+    }
   };
 
   const handleArchive = async () => {
@@ -168,6 +173,7 @@ const Member = () => {
             onLeave={handleLeaveParty}
             onArchive={handleArchive}
             onCodeChange={handleCodeChange}
+            leaveError={leaveError}
           />
         </div>
       </form>

@@ -3,24 +3,9 @@ import PropTypes from "prop-types";
 import { Text, Button } from "../../../../../../components";
 import PartyControl from "../PartyControl/PartyControl";
 import "./InviteMenu.css";
-import { API_BASE_URL } from "../../../../../../utils/constants";
 
-const regenerateCode = async (partyId) => {
-  const token = localStorage.getItem("token");
-  const res = await fetch(
-    `${API_BASE_URL}/api/party/detail/${partyId}/member/checkCode`,
-    {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-    },
-  );
-  if (!res.ok) throw new Error("Failed to generate code");
-  return await res.json();
-};
-
-const InviteMenu = ({ party, onLeave, onArchive, onCodeChange }) => {
+const InviteMenu = ({ party, onLeave, onArchive, leaveError }) => {
   const [inviteCode, setInviteCode] = useState(party.inviteCode);
-  const [isGenerating, setIsGenerating] = useState(false);
 
   const formattedCode = inviteCode.match(/.{1,3}/g) ?? [];
 
@@ -52,6 +37,7 @@ const InviteMenu = ({ party, onLeave, onArchive, onCodeChange }) => {
         subText="Your XP stays with the party. You'll lose access to every quest, including ones you wrote."
         btnText="Leave this party"
         onClick={onLeave}
+        leaveError={leaveError}
       />
       <PartyControl
         header="Archiving"
