@@ -251,6 +251,7 @@ const DashboardPanel = () => {
             key={quest._id}
             quest={quest}
             userData={userData}
+            isLeader={party.isLeader}
             onComplete={handleCompleteQuest}
             onDelete={handleDeleteQuest}
           />
