@@ -392,6 +392,7 @@ const getPartyTasks = async (req, res) => {
         _id: party._id,
         name: party.name,
         isArchived: party.isArchived,
+        isLeader: isLeader(party, req.user._id),
         partyType: party.partyType,
         memberCount: party.members.length,
         totalXP: party.xpTotal,
@@ -448,8 +449,20 @@ const updatePartyTask = async (req, res) => {
         .status(400)
         .json({ error: 'Task does not belong to this party' });
 
-    const wasCompleted = task.status === 'completed';
+    // If completing an already-assigned quest, only the assignee can tick it (or leader can do on behalf)
     const willComplete = status === 'completed';
+    if (
+      willComplete &&
+      task.claimedBy &&
+      task.claimedBy.toString() !== req.user._id.toString() &&
+      !isLeader(party, req.user._id)
+    ) {
+      return res.status(403).json({
+        error: 'Only the assigned member can complete this quest.',
+      });
+    }
+
+    const wasCompleted = task.status === 'completed';
 
     task.status = status;
 

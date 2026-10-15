@@ -3,11 +3,22 @@ import PropTypes from "prop-types";
 import { Checkbox, Text, Button } from "../../../../../components";
 import "./QuestCard.css";
 
-const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
-  const [isChecked, setCheck] = useState(quest.status === "completed");
+const QuestCard = ({ quest, userData, isLeader = false, onComplete, onDelete }) => {
+  const isCompleted = quest.status === "completed";
+
+  // Tickable if: unassigned (Anyone), assigned to you, or you're the leader.
+  const canToggle =
+    isLeader ||
+    quest.assignedTo === null ||
+    quest.assignedTo === undefined ||
+    String(quest.assignedTo) === String(userData._id);
+
+  const [isChecked, setCheck] = useState(isCompleted);
+
   const handleCheck = () => {
+    if (!canToggle) return;
     const nextStatus = isChecked ? "open" : "completed";
-    setCheck(!isChecked); // optimistic toggle
+    setCheck(!isChecked);
     onComplete?.(quest, nextStatus);
   };
 
@@ -30,15 +41,13 @@ const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
     month: "short",
   });
 
-  const isCompleted = quest.status === "completed";
-
   return (
     <li className="qc_list qc_list_menu_open">
       <div className="qc_top">
         <Checkbox
           label={quest.title}
           checked={isChecked}
-          disabled={false}
+          disabled={!canToggle}
           onChange={handleCheck}
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />
@@ -81,6 +90,7 @@ QuestCard.propTypes = {
   userData: PropTypes.shape({
     _id: PropTypes.string.isRequired,
   }).isRequired,
+  isLeader: PropTypes.bool,
   onComplete: PropTypes.func,
   onDelete: PropTypes.func.isRequired,
 };
