@@ -82,13 +82,14 @@ const archiveParty = async (partyId) => {
 };
 
 const Member = () => {
+  const navigate = useNavigate();
   const { partyId } = useParams();
   const navigate = useNavigate();
   const [partyData, setPartyData, reloadData] = useOutletContext();
   const [memberData, setMemberData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  const [leaveError, setLeaveError] = useState(null);
   const [pendingRemoveIds, setPendingRemoveIds] = useState([]);
 
   const [pendingCode, setPendingCode] = useState(null);
@@ -104,7 +105,7 @@ const Member = () => {
       .finally(() => setLoading(false));
   }, [partyId]);
 
-  const handleRemoveMember = (memberId) => {
+  const handleRemoveMember = async (memberId) => {
     setPendingRemoveIds((prev) =>
       prev.includes(memberId) ? prev : [...prev, memberId],
     );
@@ -117,6 +118,7 @@ const Member = () => {
         member: updated,
       };
     });
+    await saveMembers(partyId, [memberId]);
   };
 
   const handleCodeChange = (newCode) => {
@@ -141,7 +143,13 @@ const Member = () => {
   });
 
   const handleLeaveParty = async () => {
-    await leaveParty(partyId);
+    setLeaveError(null);
+    try {
+      await leaveParty(partyId);
+      navigate("/party");
+    } catch (err) {
+      setLeaveError("Leader can't leave the party. Archive party instead.");
+    }
   };
 
   const handleArchive = async () => {
@@ -175,6 +183,7 @@ const Member = () => {
             onLeave={handleLeaveParty}
             onArchive={handleArchive}
             onCodeChange={handleCodeChange}
+            leaveError={leaveError}
           />
         </div>
       </form>

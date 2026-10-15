@@ -8,6 +8,7 @@ const PartyControl = ({
   btnText,
   theme = "normal",
   onClick,
+  leaveError,
 }) => {
   return (
     <div
@@ -24,6 +25,11 @@ const PartyControl = ({
       >
         {btnText}
       </Button>
+      {leaveError && (
+        <Text variant="error" bold={true}>
+          {leaveError}
+        </Text>
+      )}
     </div>
   );
 };

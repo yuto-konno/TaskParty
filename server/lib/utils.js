@@ -43,6 +43,25 @@ const computeLevel = (xpTotal, levels) => {
   return currentLevel;
 };
 
+const getLevelProgress = (xpTotal, levels) => {
+  const sorted = [...levels].sort((a, b) => a.level - b.level);
+  let currentLevel = 1;
+  let xpAtStartOfLevel = 0;
+  for (const item of sorted) {
+    if (xpTotal < xpAtStartOfLevel + item.xpRequired) break;
+    xpAtStartOfLevel += item.xpRequired;
+    currentLevel = item.level;
+  }
+  const nextLevelEntry = sorted.find((l) => l.level > currentLevel) || null;
+  return {
+    currentLevel,
+    currentXP: Math.max(0, xpTotal - xpAtStartOfLevel),
+    nextLevelXP: nextLevelEntry ? nextLevelEntry.xpRequired : 0,
+    nextLevelEntry,
+    isMaxLevel: !nextLevelEntry,
+  };
+};
+
 // "4 March" style label for dates shown in the UI
 const formatDateLabel = (date) =>
   new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
@@ -71,6 +90,7 @@ export {
   isLeader,
   isMember,
   computeLevel,
+  getLevelProgress,
   formatDateLabel,
   timeAgo,
 };

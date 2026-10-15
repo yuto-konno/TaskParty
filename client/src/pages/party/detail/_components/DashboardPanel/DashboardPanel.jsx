@@ -237,12 +237,14 @@ const DashboardPanel = () => {
             </Button>
           ))}
         </div>
-        <Button
-          className="dsb_new_quest"
-          onClick={() => setIsNewQuestOpen(true)}
-        >
-          + New Quest {/* // // TODO  Bug only leader show this button */}
-        </Button>
+        {party.isLeader && (
+          <Button
+            className="dsb_new_quest"
+            onClick={() => setIsNewQuestOpen(true)}
+          >
+            + New Quest {/* // // TODO  Bug only leader show this button */}
+          </Button>
+        )}
       </nav>
 
       <ul className="dsb_ul">
@@ -254,6 +256,7 @@ const DashboardPanel = () => {
             isLeader={party.isLeader}
             onComplete={handleCompleteQuest}
             onDelete={handleDeleteQuest}
+            partyData={party}
           />
         ))}
       </ul>

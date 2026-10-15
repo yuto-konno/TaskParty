@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 
 import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
-import { getLevelInfo } from "./detail/constants";
 
 import "./styles.css";
 import PartyCard from "./_components/PartyCard/PartyCard";
@@ -245,21 +244,20 @@ const YourParties = () => {
           {/* Party cards — data from GET /api/party */}
           <div className="yp_party_grid">
             {parties.map((party) => {
-              const levelInfo = getLevelInfo(party.currentXp);
               return (
                 <PartyCard
                   key={party._id}
                   name={party.name}
                   currentLevel={party.level}
-                  xpTotal={levelInfo.currentXP}
+                  xpTotal={party.levelXp}
                   openQuestCount={party.quests.totalOpenQuest}
                   yourQuestCount={party.quests.totalMyQuest}
                   nextDueLabel={party.quests.nextDue}
                   nextLevel={
-                    party.reward && !levelInfo.isMaxLevel
+                    party.reward
                       ? {
                           level: party.reward.nextLevel,
-                          xpRequired: levelInfo.nextLevelXP,
+                          xpRequired: party.nextLevelXP,
                           reward: party.reward.description,
                         }
                       : null

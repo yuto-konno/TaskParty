@@ -3,7 +3,13 @@ import PropTypes from "prop-types";
 import { Checkbox, Text, Button } from "../../../../../components";
 import "./QuestCard.css";
 
-const QuestCard = ({ quest, userData, isLeader = false, onComplete, onDelete }) => {
+const QuestCard = ({
+  quest,
+  userData,
+  isLeader = false,
+  onComplete,
+  onDelete,
+}) => {
   const isCompleted = quest.status === "completed";
 
   // Tickable if: unassigned (Anyone), assigned to you, or you're the leader.

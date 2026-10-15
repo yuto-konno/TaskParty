@@ -3,6 +3,8 @@ import { Avatar, Text, Badge, Button } from "../../../../../../components";
 import "./MemberList.css";
 
 const MemberList = ({ party, members, onRemove }) => {
+  const currentUser = members.find((e) => e.isCurrentUser);
+  const isCurrentUserLeader = currentUser.role == "leader";
   return (
     <>
       <div className="mbr_header">
@@ -33,7 +35,7 @@ const MemberList = ({ party, members, onRemove }) => {
               ) : (
                 <Badge variant="member">Member</Badge>
               )}
-              {!person.isCurrentUser && (
+              {isCurrentUserLeader && !person.isCurrentUser && (
                 <Button
                   onClick={() => onRemove(person._id)}
                   variant="secondary"
