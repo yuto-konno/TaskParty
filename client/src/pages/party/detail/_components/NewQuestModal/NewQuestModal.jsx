@@ -175,7 +175,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
           <Controller
             name="claimedBy"
             control={control}
-            rules={{ required: "Please assign this quest to a member." }}
+            rules={{ required: false }}
             render={({ field }) => (
               <Select
                 {...field}

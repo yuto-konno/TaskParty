@@ -572,18 +572,14 @@ const createPartyTask = async (req, res) => {
       dueDate: dueDate ? new Date(dueDate) : null,
     };
 
-    if (assignTo) {
+    if (claimedBy) {
       const assignedMember = party.members.find(
-        (m) => m.userId.toString() === assignTo.toString()
+        (m) => m.userId.toString() === claimedBy.toString()
       );
       if (!assignedMember)
         return res
           .status(400)
-          .json({ error: 'assignTo user is not a member of this party' });
-      taskData.claimedBy = assignTo;
-      taskData.claimedAt = new Date();
-    }
-    if (claimedBy) {
+          .json({ error: 'claimedBy user is not a member of this party' });
       taskData.claimedBy = claimedBy;
       taskData.claimedAt = new Date();
     }
