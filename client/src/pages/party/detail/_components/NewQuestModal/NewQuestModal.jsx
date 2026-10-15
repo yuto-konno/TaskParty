@@ -1,5 +1,7 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import PropTypes from "prop-types";
 import Modal from "../../../../../components/Modal/Modal";
 import {
@@ -9,9 +11,35 @@ import {
   BoxButton,
   Text,
 } from "../../../../../components";
-import mockData from "./mockData.json";
 import "./NewQuestModal.css";
 import { API_BASE_URL, xpOptions } from "../../../../../utils/constants";
+
+const XP_VALUES = xpOptions.map((o) => o.value);
+
+const newQuestSchema = z.object({
+  title: z
+    .string()
+    .min(1, "Please describe the quest.")
+    .max(100, "Quest name must be 100 characters or fewer."),
+
+  details: z
+    .string()
+    .max(1000, "Details must be 1000 characters or fewer.")
+    .optional()
+    .or(z.literal("")),
+
+  claimedBy: z.string().optional().or(z.literal("")),
+
+  dueDate: z.iso
+    .date("Please pick a valid date.")
+    .min(1, "Please pick a valid date."),
+
+  xp: z
+    .number({ invalid_type_error: "Please select an XP value." })
+    .refine((v) => XP_VALUES.includes(v), {
+      message: "Please select an XP value.",
+    }),
+});
 
 const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   const [partyMembers, setPartyMembers] = useState([]);
@@ -22,10 +50,11 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
+    resolver: zodResolver(newQuestSchema),
     defaultValues: {
       title: "",
       details: "",
-      assignTo: "",
+      claimedBy: "",
       dueDate: "",
       xp: null,
     },
@@ -56,7 +85,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
       title: data.title,
       description: data.details || undefined,
       dueDate: data.dueDate || undefined,
-      assignTo: data.assignTo || undefined,
+      claimedBy: data.claimedBy || undefined,
       points: data.xp,
     };
     try {
@@ -103,9 +132,9 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
             id="nqm_title"
             type="text"
             placeholder="Enter a quest name"
-            error={errors.title?.message}
             className={errors.title ? "input_error" : ""}
-            {...register("title", { required: "Please describe the quest." })}
+            maxLength={100}
+            {...register("title")}
           />
           {errors.title && (
             <Text as="span" size="sm" variant="error">
@@ -131,13 +160,20 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
             id="nqm_details"
             type="text"
             placeholder="Add details for quest"
+            className={errors.details ? "input_error" : ""}
+            maxLength={1000}
             {...register("details")}
           />
+          {errors.details && (
+            <Text as="span" size="sm" variant="error">
+              {errors.details.message}
+            </Text>
+          )}
         </div>
 
         <div className="nqm_row">
           <Controller
-            name="assignTo"
+            name="claimedBy"
             control={control}
             rules={{ required: false }}
             render={({ field }) => (
@@ -145,8 +181,9 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
                 {...field}
                 id="nqm_assign"
                 label="Assign to"
+                placeholder="Select a member"
                 options={partyMembers}
-                error={errors.assignTo?.message}
+                error={errors.claimedBy?.message}
                 className="nqm_assign_select"
               />
             )}
@@ -166,7 +203,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
               id="nqm_due"
               type="date"
               className={errors.dueDate ? "input_error" : ""}
-              {...register("dueDate", { required: "Please pick a due date." })}
+              {...register("dueDate")}
             />
             {errors.dueDate && (
               <Text as="span" size="sm" variant="error">
@@ -176,7 +213,6 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
           </div>
         </div>
 
-        {/*  XP selection  */}
         <div className="nqm_xp_section">
           <Text as="p" size="sm" bold className="nqm_xp_heading">
             How big is it?
@@ -188,7 +224,6 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
           <Controller
             name="xp"
             control={control}
-            rules={{ required: "Please select an XP value." }}
             render={({ field }) => (
               <div className="nqm_xp_row">
                 {xpOptions.map((opt) => (
@@ -212,7 +247,6 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
           )}
         </div>
 
-        {/*  Actions  */}
         <div className="nqm_actions">
           <Button
             type="button"
@@ -230,7 +264,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
             disabled={isSubmitting}
             className="nqm_btn_create"
           >
-            {isSubmitting ? "Creating…" : "Create quest"}
+            Create quest
           </Button>
         </div>
       </form>
@@ -242,6 +276,7 @@ NewQuestModal.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   onClose: PropTypes.func.isRequired,
   onCreate: PropTypes.func,
+  partyId: PropTypes.string,
 };
 
 export default NewQuestModal;

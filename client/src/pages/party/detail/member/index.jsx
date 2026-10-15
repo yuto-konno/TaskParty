@@ -84,6 +84,7 @@ const archiveParty = async (partyId) => {
 const Member = () => {
   const navigate = useNavigate();
   const { partyId } = useParams();
+  const navigate = useNavigate();
   const [partyData, setPartyData, reloadData] = useOutletContext();
   const [memberData, setMemberData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -152,7 +153,16 @@ const Member = () => {
   };
 
   const handleArchive = async () => {
-    await archiveParty(partyId);
+    try {
+      await archiveParty(partyId);
+      const archivedName = memberData?.party?.name || partyData?.party?.name;
+      navigate("/archive", {
+        replace: true,
+        state: { archivedName },
+      });
+    } catch (err) {
+      setError(err.message || "Failed to archive party.");
+    }
   };
 
   if (loading) return <p>Loading...</p>;

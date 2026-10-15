@@ -3,23 +3,43 @@ import PropTypes from "prop-types";
 import { Checkbox, Text, Button } from "../../../../../components";
 import "./QuestCard.css";
 
-const QuestCard = ({ quest, userData, onComplete, onDelete, partyData }) => {
-  const [isChecked, setCheck] = useState(quest.status === "completed");
+const QuestCard = ({
+  quest,
+  userData,
+  isLeader = false,
+  onComplete,
+  onDelete,
+}) => {
+  const isCompleted = quest.status === "completed";
+
+  // Tickable if: unassigned (Anyone), assigned to you, or you're the leader.
+  const canToggle =
+    isLeader ||
+    quest.assignedTo === null ||
+    quest.assignedTo === undefined ||
+    String(quest.assignedTo) === String(userData._id);
+
+  const [isChecked, setCheck] = useState(isCompleted);
+
   const handleCheck = () => {
+    if (!canToggle) return;
     const nextStatus = isChecked ? "open" : "completed";
-    setCheck(!isChecked); // optimistic toggle
+    setCheck(!isChecked);
     onComplete?.(quest, nextStatus);
   };
+
+  const who =
+    String(quest.assignedTo) === String(userData._id)
+      ? "you"
+      : quest.assignedToName;
+
   let assignedStatusMessage;
-  switch (quest.assignedTo) {
-    case userData._id:
-      assignedStatusMessage = "Claimed by you";
-      break;
-    case null:
-      assignedStatusMessage = "Unclaimed";
-      break;
-    default:
-      assignedStatusMessage = "Claimed by " + quest.assignedToName;
+  if (quest.assignedTo === null || quest.assignedTo === undefined) {
+    assignedStatusMessage = "Unassigned";
+  } else if (quest.status === "completed") {
+    assignedStatusMessage = `Claimed by ${who}`;
+  } else {
+    assignedStatusMessage = `Assigned to ${who}`;
   }
 
   const formattedDate = new Date(quest.dueDate).toLocaleDateString("en-GB", {
@@ -27,29 +47,17 @@ const QuestCard = ({ quest, userData, onComplete, onDelete, partyData }) => {
     month: "short",
   });
 
-  const isCompleted = quest.status === "completed";
-
   return (
     <li className="qc_list qc_list_menu_open">
       <div className="qc_top">
-        {partyData.isLeader ? (
-          <Checkbox
-            label={quest.title}
-            checked={isChecked}
-            disabled={false}
-            onChange={handleCheck}
-            className={isChecked ? "qc_title qc_crossout" : "qc_title"}
-          />
-        ) : (
-          <Checkbox
-            label={quest.title}
-            checked={isChecked}
-            disabled={isChecked && true}
-            onChange={handleCheck}
-            className={isChecked ? "qc_title qc_crossout" : "qc_title"}
-          ></Checkbox>
-        )}
-        {!isCompleted && partyData.isLeader && (
+        <Checkbox
+          label={quest.title}
+          checked={isChecked}
+          disabled={!canToggle}
+          onChange={handleCheck}
+          className={isChecked ? "qc_title qc_crossout" : "qc_title"}
+        />
+        {!isCompleted && (
           <Button
             variant="secondary"
             className="qc_delete_btn"
@@ -88,6 +96,7 @@ QuestCard.propTypes = {
   userData: PropTypes.shape({
     _id: PropTypes.string.isRequired,
   }).isRequired,
+  isLeader: PropTypes.bool,
   onComplete: PropTypes.func,
   onDelete: PropTypes.func.isRequired,
 };

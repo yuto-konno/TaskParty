@@ -61,16 +61,26 @@ const updatePartySetting = async (req, res) => {
 
     const updates = {};
 
-    if (name !== undefined && !name) {
-      return res.status(400).json({
-        error: 'Party name cannot be empty',
-      });
+    if (name !== undefined) {
+      if (!name) {
+        return res.status(400).json({
+          error: 'Party name cannot be empty',
+        });
+      }
+      updates.name = name;
     }
 
-    if (partyType !== undefined && !partyType) {
-      return res.status(400).json({
-        error: 'Party type cannot be empty',
-      });
+    if (partyType !== undefined) {
+      if (!partyType) {
+        return res.status(400).json({
+          error: 'Party type cannot be empty',
+        });
+      }
+      updates.partyType = partyType;
+    }
+
+    if (showContributionToEveryone !== undefined) {
+      updates.showContributionToEveryone = showContributionToEveryone;
     }
 
     if (levels !== undefined) {
