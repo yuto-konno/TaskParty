@@ -103,7 +103,7 @@ const Member = () => {
       .finally(() => setLoading(false));
   }, [partyId]);
 
-  const handleRemoveMember = (memberId) => {
+  const handleRemoveMember = async (memberId) => {
     setPendingRemoveIds((prev) =>
       prev.includes(memberId) ? prev : [...prev, memberId],
     );
@@ -116,6 +116,7 @@ const Member = () => {
         member: updated,
       };
     });
+    await saveMembers(partyId, [memberId]);
   };
 
   const handleCodeChange = (newCode) => {
