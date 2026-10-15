@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from "react";
-import { useOutletContext, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { useForm, FormProvider } from "react-hook-form";
 import MemberList from "./_components/MemberList/MemberList";
 import ButtonContainer from "./_components/ButtonContainer/ButtonContainer";
@@ -82,6 +82,7 @@ const archiveParty = async (partyId) => {
 };
 
 const Member = () => {
+  const navigate = useNavigate();
   const { partyId } = useParams();
   const [partyData, setPartyData, reloadData] = useOutletContext();
   const [memberData, setMemberData] = useState(null);
@@ -142,6 +143,7 @@ const Member = () => {
 
   const handleLeaveParty = async () => {
     await leaveParty(partyId);
+    navigate("/party");
   };
 
   const handleArchive = async () => {
