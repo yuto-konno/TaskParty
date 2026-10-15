@@ -4,6 +4,7 @@ import {
   isLeader,
   isMember,
   computeLevel,
+  getLevelProgress,
   timeAgo,
   generateInviteCode,
   formatDateLabel,
@@ -143,16 +144,20 @@ const getParties = async (req, res) => {
           task.claimedBy?.toString() === req.user._id.toString()
       );
       const nextDueTask = activeTasks.find((task) => task.dueDate);
-      const level = computeLevel(party.xpTotal, party.levels);
-      const nextLevel = [...party.levels]
-        .sort((a, b) => a.level - b.level)
-        .find((entry) => entry.level > level);
+      const {
+        currentLevel: level,
+        currentXP: levelXp,
+        nextLevelXP,
+        nextLevelEntry: nextLevel,
+      } = getLevelProgress(party.xpTotal, party.levels);
 
       return {
         _id: party._id,
         name: party.name,
         level,
         currentXp: party.xpTotal,
+        levelXp,
+        nextLevelXP,
         quests: {
           totalOpenQuest: activeTasks.length,
           totalMyQuest: myTasks.length,
@@ -323,15 +328,8 @@ const getPartyTasks = async (req, res) => {
         : 0;
 
     //  Level calculation
-    const currentLevel = computeLevel(party.xpTotal, party.levels);
-    const nextLevelEntry = party.levels.find((l) => l.level > currentLevel);
-    const cumulativeXpForCurrentLevel = party.levels
-      .filter((l) => l.level <= currentLevel)
-      .reduce((sum, l) => sum + l.xpRequired, 0);
-    const currentXP =
-      party.xpTotal -
-      (cumulativeXpForCurrentLevel -
-        (party.levels.find((l) => l.level === currentLevel)?.xpRequired || 0));
+    const { currentLevel, currentXP, nextLevelXP, nextLevelEntry, isMaxLevel } =
+      getLevelProgress(party.xpTotal, party.levels);
 
     // Format quests
     const quests = tasks.map((t) => ({
@@ -395,10 +393,10 @@ const getPartyTasks = async (req, res) => {
         createdAt: party.createdAt,
         levelInfo: {
           currentLevel,
-          currentXP: Math.max(0, currentXP),
-          nextLevelXP: nextLevelEntry ? nextLevelEntry.xpRequired : 0,
+          currentXP,
+          nextLevelXP,
           rewardAtNextLevel: nextLevelEntry ? nextLevelEntry.reward : '',
-          isMaxLevel: currentLevel >= 10,
+          isMaxLevel,
         },
       },
       quests,
