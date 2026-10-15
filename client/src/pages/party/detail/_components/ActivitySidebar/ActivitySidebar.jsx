@@ -71,7 +71,7 @@ const ActivitySidebar = ({
                 Reward at level {currentLevel + 1}
               </Text>
               <Text size="sm" bold variant="muted">
-                {rewardAtNextLevel}
+                {rewardAtNextLevel ? rewardAtNextLevel : "No reward set yet"}
               </Text>
             </>
           )}

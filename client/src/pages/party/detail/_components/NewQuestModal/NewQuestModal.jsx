@@ -54,7 +54,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
     defaultValues: {
       title: "",
       details: "",
-      assignTo: "",
+      claimedBy: "",
       dueDate: "",
       xp: null,
     },
@@ -85,7 +85,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
       title: data.title,
       description: data.details || undefined,
       dueDate: data.dueDate || undefined,
-      assignTo: data.assignTo || undefined,
+      claimedBy: data.claimedBy || undefined,
       points: data.xp,
     };
     try {
@@ -173,15 +173,17 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
 
         <div className="nqm_row">
           <Controller
-            name="assignTo"
+            name="claimedBy"
             control={control}
+            rules={{ required: false }}
             render={({ field }) => (
               <Select
                 {...field}
                 id="nqm_assign"
                 label="Assign to"
+                placeholder="Select a member"
                 options={partyMembers}
-                error={errors.assignTo?.message}
+                error={errors.claimedBy?.message}
                 className="nqm_assign_select"
               />
             )}

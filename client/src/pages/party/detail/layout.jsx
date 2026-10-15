@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { Outlet, useParams } from "react-router-dom";
+import { Navigate, Outlet, useParams } from "react-router-dom";
 import { Header } from "../../../components";
 import "./styles.css";
 import { API_BASE_URL } from "../../../utils/constants";
@@ -133,6 +133,10 @@ const ActivityLayout = () => {
     return () => clearInterval(intervalId);
   }, [partyId, checkAndAnnounceActivity]);
 
+  if (!loading && !error && data?.party?.isArchived) {
+    return <Navigate to="/archive" replace />;
+  }
+  
   return (
     <>
       <Header navItems={NAV_ITEMS} userInitials={user.displayName} />

@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from "react";
-import { useOutletContext, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { useForm, FormProvider } from "react-hook-form";
 import MemberList from "./_components/MemberList/MemberList";
 import ButtonContainer from "./_components/ButtonContainer/ButtonContainer";
@@ -83,6 +83,7 @@ const archiveParty = async (partyId) => {
 
 const Member = () => {
   const { partyId } = useParams();
+  const navigate = useNavigate();
   const [partyData, setPartyData, reloadData] = useOutletContext();
   const [memberData, setMemberData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -144,7 +145,16 @@ const Member = () => {
   };
 
   const handleArchive = async () => {
-    await archiveParty(partyId);
+    try {
+      await archiveParty(partyId);
+      const archivedName = memberData?.party?.name || partyData?.party?.name;
+      navigate("/archive", {
+        replace: true,
+        state: { archivedName },
+      });
+    } catch (err) {
+      setError(err.message || "Failed to archive party.");
+    }
   };
 
   if (loading) return <p>Loading...</p>;

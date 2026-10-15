@@ -11,16 +11,18 @@ const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
     onComplete?.(quest, nextStatus);
   };
 
+  const who =
+    String(quest.assignedTo) === String(userData._id)
+      ? "you"
+      : quest.assignedToName;
+
   let assignedStatusMessage;
-  switch (quest.assignedTo) {
-    case userData._id:
-      assignedStatusMessage = "Claimed by you";
-      break;
-    case null:
-      assignedStatusMessage = "Unclaimed";
-      break;
-    default:
-      assignedStatusMessage = "Claimed by " + quest.assignedToName;
+  if (quest.assignedTo === null || quest.assignedTo === undefined) {
+    assignedStatusMessage = "Unassigned";
+  } else if (quest.status === "completed") {
+    assignedStatusMessage = `Claimed by ${who}`;
+  } else {
+    assignedStatusMessage = `Assigned to ${who}`;
   }
 
   const formattedDate = new Date(quest.dueDate).toLocaleDateString("en-GB", {

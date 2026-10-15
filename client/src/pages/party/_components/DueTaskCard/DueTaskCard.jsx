@@ -29,7 +29,7 @@ const DueTaskCard = ({ title, partyName, points, isCompleted, onComplete }) => {
           </Text>
 
           <Text as="span" size="sm" variant={isCompleted ? "success" : "muted"}>
-            {isCompleted ? "Completed" : "Claimed by you"}
+            {isCompleted ? "Claimed by you" : "Assigned to you"}
           </Text>
 
           <Badge variant="xp" size="sm">
