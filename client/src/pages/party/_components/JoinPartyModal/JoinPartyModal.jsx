@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+﻿import { useEffect, useState, useCallback, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -20,33 +20,25 @@ const joinSchema = z.object({
   segment3: inputSchema,
 });
 
-const lookupParty = async (inviteCode) => {
-  const token = localStorage.getItem("token");
-  const res = await fetch(`${API_BASE_URL}/api/party/join/checkCode`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: "Bearer " + token,
-    },
-    body: JSON.stringify({ code: inviteCode }),
-  });
-  if (res.status === 404 || res.status === 410 || res.status === 409)
-    return null;
-  if (!res.ok) return null;
-  return await res.json();
-};
-
-const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
-  const [lookupState, setLookupState] = useState("idle"); // idle | loading | found | notFound
+const JoinPartyModal = ({ isOpen, onClose, onJoined }) => {
+  const [lookupState, setLookupState] = useState("idle"); // idle | loading | found | notFound | membered
   const [foundParty, setFoundParty] = useState(null);
+
+  const [seg1Val, setSeg1Val] = useState("");
+  const [seg2Val, setSeg2Val] = useState("");
+  const [seg3Val, setSeg3Val] = useState("");
+
+  const input1Ref = useRef(null);
+  const input2Ref = useRef(null);
+  const input3Ref = useRef(null);
 
   const {
     register,
     handleSubmit,
-    watch,
     setValue,
     reset,
-    formState: { isSubmitting },
+    clearErrors,
+    formState: { isSubmitting, errors },
   } = useForm({
     resolver: zodResolver(joinSchema),
     defaultValues: { segment1: "", segment2: "", segment3: "" },
@@ -56,24 +48,22 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
   useEffect(() => {
     if (!isOpen) {
       reset();
+      clearErrors("segment1");
+      clearErrors("segment2");
+      clearErrors("segment3");
+      setSeg1Val("");
+      setSeg2Val("");
+      setSeg3Val("");
       setLookupState("idle");
       setFoundParty(null);
     }
-  }, [isOpen, reset]);
-
-  const input1Ref = useRef(null);
-  const input2Ref = useRef(null);
-  const input3Ref = useRef(null);
-
-  const segment1 = watch("segment1");
-  const segment2 = watch("segment2");
-  const segment3 = watch("segment3");
+  }, [isOpen, reset, clearErrors]);
 
   const onSubmit = async (data) => {
+    if (lookupState !== "found") return;
     const inviteCode =
       `${data.segment1}${data.segment2}${data.segment3}`.toUpperCase();
     const token = localStorage.getItem("token");
-    console.log("foundParty-onSubmit", foundParty);
     const payload = { inviteCode };
     try {
       const res = await fetch(`${API_BASE_URL}/api/party/join`, {
@@ -85,6 +75,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
         body: JSON.stringify({ partyId: foundParty._id }),
       });
       if (!res.ok) throw new Error("Failed to join party");
+      onJoined?.(foundParty._id);
       onClose();
     } catch (err) {
       console.error("Failed to join party:", err);
@@ -105,9 +96,6 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
       if (party) {
         setLookupState("found");
         setFoundParty(party);
-      } else {
-        setLookupState("notFound");
-        setFoundParty(null);
       }
     } catch {
       setLookupState("notFound");
@@ -115,9 +103,28 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
     }
   }, []);
 
-  useEffect(() => {
-    runLookup(segment1, segment2, segment3);
-  }, [segment1, segment2, segment3, runLookup]);
+  const lookupParty = async (inviteCode) => {
+    const token = localStorage.getItem("token");
+    const res = await fetch(`${API_BASE_URL}/api/party/join/checkCode`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + token,
+      },
+      body: JSON.stringify({ code: inviteCode }),
+    });
+    if (res.status === 404) {
+      setLookupState("notFound");
+      return null;
+    }
+
+    if (res.status === 409) {
+      setLookupState("membered");
+      return null;
+    }
+
+    return await res.json();
+  };
 
   const handlePaste = (e) => {
     const pasted = e.clipboardData
@@ -128,22 +135,30 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
 
     if (pasted.length === 0) return;
     e.preventDefault();
+    clearErrors("segment1");
+    clearErrors("segment2");
+    clearErrors("segment3");
 
     const s1 = pasted.slice(0, 3);
     const s2 = pasted.slice(3, 6);
     const s3 = pasted.slice(6, 9);
-    setValue("segment1", s1, { shouldValidate: true });
-    setValue("segment2", s2, { shouldValidate: true });
-    setValue("segment3", s3, { shouldValidate: true });
 
-    if (input1Ref.current) input1Ref.current.value = s1;
-    if (input2Ref.current) input2Ref.current.value = s2;
-    if (input3Ref.current) input3Ref.current.value = s3;
+    setSeg1Val(s1);
+    setSeg2Val(s2);
+    setSeg3Val(s3);
+
+    setValue("segment1", s1, { shouldValidate: false });
+    setValue("segment2", s2, { shouldValidate: false });
+    setValue("segment3", s3, { shouldValidate: false });
 
     if (s3.length > 0) input3Ref.current?.focus();
     else if (s2.length > 0) input2Ref.current?.focus();
     else input1Ref.current?.focus();
   };
+
+  useEffect(() => {
+    runLookup(seg1Val, seg2Val, seg3Val);
+  }, [seg1Val, seg2Val, seg3Val, runLookup]);
 
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Join a party" size="md">
@@ -171,7 +186,19 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
               "jpm_seg_input",
               lookupState === "notFound" && "jpm_seg_error",
             )}
+            value={seg1Val}
             ref={input1Ref}
+            onChange={(e) => {
+              const val = e.target.value
+                .replace(/[^a-zA-Z0-9]/g, "")
+                .slice(0, 3)
+                .toUpperCase();
+              setSeg1Val(val);
+              setValue("segment1", val, { shouldValidate: false });
+              clearErrors("segment1");
+              clearErrors("segment2");
+              clearErrors("segment3");
+            }}
           />
 
           <Text
@@ -181,7 +208,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
             className="jpm_dash"
             aria-hidden="true"
           >
-            –
+            -
           </Text>
 
           {/* Segment 2 */}
@@ -197,7 +224,19 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
               "jpm_seg_input",
               lookupState === "notFound" && "jpm_seg_error",
             )}
+            value={seg2Val}
             ref={input2Ref}
+            onChange={(e) => {
+              const val = e.target.value
+                .replace(/[^a-zA-Z0-9]/g, "")
+                .slice(0, 3)
+                .toUpperCase();
+              setSeg2Val(val);
+              setValue("segment2", val, { shouldValidate: false });
+              clearErrors("segment1");
+              clearErrors("segment2");
+              clearErrors("segment3");
+            }}
           />
 
           <Text
@@ -207,7 +246,7 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
             className="jpm_dash"
             aria-hidden="true"
           >
-            –
+            -
           </Text>
 
           {/* Segment 3 */}
@@ -223,14 +262,54 @@ const JoinPartyModal = ({ isOpen, onClose, onClick }) => {
               "jpm_seg_input",
               lookupState === "notFound" && "jpm_seg_error",
             )}
+            value={seg3Val}
             ref={input3Ref}
+            onChange={(e) => {
+              const val = e.target.value
+                .replace(/[^a-zA-Z0-9]/g, "")
+                .slice(0, 3)
+                .toUpperCase();
+              setSeg3Val(val);
+              setValue("segment3", val, { shouldValidate: false });
+              clearErrors("segment1");
+              clearErrors("segment2");
+              clearErrors("segment3");
+            }}
           />
         </div>
 
+        {(errors.segment1 || errors.segment2 || errors.segment3) && (
+          <div className="jpm_error" role="alert">
+            {errors.segment1 && (
+              <Text as="p" size="sm" variant="error">
+                Block 1: {errors.segment1.message}
+              </Text>
+            )}
+            {errors.segment2 && (
+              <Text as="p" size="sm" variant="error">
+                Block 2: {errors.segment2.message}
+              </Text>
+            )}
+            {errors.segment3 && (
+              <Text as="p" size="sm" variant="error">
+                Block 3: {errors.segment3.message}
+              </Text>
+            )}
+          </div>
+        )}
+
         {lookupState === "notFound" && (
-          <div className="jpm_not_found" role="alert">
+          <div className="jpm_error" role="alert">
             <Text as="span" size="sm" variant="error">
               Party not found. Try again.
+            </Text>
+          </div>
+        )}
+
+        {lookupState === "membered" && (
+          <div className="jpm_error" role="alert">
+            <Text as="span" size="sm" variant="error">
+              You are already a member of this party
             </Text>
           </div>
         )}

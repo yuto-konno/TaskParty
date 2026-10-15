@@ -76,6 +76,13 @@ const sessionErrorMessage =
   "Your session is missing or has expired. Please sign in again.";
 
 const YourParties = () => {
+  const navItems = [
+    { label: "Party", to: "/party", end: true },
+    { label: "Archive", to: "/archive" },
+    { label: "Manual", to: "/manual" },
+    { label: "Accessibility", to: "/accessibility" },
+  ];
+
   usePageTitle("Your parties");
 
   const navigate = useNavigate();
@@ -123,13 +130,6 @@ const YourParties = () => {
       isActive = false;
     };
   }, []);
-
-  const navItems = [
-    { label: "Party", to: "/party", end: true },
-    { label: "Archive", to: "/archive" },
-    { label: "Manual", to: "/manual" },
-    { label: "Accessibility", to: "/accessibility" },
-  ];
 
   const playCue = (file) => {
     let sound = {};
@@ -292,6 +292,10 @@ const YourParties = () => {
           <JoinPartyModal
             isOpen={isJoinModalOpen}
             onClose={() => setIsJoinModalOpen(false)}
+            onJoined={(partyId) => {
+              setIsJoinModalOpen(false);
+              navigate(`/party/detail/${partyId}`);
+            }}
           />
 
           {/* Due today — data from GET /api/party/tasks */}
