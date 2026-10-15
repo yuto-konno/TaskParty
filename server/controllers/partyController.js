@@ -470,10 +470,6 @@ const updatePartyTask = async (req, res) => {
       // Capture the claimant before clearing it so XP is deducted from the right member
       const memberId = task.claimedBy?.toString() || req.user._id.toString();
       task.completedAt = null;
-      if (status === 'open') {
-        task.claimedBy = null;
-        task.claimedAt = null;
-      }
       party.xpTotal = Math.max(0, party.xpTotal - task.points);
       const memberEntry = party.members.find(
         (m) => m.userId.toString() === memberId
@@ -483,10 +479,8 @@ const updatePartyTask = async (req, res) => {
           0,
           memberEntry.xpContributed - task.points
         );
-    } else if (status === 'open') {
-      task.claimedBy = null;
-      task.claimedAt = null;
-    }
+      }
+    
     // else if (status === 'in_progress' && !task.claimedBy) {
     //   task.claimedBy = req.user._id;
     //   task.claimedAt = new Date();
@@ -549,11 +543,10 @@ const deletePartyTask = async (req, res) => {
   }
 };
 
-// Body: { title, description?, points, dueDate?, assignTo? }
 const createPartyTask = async (req, res) => {
   try {
     const { partyId } = req.params;
-    const { title, description, points, dueDate, assignTo } = req.body;
+    const { title, description, points, dueDate, claimedBy } = req.body;
 
     if (!title) return res.status(400).json({ error: 'title is required' });
     if (![10, 25, 50, 100].includes(Number(points)))
@@ -579,18 +572,10 @@ const createPartyTask = async (req, res) => {
       dueDate: dueDate ? new Date(dueDate) : null,
     };
 
-    // if (assignTo) { // TODO xoa in_progress
-    //   const assignedMember = party.members.find(
-    //     (m) => m.userId.toString() === assignTo.toString()
-    //   );
-    //   if (!assignedMember)
-    //     return res
-    //       .status(400)
-    //       .json({ error: 'assignTo user is not a member of this party' });
-    //   taskData.status = 'in_progress';
-    //   taskData.claimedBy = assignTo;
-    //   taskData.claimedAt = new Date();
-    // }
+    if (claimedBy) {
+      taskData.claimedBy = claimedBy;
+      taskData.claimedAt = new Date();
+    }
 
     const task = await Task.create(taskData);
     await task.populate('claimedBy', 'displayName');

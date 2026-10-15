@@ -68,10 +68,6 @@ const taskSchema = new mongoose.Schema(
 
 taskSchema.pre('validate', function () {
   if (this.status === 'open') {
-    if (this.claimedBy !== null || this.claimedAt !== null) {
-      throw new Error('An open Task cannot have a claimant.');
-    }
-
     if (this.completedAt !== null) {
       throw new Error('An open Task cannot have completion information.');
     }
