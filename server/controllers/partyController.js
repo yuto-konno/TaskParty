@@ -388,6 +388,7 @@ const getPartyTasks = async (req, res) => {
       userData: userData,
       party: {
         _id: party._id,
+        isLeader: isLeader(party, req.user._id),
         name: party.name,
         memberCount: party.members.length,
         totalXP: party.xpTotal,

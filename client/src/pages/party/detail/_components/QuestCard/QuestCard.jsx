@@ -3,7 +3,7 @@ import PropTypes from "prop-types";
 import { Checkbox, Text, Button } from "../../../../../components";
 import "./QuestCard.css";
 
-const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
+const QuestCard = ({ quest, userData, onComplete, onDelete, partyData }) => {
   const [isChecked, setCheck] = useState(quest.status === "completed");
   const handleCheck = () => {
     const nextStatus = isChecked ? "open" : "completed";
@@ -40,7 +40,7 @@ const QuestCard = ({ quest, userData, onComplete, onDelete }) => {
           onChange={handleCheck}
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />
-        {!isCompleted && (
+        {!isCompleted && partyData.isLeader && (
           <Button
             variant="secondary"
             className="qc_delete_btn"
