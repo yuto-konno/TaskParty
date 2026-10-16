@@ -43,6 +43,7 @@ const newQuestSchema = z.object({
 
 const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   const [partyMembers, setPartyMembers] = useState([]);
+  const [formError, setFormError] = useState("");
   const {
     register,
     handleSubmit,
@@ -61,7 +62,10 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   });
 
   useEffect(() => {
-    if (!isOpen) reset();
+    if (!isOpen) {
+      reset();
+      setFormError("");
+    }
   }, [isOpen, reset]);
 
   useEffect(() => {
@@ -80,6 +84,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
   }, [isOpen, partyId]);
 
   const onSubmit = async (data) => {
+    setFormError("");
     const token = localStorage.getItem("token");
     const payload = {
       title: data.title,
@@ -100,12 +105,16 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
           body: JSON.stringify(payload),
         },
       );
-      if (!res.ok) throw new Error("Failed to create quest");
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || "Failed to create quest");
+      }
       const createdData = await res.json();
       onCreate?.(createdData);
       onClose();
     } catch (err) {
       console.error("Failed to create quest:", err);
+      setFormError(err.message);
     }
   };
 
@@ -140,6 +149,11 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
             <Text as="span" size="sm" variant="error">
               {errors.title.message}
             </Text>
+          )}
+          {formError && (
+          <Text as="p" size="sm" variant="error" className="nqm_form_error">
+            {formError}
+          </Text>
           )}
         </div>
 
