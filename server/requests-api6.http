@@ -91,45 +91,45 @@ Content-Type: application/json
 
 ###
 
-### [API6003] Regenerate invite code (generate + save in 1 step)
-# @name checkCode
-POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
-Authorization: Bearer {{authToken}}
+# ### [API6003] Regenerate invite code (generate + save in 1 step) TODO delete unused apis
+# # @name checkCode
+# POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
+# Authorization: Bearer {{authToken}}
+
+# ###
+
+# ### [API6003] Regenerate invite code -- non-leader -> 403
+# POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
+# Authorization: Bearer {{authTokenMember}}
 
 ###
 
-### [API6003] Regenerate invite code -- non-leader -> 403
-POST {{baseUrl}}/api/party/detail/{{partyId}}/member/checkCode
-Authorization: Bearer {{authTokenMember}}
+# ### [API6006] Save invite code -- leader
+# POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+# Authorization: Bearer {{authToken}}
+# Content-Type: application/json
 
-###
+# { "code": "{{checkCode.response.body.$.newCode}}" }
 
-### [API6006] Save invite code -- leader
-POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
-Authorization: Bearer {{authToken}}
-Content-Type: application/json
+# ###
 
-{ "code": "{{checkCode.response.body.$.newCode}}" }
+# ### [API6006] Save invite code -- missing code -> 400
+# POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+# Authorization: Bearer {{authToken}}
+# Content-Type: application/json
 
-###
+# {}
 
-### [API6006] Save invite code -- missing code -> 400
-POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
-Authorization: Bearer {{authToken}}
-Content-Type: application/json
+# ###
 
-{}
+# ### [API6006] Save invite code -- non-leader -> 403
+# POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
+# Authorization: Bearer {{authTokenMember}}
+# Content-Type: application/json
 
-###
+# { "code": "ABC123" }
 
-### [API6006] Save invite code -- non-leader -> 403
-POST {{baseUrl}}/api/party/detail/{{partyId}}/member/saveCode
-Authorization: Bearer {{authTokenMember}}
-Content-Type: application/json
-
-{ "code": "ABC123" }
-
-###
+# ###
 
 ### [API6004] Leave Party -- leader with other members -> 400
 POST {{baseUrl}}/api/party/detail/{{partyId}}/member/leaveParty
