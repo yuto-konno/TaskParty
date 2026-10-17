@@ -16,6 +16,8 @@ import { API_BASE_URL, xpOptions } from "../../../../../utils/constants";
 
 const XP_VALUES = xpOptions.map((o) => o.value);
 
+const getToday = () => new Date().toLocaleDateString("en-CA");
+
 const newQuestSchema = z.object({
   title: z
     .string()
@@ -32,7 +34,7 @@ const newQuestSchema = z.object({
 
   dueDate: z.iso
     .date("Please pick a valid date.")
-    .min(1, "Please pick a valid date."),
+    .refine((d) => d >= getToday(), "Due date cannot be in the past."),
 
   xp: z
     .number({ invalid_type_error: "Please select an XP value." })
@@ -151,9 +153,9 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
             </Text>
           )}
           {formError && (
-          <Text as="p" size="sm" variant="error" className="nqm_form_error">
-            {formError}
-          </Text>
+            <Text as="p" size="sm" variant="error" className="nqm_form_error">
+              {formError}
+            </Text>
           )}
         </div>
 
@@ -215,6 +217,7 @@ const NewQuestModal = ({ isOpen, onClose, onCreate, partyId }) => {
             <Input
               id="nqm_due"
               type="date"
+              min={getToday()}
               className={errors.dueDate ? "input_error" : ""}
               {...register("dueDate")}
             />
