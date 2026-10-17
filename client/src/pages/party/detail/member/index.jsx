@@ -176,7 +176,6 @@ const Member = () => {
             party={memberData.party}
             members={memberData.member}
             onRemove={handleRemoveMember}
-            isLeader
           />
           <ButtonContainer isLeader={isCurrentUserLeader} />
           <InviteMenu

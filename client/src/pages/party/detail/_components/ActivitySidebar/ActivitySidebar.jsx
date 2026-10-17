@@ -112,6 +112,11 @@ const ActivitySidebar = ({
           Recent activity
         </Text>
         <ul className="asb_activity_list">
+          {recentActivity.length == 0 && (
+            <Text variant="muted" size="sm">
+              No recent activities yet
+            </Text>
+          )}
           {recentActivity.map((item) => (
             <li key={item._id} className="asb_activity_item">
               <Text size="sm">
