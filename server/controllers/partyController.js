@@ -115,11 +115,11 @@ const createParty = async (req, res) => {
 // GET /api/party [protect]
 const getParties = async (req, res) => {
   try {
+    await Party.archiveExpired();
     const parties = await Party.find({
       'members.userId': req.user._id,
       isArchived: false,
     }).populate('members.userId', 'displayName');
-
     const partyIds = parties.map((party) => party._id);
     const tasks = await Task.find({ partyId: { $in: partyIds } }).sort({
       dueDate: 1,
