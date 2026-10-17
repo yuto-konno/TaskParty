@@ -333,6 +333,7 @@ const getPartyTasks = async (req, res) => {
     const quests = tasks.map((t) => ({
       _id: t._id,
       title: t.title,
+      description: t.description,
       status: t.status === 'completed' ? 'completed' : 'uncompleted',
       assignedTo: t.claimedBy ? t.claimedBy._id : null,
       assignedToName: t.claimedBy
