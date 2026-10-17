@@ -111,7 +111,7 @@ const Archive = () => {
           variant="secondary"
           size="lg"
           className="ar_backButton"
-          onClick={() => navigate("/party")}
+          onClick={() => navigate(-1)}
         >
           Back
         </Button>
