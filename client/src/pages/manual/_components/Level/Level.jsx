@@ -54,9 +54,8 @@ const LevelsTable = () => {
         <Text size="sm" className="mn_calloutBody">
           A party archives itself at level 10, or one year after it was
           created, whichever comes first, because no party lasts forever.
-          Archived parties are read-only: the quests, the XP and the
-          activity history stay, and no new quests can be added. Start a
-          fresh party to keep going.
+          Archived parties are read-only with summarised information. 
+          You can also choose to archive a party.
         </Text>
       </div>
     </section>

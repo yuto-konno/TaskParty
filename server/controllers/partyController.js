@@ -357,12 +357,11 @@ const getPartyTasks = async (req, res) => {
       if (t.status === 'completed' && t.claimedBy) {
         action = 'completed';
         actor = t.claimedBy;
-      }
-      // else if (t.status === 'in_progress' && t.claimedBy) { // TODO xoa in_progress
-      //   action = 'claimed';
-      //   actor = t.claimedBy;
-      // }
-      else {
+      } else if (t.updatedAt - t.createdAt > 1000) {
+        // Modified after creation (e.g. unticked/reopened) — not a fresh create.
+        action = 'reopened';
+        actor = t.claimedBy || t.createdBy;
+      } else {
         action = 'created';
         actor = t.createdBy;
       }
@@ -384,7 +383,6 @@ const getPartyTasks = async (req, res) => {
       userData: userData,
       party: {
         _id: party._id,
-        isLeader: isLeader(party, req.user._id),
         name: party.name,
         isArchived: party.isArchived,
         isLeader: isLeader(party, req.user._id),
@@ -569,9 +567,23 @@ const createPartyTask = async (req, res) => {
         .status(403)
         .json({ error: 'Only the party leader can create tasks' });
 
-    const taskData = {
+    // Reject if a quest with the same name already exists in this party (case-insensitive).
+    const trimmedTitle = title.trim();
+    const duplicate = await Task.findOne({
       partyId,
-      title,
+      title: {
+        $regex: `^${trimmedTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+        $options: 'i',
+      },
+    });
+    if (duplicate)
+      return res
+        .status(409)
+        .json({ error: 'A quest with this name already exists in this party.' });
+    
+        const taskData = {
+      partyId,
+      title: trimmedTitle,
       description: description || '',
       points: Number(points),
       createdBy: req.user._id,
