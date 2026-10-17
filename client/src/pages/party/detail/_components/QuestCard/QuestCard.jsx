@@ -63,6 +63,9 @@ const QuestCard = ({
             {quest.description}
           </Text>
         )}
+        <Text as="span" variant="accent">
+          {quest.description}
+        </Text>
         <div className="qc_details">
           <Text as="div" variant="muted">
             {assignedStatusMessage}

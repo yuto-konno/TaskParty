@@ -165,19 +165,6 @@ const DashboardPanel = () => {
   };
 
   const handleQuestCreated = async (data) => {
-    // const newQuest = { // TODO mock delete later
-    //   _id: `tmp_${Date.now()}`,
-    //   title: data.title,
-    //   status: "uncompleted",
-    //   assignedTo: data.assignTo || null,
-    //   assignedToName: data.assignTo ? "You" : null,
-    //   dueDate: data.dueDate,
-    //   xp: data.xp,
-    // };
-    // setPartyData((prev) => ({
-    //   ...prev,
-    //   quests: [newQuest, ...prev.quests],
-    // }));
     await reloadData();
   };
   useEffect(() => {

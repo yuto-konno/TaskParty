@@ -313,6 +313,7 @@ const YourParties = () => {
                   <DueTaskCard
                     key={task._id}
                     title={task.title}
+                    description={task.description}
                     partyName={task.partyName}
                     points={task.xp}
                     isCompleted={task.isCompleted}

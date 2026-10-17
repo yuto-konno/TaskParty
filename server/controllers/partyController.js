@@ -226,6 +226,7 @@ const getDueTodayTasks = async (req, res) => {
           .map((task) => ({
             _id: task._id,
             title: task.title,
+            description: task.description,
             partyName: task.partyId.name,
             isAssigned: true,
             assignedTo: task.claimedBy,
@@ -578,11 +579,11 @@ const createPartyTask = async (req, res) => {
       },
     });
     if (duplicate)
-      return res
-        .status(409)
-        .json({ error: 'A quest with this name already exists in this party.' });
-    
-        const taskData = {
+      return res.status(409).json({
+        error: 'A quest with this name already exists in this party.',
+      });
+
+    const taskData = {
       partyId,
       title: trimmedTitle,
       description: description || '',
