@@ -229,7 +229,7 @@ const DashboardPanel = () => {
             className="dsb_new_quest"
             onClick={() => setIsNewQuestOpen(true)}
           >
-            + New Quest {/* // // TODO  Bug only leader show this button */}
+            + New Quest
           </Button>
         )}
       </nav>

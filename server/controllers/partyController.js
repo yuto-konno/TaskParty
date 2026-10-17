@@ -279,7 +279,6 @@ const updateTaskComplete = async (req, res) => {
       await task.save();
       await party.save();
     } else if (!isCompleted && wasCompleted) {
-      // TODO check uncompleted
       task.status = 'open';
       task.completedAt = null;
       party.xpTotal = Math.max(0, party.xpTotal - task.points);
@@ -428,10 +427,7 @@ const updatePartyTask = async (req, res) => {
       return res.status(403).json({ error: 'Access denied: not a member' });
 
     // Only leader can uncheck (set back to open)
-    if (
-      status === 'open' && // TODO xoa in_progress
-      !isLeader(party, req.user._id)
-    )
+    if (status === 'open' && !isLeader(party, req.user._id))
       return res
         .status(403)
         .json({ error: 'Only the party leader can uncheck tasks' });

@@ -21,8 +21,6 @@ import {
 import {
   getMembers,
   updateMembers,
-  // checkCode,
-  // saveCode,
   leaveParty,
   archiveParty,
 } from '../../controllers/memberController.js';
@@ -51,8 +49,6 @@ router.get('/detail/:partyId/task/member', getTaskMembers);
 
 router.get('/detail/:partyId/member', getMembers);
 router.put('/detail/:partyId/member', updateMembers);
-// router.post('/detail/:partyId/member/checkCode', checkCode);TODO delete unused apis
-// router.post('/detail/:partyId/member/saveCode', saveCode);
 router.post('/detail/:partyId/member/leaveParty', leaveParty);
 router.put('/detail/:partyId/member/archive', archiveParty);
 

@@ -99,7 +99,7 @@ Content-Type: application/json
 
 ###
 
-### [API5002] Uncheck -- leader OK ---TODO only delete task
+### [API5002] Uncheck -- leader OK
 PUT {{baseUrl}}/api/party/detail/{{partyId}}
 Authorization: Bearer {{authToken}}
 Content-Type: application/json
@@ -108,7 +108,7 @@ Content-Type: application/json
 
 ###
 
-### [API5002] Uncheck -- non-leader -> 403---TODO only delete task
+### [API5002] Uncheck -- non-leader -> 403
 PUT {{baseUrl}}/api/party/detail/{{partyId}}
 Authorization: Bearer {{authTokenMember}}
 Content-Type: application/json
