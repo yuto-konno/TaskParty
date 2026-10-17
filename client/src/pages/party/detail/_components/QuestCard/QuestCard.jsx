@@ -59,13 +59,10 @@ const QuestCard = ({
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />
         {quest.description && (
-          <Text as="p" className="qc_description">
+          <Text as="p" className="qc_description" variant="accent">
             {quest.description}
           </Text>
         )}
-        <Text as="span" variant="accent">
-          {quest.description}
-        </Text>
         <div className="qc_details">
           <Text as="div" variant="muted">
             {assignedStatusMessage}
