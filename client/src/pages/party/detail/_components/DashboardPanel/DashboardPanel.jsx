@@ -215,7 +215,7 @@ const DashboardPanel = () => {
   const partyTypeLabel =
     PARTY_TYPE_OPTIONS.find((o) => o.value === party.partyType)?.label ??
     party.partyType;
-  
+
   return (
     <div className="dsb_wrapper">
       <Text as="div" bold className="dsb_header">
@@ -248,6 +248,17 @@ const DashboardPanel = () => {
       </nav>
 
       <ul className="dsb_ul">
+        {visibleQuests.length === 0 && (
+          <Text variant="muted" size="sm">
+            {selectedType === "all" &&
+              (party.isLeader
+                ? "No quests yet. Click + New Quest to create one"
+                : "No quests yet. Your party leader hasn't added any")}
+            {selectedType === "mine" && "No quests assigned to you yet"}
+            {selectedType === "unclaimed" && "No unclaimed quests right now"}
+            {selectedType === "done" && "No completed quests yet"}
+          </Text>
+        )}
         {visibleQuests.map((quest) => (
           <QuestCard
             key={quest._id}
