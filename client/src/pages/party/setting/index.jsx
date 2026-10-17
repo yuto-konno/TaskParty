@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import {
   Button,
   Heading,
@@ -39,6 +39,7 @@ const calculateLevel = (xpTotal, rewards) => {
 
 const PartySetting = () => {
   const { partyId } = useParams();
+  const [, , reloadData] = useOutletContext();
   const navigate = useNavigate();
 
   const [savedParty, setSavedParty] = useState(null);
@@ -194,6 +195,7 @@ const PartySetting = () => {
       setPartyType(data.partyType);
       setRewards(createInitialRewards(data));
       setShowSavedConfirmation(true);
+      reloadData();
     } catch (error) {
       console.error(error);
       setFormError("Network error. Please try again.");
