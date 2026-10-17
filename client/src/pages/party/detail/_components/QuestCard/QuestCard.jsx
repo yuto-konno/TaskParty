@@ -50,7 +50,7 @@ const QuestCard = ({
 
   return (
     <li className="qc_list qc_list_menu_open">
-      <div className="qc_top">
+      <div className="qc_content">
         <Checkbox
           label={quest.title}
           checked={isChecked}
@@ -58,31 +58,33 @@ const QuestCard = ({
           onChange={handleCheck}
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />
-        {!isCompleted && isLeader && (
-          <Button
-            variant="secondary"
-            className="qc_delete_btn"
-            aria-label={`Delete quest: ${quest.title}`}
-            onClick={() => onDelete(quest)}
-          >
-            X
-          </Button>
+        {quest.description && (
+          <Text as="p" className="qc_description" variant="accent">
+            {quest.description}
+          </Text>
         )}
+        <div className="qc_details">
+          <Text as="div" variant="muted">
+            {assignedStatusMessage}
+          </Text>
+          <Text as="div" variant="muted">
+            Due {formattedDate}
+          </Text>
+          <Text variant="accent" as="div">
+            <div className="qc_exp">{quest.xp} XP</div>
+          </Text>
+        </div>
       </div>
-      <Text as="span" variant="accent">
-        {quest.description}
-      </Text>
-      <div className="qc_details">
-        <Text as="div" variant="muted">
-          {assignedStatusMessage}
-        </Text>
-        <Text as="div" variant="muted">
-          Due {formattedDate}
-        </Text>
-        <Text variant="accent" as="div">
-          <div className="qc_exp">{quest.xp} XP</div>
-        </Text>
-      </div>
+      {!isCompleted && isLeader && (
+        <Button
+          variant="secondary"
+          className="qc_delete_btn"
+          aria-label={`Delete quest: ${quest.title}`}
+          onClick={() => onDelete(quest)}
+        >
+          X
+        </Button>
+      )}
     </li>
   );
 };
@@ -91,6 +93,7 @@ QuestCard.propTypes = {
   quest: PropTypes.shape({
     _id: PropTypes.string.isRequired,
     title: PropTypes.string.isRequired,
+    description: PropTypes.string,
     status: PropTypes.string.isRequired,
     assignedTo: PropTypes.string,
     assignedToName: PropTypes.string,

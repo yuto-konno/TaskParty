@@ -34,9 +34,11 @@ const DueTaskCard = ({
         </Heading>
 
         <div className="yp_due_task_meta">
-          <Text as="span" size="sm" variant="accent">
-            {description}
-          </Text>
+          {description && (
+            <Text as="span" size="sm" variant="accent">
+              {description}
+            </Text>
+          )}
 
           <Text as="span" size="sm" variant={isCompleted ? "success" : "muted"}>
             {isCompleted ? "Claimed by you" : "Assigned to you"}

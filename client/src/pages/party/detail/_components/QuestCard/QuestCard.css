@@ -1,6 +1,7 @@
 .qc_list {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   padding: 10px 20px 20px 20px;
   background-color: var(--color-bg-card);
   border: 1px solid var(--color-border-card);
@@ -10,11 +11,11 @@
 .qc_list_menu_open {
   z-index: 20;
 }
-.qc_top {
+.qc_content {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 .qc_menu {
   position: absolute;
@@ -34,6 +35,11 @@
   border-radius: 12px;
   padding: 0 1em;
 }
+.qc_description {
+  margin: 0 0 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .qc_details {
   display: flex;
   gap: 15px;
@@ -46,10 +52,7 @@
   color: var(--color-text-muted);
 }
 .qc_delete_btn {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
+  flex-shrink: 0;
   width: 3em;
   height: 3em;
   padding: 0;

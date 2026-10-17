@@ -112,12 +112,12 @@ const YourParties = () => {
         setDueTodayTasks(taskData.data?.tasksDueToday ?? []);
       } catch (requestError) {
         if (!isActive) return;
-
-        setError(
-          requestError.status === 401
-            ? sessionErrorMessage
-            : "Unable to load your parties. Please try again.",
-        );
+        if (requestError.status == 401) {
+          localStorage.removeItem("token");
+          navigate("/");
+        } else {
+          setError("Unable to load your parties. Please try again.");
+        }
       } finally {
         if (isActive) setLoading(false);
       }

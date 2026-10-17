@@ -235,6 +235,17 @@ const DashboardPanel = () => {
       </nav>
 
       <ul className="dsb_ul">
+        {visibleQuests.length === 0 && (
+          <Text variant="muted" size="sm">
+            {selectedType === "all" &&
+              (party.isLeader
+                ? "No quests yet. Click + New Quest to create one"
+                : "No quests yet. Your party leader hasn't added any")}
+            {selectedType === "mine" && "No quests assigned to you yet"}
+            {selectedType === "unclaimed" && "No unclaimed quests right now"}
+            {selectedType === "done" && "No completed quests yet"}
+          </Text>
+        )}
         {visibleQuests.map((quest) => (
           <QuestCard
             key={quest._id}
