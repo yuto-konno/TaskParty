@@ -7,6 +7,7 @@ import NewQuestModal from "../NewQuestModal/NewQuestModal";
 import { useOutletContext } from "react-router-dom";
 import "./DashboardPanel.css";
 import { API_BASE_URL } from "../../../../../utils/constants";
+import { PARTY_TYPE_OPTIONS } from "../../../constants";
 
 // PUT /api/party/detail/:partyId
 const completeTask = async (partyId, taskId, newStatus) => {
@@ -19,7 +20,10 @@ const completeTask = async (partyId, taskId, newStatus) => {
     },
     body: JSON.stringify({ taskId, status: newStatus }),
   });
-  if (!res.ok) throw new Error("Failed to update task");
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to update task");
+  }
   return res.json();
 };
 
@@ -34,7 +38,10 @@ const deleteTask = async (partyId, taskId) => {
     },
     body: JSON.stringify({ taskId }),
   });
-  if (!res.ok) throw new Error("Failed to delete task");
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to delete task");
+  }
   return res.json();
 };
 const playCue = (file, volume) => {
@@ -59,6 +66,7 @@ const DashboardPanel = () => {
   const { party, quests, userData } = partyData;
   const [selectedType, setSelectedType] = useState("all");
   const [isNewQuestOpen, setIsNewQuestOpen] = useState(false);
+  const [errors, setErrors] = useState({});
   const prevLevelRef = useRef(partyData?.party?.levelInfo?.currentLevel ?? 1);
   function filterQuests(questType) {
     if (questType === "done")
@@ -80,30 +88,29 @@ const DashboardPanel = () => {
   const visibleQuests = filterQuests(selectedType);
 
   const handleCompleteQuest = async (quest, newStatus) => {
-    const resolvedStatus = newStatus ?? "completed";
-
-    setPartyData((prev) => ({
-      ...prev,
-      quests: prev.quests.map((q) =>
-        q._id === quest._id
-          ? {
-              ...q,
-              status:
-                resolvedStatus === "completed" ? "completed" : "uncompleted",
-            }
-          : q,
-      ),
-    }));
-
     try {
+      const resolvedStatus = newStatus ?? "completed";
       await completeTask(partyId, quest._id, resolvedStatus);
       await reloadData(); // Re-fetch everything from backend
+
+      setErrors({});
 
       // Sound
       const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
       const volume = (soundPrefs.volume ?? 70) / 100;
       const enabled = soundPrefs.enabled ?? true;
-
+      setPartyData((prev) => ({
+        ...prev,
+        quests: prev.quests.map((q) =>
+          q._id === quest._id
+            ? {
+                ...q,
+                status:
+                  resolvedStatus === "completed" ? "completed" : "uncompleted",
+              }
+            : q,
+        ),
+      }));
       if (resolvedStatus === "completed") {
         if (enabled && (soundPrefs.questCompleted ?? true)) {
           const audio = new Audio("/music/quest-completed.wav");
@@ -123,27 +130,21 @@ const DashboardPanel = () => {
         setTimeout(() => announce(`You earned ${quest.xp} X P`), 200);
       }
     } catch (err) {
-      console.error("handleCompleteQuest error:", err);
-      // Rollback on error
-      setPartyData((prev) => ({
-        ...prev,
-        quests: prev.quests.map((q) =>
-          q._id === quest._id ? { ...q, status: quest.status } : q,
-        ),
-      }));
+      setErrors((prev) => ({ ...prev, [quest._id]: err.message }));
     }
   };
 
   const handleDeleteQuest = async (quest) => {
-    // hide task immediately
-    setPartyData((prev) => ({
-      ...prev,
-      quests: prev.quests.filter((q) => q._id !== quest._id),
-    }));
-
     try {
       await deleteTask(partyId, quest._id);
       await reloadData();
+
+      setErrors({});
+
+      setPartyData((prev) => ({
+        ...prev,
+        quests: prev.quests.filter((q) => q._id !== quest._id),
+      }));
 
       // Sound
       const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
@@ -154,29 +155,11 @@ const DashboardPanel = () => {
         audio.play().catch(() => {});
       }
     } catch (err) {
-      console.error("handleDeleteQuest error:", err);
-      // Rollback: add task back
-      setPartyData((prev) => ({
-        ...prev,
-        quests: [...prev.quests, quest],
-      }));
+      setErrors((prev) => ({ ...prev, [quest._id]: err.message }));
     }
   };
 
   const handleQuestCreated = async (data) => {
-    // const newQuest = { // TODO mock delete later
-    //   _id: `tmp_${Date.now()}`,
-    //   title: data.title,
-    //   status: "uncompleted",
-    //   assignedTo: data.assignTo || null,
-    //   assignedToName: data.assignTo ? "You" : null,
-    //   dueDate: data.dueDate,
-    //   xp: data.xp,
-    // };
-    // setPartyData((prev) => ({
-    //   ...prev,
-    //   quests: [newQuest, ...prev.quests],
-    // }));
     await reloadData();
   };
   useEffect(() => {
@@ -211,6 +194,9 @@ const DashboardPanel = () => {
     day: "numeric",
     month: "short",
   });
+  const partyTypeLabel =
+    PARTY_TYPE_OPTIONS.find((o) => o.value === party.partyType)?.label ??
+    party.partyType;
 
   return (
     <div className="dsb_wrapper">
@@ -218,12 +204,7 @@ const DashboardPanel = () => {
         {party.name}
       </Text>
       <Text className="dsb_secondary_text">
-        {party.memberCount} members · created {formattedDate}
-      </Text>
-
-      <Text as="div" variant="muted" className="dsb_secondary_text">
-        !!! Completing a quest is forever - like sending a text to your ex.
-        Think before you tick.
+        {partyTypeLabel} · {party.memberCount} members · created {formattedDate}
       </Text>
 
       <nav className="dsb_quest_nav">
@@ -238,22 +219,38 @@ const DashboardPanel = () => {
             </Button>
           ))}
         </div>
-        <Button
-          className="dsb_new_quest"
-          onClick={() => setIsNewQuestOpen(true)}
-        >
-          + New Quest {/* // // TODO  Bug only leader show this button */}
-        </Button>
+        {party.isLeader && (
+          <Button
+            className="dsb_new_quest"
+            onClick={() => setIsNewQuestOpen(true)}
+          >
+            + New Quest
+          </Button>
+        )}
       </nav>
 
       <ul className="dsb_ul">
+        {visibleQuests.length === 0 && (
+          <Text variant="muted" size="sm">
+            {selectedType === "all" &&
+              (party.isLeader
+                ? "No quests yet. Click + New Quest to create one"
+                : "No quests yet. Your party leader hasn't added any")}
+            {selectedType === "mine" && "No quests assigned to you yet"}
+            {selectedType === "unclaimed" && "No unclaimed quests right now"}
+            {selectedType === "done" && "No completed quests yet"}
+          </Text>
+        )}
         {visibleQuests.map((quest) => (
           <QuestCard
             key={quest._id}
             quest={quest}
             userData={userData}
+            isLeader={party.isLeader}
             onComplete={handleCompleteQuest}
             onDelete={handleDeleteQuest}
+            partyData={party}
+            error={errors[quest._id]}
           />
         ))}
       </ul>

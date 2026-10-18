@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button, Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchivedPartyCard from "./_components/ArchivedPartyCard/ArchivedPartyCard";
@@ -45,6 +45,8 @@ const Archive = () => {
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const archivedName = location.state?.archivedName;
   const [parties, setParties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -101,7 +103,7 @@ const Archive = () => {
 
       <main className="ar_main" aria-labelledby="archive-title">
         <Heading as="h1" size="xl" id="archive-title">
-          Archive
+          Archive (Can't be undone)
         </Heading>
 
         <Button
@@ -109,10 +111,16 @@ const Archive = () => {
           variant="secondary"
           size="lg"
           className="ar_backButton"
-          onClick={() => navigate("/party")}
+          onClick={() => navigate(-1)}
         >
           Back
         </Button>
+
+        {archivedName && (
+          <Text role="status" aria-live="polite" className="ar_confirmBanner">
+            &ldquo;{archivedName}&rdquo; has been archived.
+          </Text>
+        )}
 
         {loading ? (
           <Text role="status" variant="muted" className="ar_emptyState">

@@ -80,7 +80,7 @@ Content-Type: application/json
 
 ###
 
-### [API2005] Uncomplete Task TODO recheck
+### [API2005] Uncomplete Task
 PUT {{baseUrl}}/api/party/tasks
 Authorization: Bearer {{authTokenMember}}
 Content-Type: application/json

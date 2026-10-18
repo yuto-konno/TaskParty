@@ -29,7 +29,7 @@ const taskSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ['open', 'completed'], // TODO xoa in_progress
+      enum: ['open', 'completed'],
       default: 'open',
       required: true,
     },
@@ -67,30 +67,6 @@ const taskSchema = new mongoose.Schema(
 );
 
 taskSchema.pre('validate', function () {
-  if (this.status === 'open') {
-    if (this.claimedBy !== null || this.claimedAt !== null) {
-      throw new Error('An open Task cannot have a claimant.');
-    }
-
-    if (this.completedAt !== null) {
-      throw new Error('An open Task cannot have completion information.');
-    }
-  }
-
-  // if (this.status === 'in_progress') { // TODO xoa in_progress
-  //   if (!this.claimedBy || !this.claimedAt) {
-  //     throw new Error(
-  //       'An in-progress Task must have a claimant and claimedAt timestamp.'
-  //     );
-  //   }
-
-  //   if (this.completedAt !== null) {
-  //     throw new Error(
-  //       'An in-progress Task cannot have a completedAt timestamp.'
-  //     );
-  //   }
-  // }
-
   if (this.status === 'completed') {
     if (!this.claimedBy || !this.claimedAt) {
       throw new Error(

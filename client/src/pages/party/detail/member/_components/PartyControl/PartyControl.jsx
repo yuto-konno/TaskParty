@@ -8,6 +8,7 @@ const PartyControl = ({
   btnText,
   theme = "normal",
   onClick,
+  errors,
 }) => {
   return (
     <div
@@ -24,6 +25,11 @@ const PartyControl = ({
       >
         {btnText}
       </Button>
+      {errors && (
+        <Text variant="error" bold>
+          {errors}
+        </Text>
+      )}
     </div>
   );
 };
@@ -34,6 +40,7 @@ PartyControl.propTypes = {
   btnText: PropTypes.string.isRequired,
   theme: PropTypes.oneOf(["normal", "red"]),
   onClick: PropTypes.func,
+  errors: PropTypes.string,
 };
 
 export default PartyControl;

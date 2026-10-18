@@ -2,14 +2,14 @@ import { Text, Heading } from "../../../../components";
 import "./Role.css";
 
 const PERMISSIONS = [
-  { action: "Create a quest", member: true, leader: true },
-  { action: "Claim and complete any quest", member: true, leader: true },
-  { action: "Edit someone else's quest", member: false, leader: true },
+  { action: "Complete assigned quest", member: true, leader: true },
+  { action: "Complete quest on behalf", member: false, leader: true },
+  { action: "Create a quest", member: false, leader: true },
   { action: "Delete a quest", member: false, leader: true },
   { action: "Invite or remove members", member: false, leader: true },
   { action: "Rename or archive the party", member: false, leader: true },
   { action: "Change a level reward", member: false, leader: true },
-  { action: "Show contribution to everyone", member: false, leader: true },
+  { action: "Leave a party", member: true, leader: false },
 ];
 
 const RolesTable = () => {

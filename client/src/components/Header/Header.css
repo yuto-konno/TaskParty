@@ -74,13 +74,13 @@
 }
 
 /* ===== Avatar in header ===== */
-.header_avatar {
+/* .header_avatar {
   cursor: pointer;
 }
 
 .header_avatar:hover {
   opacity: 0.85;
-}
+} */
 
 /* ===== Responsive ===== */
 @media (max-width: 640px) {

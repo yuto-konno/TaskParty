@@ -34,7 +34,7 @@ const getMembers = async (req, res) => {
         name: party.name,
         memberCount: party.members.length,
         inviteCode: party.inviteCode,
-        inviteCodeExpiresLabel: 'Contact leader to regenerate', // TODO xem xet xoa expiredate
+        inviteCodeExpiresLabel: 'Contact leader to regenerate',
         archiveAtLevel: 10,
         archiveDateLabel: party.archivedAt
           ? formatDateLabel(party.archivedAt)
@@ -60,6 +60,9 @@ const updateMembers = async (req, res) => {
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
 
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
+
     if (!isLeader(party, req.user._id))
       return res
         .status(403)
@@ -83,72 +86,6 @@ const updateMembers = async (req, res) => {
   }
 };
 
-// POST /api/party/detail/:partyId/member/checkCode  [protect]
-const checkCode = async (req, res) => {
-  try {
-    const { partyId } = req.params;
-
-    const party = await Party.findById(partyId);
-    if (!party) return res.status(404).json({ error: 'Party not found' });
-
-    if (!isLeader(party, req.user._id))
-      return res
-        .status(403)
-        .json({ error: 'Only the party leader can regenerate invite code' });
-
-    let newCode;
-    let attempts = 0;
-    do {
-      newCode = generateInviteCode();
-      attempts++;
-      if (attempts > 10)
-        return res
-          .status(500)
-          .json({ error: 'Could not generate unique code' });
-    } while (
-      await Party.findOne({ inviteCode: newCode, _id: { $ne: partyId } })
-    );
-
-    return res.status(200).json({ newCode });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
-// POST /api/party/detail/:partyId/member/saveCode  [protect]
-const saveCode = async (req, res) => {
-  try {
-    const { partyId } = req.params;
-    const { code } = req.body;
-
-    if (!code) return res.status(400).json({ error: 'code is required' });
-
-    const party = await Party.findById(partyId);
-    if (!party) return res.status(404).json({ error: 'Party not found' });
-
-    if (!isLeader(party, req.user._id))
-      return res
-        .status(403)
-        .json({ error: 'Only the party leader can save invite code' });
-
-    const existing = await Party.findOne({
-      inviteCode: code,
-      _id: { $ne: partyId },
-    });
-    if (existing)
-      return res
-        .status(409)
-        .json({ error: 'Invite code already in use by another party' });
-
-    party.inviteCode = code;
-    await party.save();
-
-    return res.status(200).json({ inviteCode: party.inviteCode });
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
 // POST /api/party/detail/:partyId/member/leaveParty  [protect]
 const leaveParty = async (req, res) => {
   try {
@@ -164,7 +101,7 @@ const leaveParty = async (req, res) => {
 
     if (userIsLeader && otherMembers.length > 0)
       return res.status(400).json({
-        error: 'Transfer leadership before leaving',
+        error: `Leader can't leave the party. Archive party instead`,
       });
 
     party.members = otherMembers;
@@ -199,11 +136,4 @@ const archiveParty = async (req, res) => {
   }
 };
 
-export {
-  getMembers,
-  updateMembers,
-  checkCode,
-  saveCode,
-  leaveParty,
-  archiveParty,
-};
+export { getMembers, updateMembers, leaveParty, archiveParty };

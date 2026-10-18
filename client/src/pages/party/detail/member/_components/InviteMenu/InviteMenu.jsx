@@ -3,43 +3,13 @@ import PropTypes from "prop-types";
 import { Text, Button } from "../../../../../../components";
 import PartyControl from "../PartyControl/PartyControl";
 import "./InviteMenu.css";
-import { API_BASE_URL } from "../../../../../../utils/constants";
 
-const regenerateCode = async (partyId) => {
-  const token = localStorage.getItem("token");
-  const res = await fetch(
-    `${API_BASE_URL}/api/party/detail/${partyId}/member/checkCode`,
-    {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-    },
-  );
-  if (!res.ok) throw new Error("Failed to generate code");
-  return await res.json();
-};
-
-const InviteMenu = ({ party, onLeave, onArchive, onCodeChange }) => {
+const InviteMenu = ({ isLeader, party, onLeave, onArchive, errors }) => {
   const [inviteCode, setInviteCode] = useState(party.inviteCode);
-  const [isGenerating, setIsGenerating] = useState(false);
-
   const formattedCode = inviteCode.match(/.{1,3}/g) ?? [];
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(inviteCode);
-  };
-
-  const handleRegenerate = async () => {
-    setIsGenerating(true);
-    try {
-      const result = await regenerateCode(party._id);
-
-      setInviteCode(result.newCode);
-      onCodeChange?.(result.newCode);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setIsGenerating(false);
-    }
   };
 
   return (
@@ -53,20 +23,11 @@ const InviteMenu = ({ party, onLeave, onArchive, onCodeChange }) => {
         )}
       </div>
       <Text as="div" variant="muted">
-        Anyone with this code can join and see every quest in the party. It
-        expires on {party.inviteCodeExpiresLabel}, or when you regenerate it.
+        Anyone with this code can join and see every quest in the party.
       </Text>
       <div className="mbr_btn_container">
         <Button type="button" variant="secondary" onClick={handleCopyCode}>
           Copy code
-        </Button>
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={isGenerating}
-          onClick={handleRegenerate}
-        >
-          {isGenerating ? "Generating…" : "Regenerate"}
         </Button>
       </div>
       <PartyControl
@@ -75,18 +36,23 @@ const InviteMenu = ({ party, onLeave, onArchive, onCodeChange }) => {
         subText="Your XP stays with the party. You'll lose access to every quest, including ones you wrote."
         btnText="Leave this party"
         onClick={onLeave}
+        errors={errors?.leaveParty}
       />
-      <PartyControl
-        header="Archiving"
-        subText={`This party archives automatically at level ${party.archiveAtLevel} or on ${party.archiveDateLabel}. You can archive it early.`}
-        btnText="Archive now"
-        onClick={onArchive}
-      />
+      {isLeader && (
+        <PartyControl
+          header="Archiving"
+          subText={`You can archive it early.`}
+          btnText="Archive now"
+          onClick={onArchive}
+          errors={errors?.archive}
+        />
+      )}
     </div>
   );
 };
 
 InviteMenu.propTypes = {
+  isLeader: PropTypes.bool,
   party: PropTypes.shape({
     _id: PropTypes.string.isRequired,
     inviteCode: PropTypes.string.isRequired,
@@ -96,8 +62,7 @@ InviteMenu.propTypes = {
   }).isRequired,
   onLeave: PropTypes.func.isRequired,
   onArchive: PropTypes.func.isRequired,
-  /** Called with the newly generated code so the parent can save it on Submit */
-  onCodeChange: PropTypes.func,
+  errors: PropTypes.object,
 };
 
 export default InviteMenu;

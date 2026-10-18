@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import {
   Button,
   Heading,
@@ -39,6 +39,7 @@ const calculateLevel = (xpTotal, rewards) => {
 
 const PartySetting = () => {
   const { partyId } = useParams();
+  const [, , reloadData] = useOutletContext();
   const navigate = useNavigate();
 
   const [savedParty, setSavedParty] = useState(null);
@@ -48,6 +49,7 @@ const PartySetting = () => {
   );
   const [rewards, setRewards] = useState([]);
   const [partyNameError, setPartyNameError] = useState("");
+  const [formError, setFormError] = useState("");
   const [showRewardHelp, setShowRewardHelp] = useState(false);
   const [showSavedConfirmation, setShowSavedConfirmation] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -155,6 +157,7 @@ const PartySetting = () => {
 
     setSaving(true);
     setPartyNameError("");
+    setFormError("");
     setShowSavedConfirmation(false);
 
     try {
@@ -183,7 +186,7 @@ const PartySetting = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        setPartyNameError(data.error || "Failed to save party settings.");
+        setFormError(data.error || "Failed to save party settings.");
         return;
       }
 
@@ -192,9 +195,10 @@ const PartySetting = () => {
       setPartyType(data.partyType);
       setRewards(createInitialRewards(data));
       setShowSavedConfirmation(true);
+      reloadData();
     } catch (error) {
       console.error(error);
-      setPartyNameError("Network error. Please try again.");
+      setFormError("Network error. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -415,6 +419,16 @@ const PartySetting = () => {
                   Changes to {savedParty?.name} saved.
                 </Text>
               )}
+
+              {formError && (
+                <Text
+                  role="alert"
+                  className="ps_fieldError"
+                >
+                  {formError}
+                </Text>
+              )}
+              
             </aside>
           </div>
         </form>

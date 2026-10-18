@@ -180,5 +180,15 @@ const partySchema = new mongoose.Schema(
   }
 );
 
+partySchema.statics.archiveExpired = function () {
+  const oneYearAgo = new Date();
+  oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+
+  return this.updateMany(
+    { isArchived: false, createdAt: { $lte: oneYearAgo } },
+    { $set: { isArchived: true, archivedAt: new Date() } }
+  );
+};
+
 const Party = mongoose.model('Party', partySchema);
 export default Party;
