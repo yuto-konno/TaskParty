@@ -43,8 +43,8 @@ const LevelsTable = () => {
       </table>
 
       <Text variant="muted" size="sm" className="mn_note">
-        Quests are worth 5, 10, 20 or 40 XP. Reaching level 10 takes
-        roughly 60 quests, about a semester for a study group.
+        Quests are worth 5, 10, 20 or 40 XP. Reaching level 10 takes roughly 60
+        quests, about a semester for a study group.
       </Text>
 
       <div id="mn-section-ending" className="mn_callout" role="note">
@@ -52,10 +52,10 @@ const LevelsTable = () => {
           When a party ends
         </Heading>
         <Text size="sm" className="mn_calloutBody">
-          A party archives itself at level 10, or one year after it was
-          created, whichever comes first, because no party lasts forever.
-          Archived parties are read-only with summarised information. 
-          You can also choose to archive a party.
+          A party archives itself one year after it was created, because no
+          party lasts forever. You can also choose to archive a party when you
+          reach level 10 or when nothing left to do. Archived parties are
+          read-only with summarised information.
         </Text>
       </div>
     </section>
