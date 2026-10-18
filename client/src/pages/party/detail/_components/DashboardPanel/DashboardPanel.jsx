@@ -20,7 +20,10 @@ const completeTask = async (partyId, taskId, newStatus) => {
     },
     body: JSON.stringify({ taskId, status: newStatus }),
   });
-  if (!res.ok) throw new Error("Failed to update task");
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to update task");
+  }
   return res.json();
 };
 
@@ -35,7 +38,10 @@ const deleteTask = async (partyId, taskId) => {
     },
     body: JSON.stringify({ taskId }),
   });
-  if (!res.ok) throw new Error("Failed to delete task");
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to delete task");
+  }
   return res.json();
 };
 const playCue = (file, volume) => {
@@ -60,6 +66,7 @@ const DashboardPanel = () => {
   const { party, quests, userData } = partyData;
   const [selectedType, setSelectedType] = useState("all");
   const [isNewQuestOpen, setIsNewQuestOpen] = useState(false);
+  const [errors, setErrors] = useState({});
   const prevLevelRef = useRef(partyData?.party?.levelInfo?.currentLevel ?? 1);
   function filterQuests(questType) {
     if (questType === "done")
@@ -100,6 +107,14 @@ const DashboardPanel = () => {
       await completeTask(partyId, quest._id, resolvedStatus);
       await reloadData(); // Re-fetch everything from backend
 
+      // Clear any previous error for this quest on success
+      setErrors((prev) => {
+        if (!prev[quest._id]) return prev;
+        const next = { ...prev };
+        delete next[quest._id];
+        return next;
+      });
+
       // Sound
       const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
       const volume = (soundPrefs.volume ?? 70) / 100;
@@ -125,6 +140,7 @@ const DashboardPanel = () => {
       }
     } catch (err) {
       console.error("handleCompleteQuest error:", err);
+      setErrors((prev) => ({ ...prev, [quest._id]: err.message }));
       // Rollback on error
       setPartyData((prev) => ({
         ...prev,
@@ -146,6 +162,14 @@ const DashboardPanel = () => {
       await deleteTask(partyId, quest._id);
       await reloadData();
 
+      // Clear any previous error for this quest on success
+      setErrors((prev) => {
+        if (!prev[quest._id]) return prev;
+        const next = { ...prev };
+        delete next[quest._id];
+        return next;
+      });
+
       // Sound
       const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
       const volume = (soundPrefs.volume ?? 70) / 100;
@@ -156,6 +180,7 @@ const DashboardPanel = () => {
       }
     } catch (err) {
       console.error("handleDeleteQuest error:", err);
+      setErrors((prev) => ({ ...prev, [quest._id]: err.message }));
       // Rollback: add task back
       setPartyData((prev) => ({
         ...prev,
@@ -255,6 +280,7 @@ const DashboardPanel = () => {
             onComplete={handleCompleteQuest}
             onDelete={handleDeleteQuest}
             partyData={party}
+            error={errors[quest._id]}
           />
         ))}
       </ul>

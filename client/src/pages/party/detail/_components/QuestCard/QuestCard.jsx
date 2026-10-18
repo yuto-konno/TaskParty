@@ -9,6 +9,7 @@ const QuestCard = ({
   isLeader = false,
   onComplete,
   onDelete,
+  error,
 }) => {
   const isCompleted = quest.status === "completed";
 
@@ -74,6 +75,17 @@ const QuestCard = ({
             <div className="qc_exp">{quest.xp} XP</div>
           </Text>
         </div>
+        {error && (
+          <Text
+            as="p"
+            variant="error"
+            size="sm"
+            className="qc_error"
+            role="alert"
+          >
+            {error}
+          </Text>
+        )}
       </div>
       {!isCompleted && isLeader && (
         <Button
@@ -106,6 +118,7 @@ QuestCard.propTypes = {
   isLeader: PropTypes.bool,
   onComplete: PropTypes.func,
   onDelete: PropTypes.func.isRequired,
+  error: PropTypes.string,
 };
 
 export default QuestCard;
