@@ -12,6 +12,7 @@ const QuestCard = ({
   error,
 }) => {
   const isCompleted = quest.status === "completed";
+  const isError = error ? true : false;
 
   // Tickable if: unassigned (Anyone), assigned to you and uncomplete, or you're the leader.
   const canToggle =
@@ -55,7 +56,7 @@ const QuestCard = ({
         <Checkbox
           label={quest.title}
           checked={isChecked}
-          disabled={!canToggle}
+          disabled={!canToggle || isError}
           onChange={handleCheck}
           className={isChecked ? "qc_title qc_crossout" : "qc_title"}
         />

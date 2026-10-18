@@ -88,38 +88,29 @@ const DashboardPanel = () => {
   const visibleQuests = filterQuests(selectedType);
 
   const handleCompleteQuest = async (quest, newStatus) => {
-    const resolvedStatus = newStatus ?? "completed";
-
-    setPartyData((prev) => ({
-      ...prev,
-      quests: prev.quests.map((q) =>
-        q._id === quest._id
-          ? {
-              ...q,
-              status:
-                resolvedStatus === "completed" ? "completed" : "uncompleted",
-            }
-          : q,
-      ),
-    }));
-
     try {
+      const resolvedStatus = newStatus ?? "completed";
       await completeTask(partyId, quest._id, resolvedStatus);
       await reloadData(); // Re-fetch everything from backend
 
-      // Clear any previous error for this quest on success
-      setErrors((prev) => {
-        if (!prev[quest._id]) return prev;
-        const next = { ...prev };
-        delete next[quest._id];
-        return next;
-      });
+      setErrors({});
 
       // Sound
       const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
       const volume = (soundPrefs.volume ?? 70) / 100;
       const enabled = soundPrefs.enabled ?? true;
-
+      setPartyData((prev) => ({
+        ...prev,
+        quests: prev.quests.map((q) =>
+          q._id === quest._id
+            ? {
+                ...q,
+                status:
+                  resolvedStatus === "completed" ? "completed" : "uncompleted",
+              }
+            : q,
+        ),
+      }));
       if (resolvedStatus === "completed") {
         if (enabled && (soundPrefs.questCompleted ?? true)) {
           const audio = new Audio("/music/quest-completed.wav");
@@ -139,36 +130,21 @@ const DashboardPanel = () => {
         setTimeout(() => announce(`You earned ${quest.xp} X P`), 200);
       }
     } catch (err) {
-      console.error("handleCompleteQuest error:", err);
       setErrors((prev) => ({ ...prev, [quest._id]: err.message }));
-      // Rollback on error
-      setPartyData((prev) => ({
-        ...prev,
-        quests: prev.quests.map((q) =>
-          q._id === quest._id ? { ...q, status: quest.status } : q,
-        ),
-      }));
     }
   };
 
   const handleDeleteQuest = async (quest) => {
-    // hide task immediately
-    setPartyData((prev) => ({
-      ...prev,
-      quests: prev.quests.filter((q) => q._id !== quest._id),
-    }));
-
     try {
       await deleteTask(partyId, quest._id);
       await reloadData();
 
-      // Clear any previous error for this quest on success
-      setErrors((prev) => {
-        if (!prev[quest._id]) return prev;
-        const next = { ...prev };
-        delete next[quest._id];
-        return next;
-      });
+      setErrors({});
+
+      setPartyData((prev) => ({
+        ...prev,
+        quests: prev.quests.filter((q) => q._id !== quest._id),
+      }));
 
       // Sound
       const soundPrefs = JSON.parse(localStorage.getItem("soundPrefs") || "{}");
@@ -179,13 +155,7 @@ const DashboardPanel = () => {
         audio.play().catch(() => {});
       }
     } catch (err) {
-      console.error("handleDeleteQuest error:", err);
       setErrors((prev) => ({ ...prev, [quest._id]: err.message }));
-      // Rollback: add task back
-      setPartyData((prev) => ({
-        ...prev,
-        quests: [...prev.quests, quest],
-      }));
     }
   };
 
