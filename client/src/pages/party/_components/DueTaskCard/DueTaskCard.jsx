@@ -11,6 +11,7 @@ const DueTaskCard = ({
   points,
   isCompleted,
   onComplete,
+  error,
 }) => {
   return (
     <article
@@ -48,6 +49,18 @@ const DueTaskCard = ({
             {points} XP
           </Badge>
         </div>
+
+        {error && (
+          <Text
+            as="p"
+            variant="error"
+            size="sm"
+            className="yp_due_error"
+            role="alert"
+          >
+            {error}
+          </Text>
+        )}
       </div>
     </article>
   );
@@ -60,6 +73,7 @@ DueTaskCard.propTypes = {
   points: PropTypes.number.isRequired,
   isCompleted: PropTypes.bool.isRequired,
   onComplete: PropTypes.func.isRequired,
+  error: PropTypes.string,
 };
 
 export default DueTaskCard;

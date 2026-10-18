@@ -4,7 +4,7 @@ import { Text, Button } from "../../../../../../components";
 import PartyControl from "../PartyControl/PartyControl";
 import "./InviteMenu.css";
 
-const InviteMenu = ({ isLeader, party, onLeave, onArchive, leaveError }) => {
+const InviteMenu = ({ isLeader, party, onLeave, onArchive, errors }) => {
   const [inviteCode, setInviteCode] = useState(party.inviteCode);
   const formattedCode = inviteCode.match(/.{1,3}/g) ?? [];
 
@@ -36,7 +36,7 @@ const InviteMenu = ({ isLeader, party, onLeave, onArchive, leaveError }) => {
         subText="Your XP stays with the party. You'll lose access to every quest, including ones you wrote."
         btnText="Leave this party"
         onClick={onLeave}
-        leaveError={leaveError}
+        errors={errors?.leaveParty}
       />
       {isLeader && (
         <PartyControl
@@ -44,6 +44,7 @@ const InviteMenu = ({ isLeader, party, onLeave, onArchive, leaveError }) => {
           subText={`You can archive it early.`}
           btnText="Archive now"
           onClick={onArchive}
+          errors={errors?.archive}
         />
       )}
     </div>
@@ -61,8 +62,7 @@ InviteMenu.propTypes = {
   }).isRequired,
   onLeave: PropTypes.func.isRequired,
   onArchive: PropTypes.func.isRequired,
-  /** Called with the newly generated code so the parent can save it on Submit */
-  onCodeChange: PropTypes.func,
+  errors: PropTypes.object,
 };
 
 export default InviteMenu;

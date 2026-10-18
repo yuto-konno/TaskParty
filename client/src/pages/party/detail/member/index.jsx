@@ -31,24 +31,10 @@ const saveMembers = async (partyId, removeIds) => {
       body: JSON.stringify({ removeIds }),
     },
   );
-  if (!res.ok) throw new Error("Failed to update members");
-  return res.json();
-};
-
-const saveInviteCode = async (partyId, code) => {
-  const token = localStorage.getItem("token");
-  const res = await fetch(
-    `${API_BASE_URL}/api/party/detail/${partyId}/member/saveCode`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
-      },
-      body: JSON.stringify({ code }),
-    },
-  );
-  if (!res.ok) throw new Error("Failed to save invite code");
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error || "Failed to update members");
+  }
   return res.json();
 };
 
@@ -65,7 +51,7 @@ const leaveParty = async (partyId) => {
     const err = await res.json();
     throw new Error(err.error || "Failed to leave party");
   }
-  return res.json();
+  return await res.json();
 };
 
 const archiveParty = async (partyId) => {
@@ -77,8 +63,11 @@ const archiveParty = async (partyId) => {
       headers: { Authorization: "Bearer " + token },
     },
   );
-  if (!res.ok) throw new Error("Failed to archive party");
-  return res.json();
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error || "Failed to archive party");
+  }
+  return await res.json();
 };
 
 const Member = () => {
@@ -87,27 +76,18 @@ const Member = () => {
   const [partyData, setPartyData, reloadData] = useOutletContext();
   const [memberData, setMemberData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [leaveError, setLeaveError] = useState(null);
-  const [pendingRemoveIds, setPendingRemoveIds] = useState([]);
-
-  const [pendingCode, setPendingCode] = useState(null);
-
-  const methods = useForm();
+  const [errors, setErrors] = useState({});
 
   usePageTitle(partyData?.party?.name);
 
   useEffect(() => {
     fetchMemberData(partyId)
       .then(setMemberData)
-      .catch((err) => setError(err.message))
+      .catch((err) => setErrors({ member: err.message }))
       .finally(() => setLoading(false));
   }, [partyId]);
 
   const handleRemoveMember = async (memberId) => {
-    setPendingRemoveIds((prev) =>
-      prev.includes(memberId) ? prev : [...prev, memberId],
-    );
     setMemberData((prev) => {
       const updated = prev.member.filter((m) => m._id !== memberId);
       return {
@@ -116,37 +96,31 @@ const Member = () => {
         member: updated,
       };
     });
-    await saveMembers(partyId, [memberId]);
-  };
-
-  const handleCodeChange = (newCode) => {
-    setPendingCode(newCode);
-  };
-
-  const handleSave = methods.handleSubmit(async () => {
-    const tasks = [];
-
-    if (pendingRemoveIds.length > 0) {
-      tasks.push(saveMembers(partyId, pendingRemoveIds));
+    try {
+      await saveMembers(partyId, [memberId]);
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next.removeMember;
+        return next;
+      });
+    } catch (err) {
+      setErrors((prev) => ({
+        ...prev,
+        removeMember: err.message || "Cannot remove this member",
+      }));
     }
-
-    if (pendingCode !== null) {
-      tasks.push(saveInviteCode(partyId, pendingCode));
-    }
-
-    await Promise.all(tasks);
-
-    setPendingRemoveIds([]);
-    setPendingCode(null);
-  });
+  };
 
   const handleLeaveParty = async () => {
-    setLeaveError(null);
     try {
       await leaveParty(partyId);
       navigate("/party");
     } catch (err) {
-      setLeaveError("Leader can't leave the party. Archive party instead.");
+      setErrors((prev) => ({
+        ...prev,
+        leaveParty:
+          err.message || "Leader can't leave the party. Archive party instead.",
+      }));
     }
   };
 
@@ -159,36 +133,35 @@ const Member = () => {
         state: { archivedName },
       });
     } catch (err) {
-      setError(err.message || "Failed to archive party.");
+      setErrors((prev) => ({
+        ...prev,
+        archive: err.message || "Failed to archive party.",
+      }));
     }
   };
 
   if (loading) return <p>Loading...</p>;
-  if (error) return <p>{error}</p>;
+  if (errors?.member) return <p>{errors.member}</p>;
   const currentUser = memberData.member.find((e) => e.isCurrentUser);
-  const isCurrentUserLeader = currentUser.role == "leader";
+  const isCurrentUserLeader = currentUser?.role === "leader";
   return (
-    <FormProvider {...methods}>
-      <form onSubmit={handleSave} noValidate>
-        <div className="mbr_body">
-          <MemberList
-            isLeader={isCurrentUserLeader}
-            party={memberData.party}
-            members={memberData.member}
-            onRemove={handleRemoveMember}
-          />
-          <ButtonContainer isLeader={isCurrentUserLeader} />
-          <InviteMenu
-            isLeader={isCurrentUserLeader}
-            party={memberData.party}
-            onLeave={handleLeaveParty}
-            onArchive={handleArchive}
-            onCodeChange={handleCodeChange}
-            leaveError={leaveError}
-          />
-        </div>
-      </form>
-    </FormProvider>
+    <div className="mbr_body">
+      <MemberList
+        isLeader={isCurrentUserLeader}
+        party={memberData.party}
+        members={memberData.member}
+        onRemove={handleRemoveMember}
+        errors={errors}
+      />
+      <ButtonContainer isLeader={isCurrentUserLeader} />
+      <InviteMenu
+        isLeader={isCurrentUserLeader}
+        party={memberData.party}
+        onLeave={handleLeaveParty}
+        onArchive={handleArchive}
+        errors={errors}
+      />
+    </div>
   );
 };
 

@@ -4,7 +4,7 @@
 @authToken         = {{tokenLeader.response.body.$.token}}
 @authTokenMember   = {{tokenMember.response.body.$.token}}
 @authTokenStranger = {{tokenMemberNoPt.response.body.$.token}}
-@partyId           = 6abe0db2329e03dd2f11b777
+@partyId           = 6ad42552267e10bf665901d1
 ### Example: @partyId         = 6abde7c853c01cb3d37af9a1
 @party2Id           = <party2 _id>
 ### Example: @party2Id         = 6abde7c853c01cb3d37af9a2
@@ -12,7 +12,7 @@
 ### Example: @partyArchivedId         = 6abde7c853c01cb3d37af9aa
 @partyIdErr           = 6abde7c853c01cb3d37af123
 ### Example: @partyIdErr         = 6abde7c853c01cb3d37af123
-@taskId            = 6abe0db2329e03dd2f11b77a
+@taskId            = 6ad44eeffe9f8f6cd96611f4
 ### Example: @taskId         = 6abde7c853c01cb3d37af99c
 @inviteCode        = 123456788
 @inviteCodePt2        = 123456789

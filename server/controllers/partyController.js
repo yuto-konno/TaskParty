@@ -255,6 +255,9 @@ const updateTaskComplete = async (req, res) => {
     const party = await Party.findById(task.partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
 
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
+
     if (!isMember(party, req.user._id))
       return res.status(403).json({ error: 'Access denied: not a member' });
 
@@ -423,6 +426,9 @@ const updatePartyTask = async (req, res) => {
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
 
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
+
     if (!isMember(party, req.user._id))
       return res.status(403).json({ error: 'Access denied: not a member' });
 
@@ -484,11 +490,6 @@ const updatePartyTask = async (req, res) => {
         );
     }
 
-    // else if (status === 'in_progress' && !task.claimedBy) {
-    //   task.claimedBy = req.user._id;
-    //   task.claimedAt = new Date();
-    // }
-
     await task.save();
     await party.save();
 
@@ -508,6 +509,9 @@ const deletePartyTask = async (req, res) => {
 
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
+
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
 
     if (!isLeader(party, req.user._id))
       return res
@@ -559,6 +563,9 @@ const createPartyTask = async (req, res) => {
 
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
+
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
 
     if (!isLeader(party, req.user._id))
       return res

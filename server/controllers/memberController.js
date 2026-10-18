@@ -60,6 +60,9 @@ const updateMembers = async (req, res) => {
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
 
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
+
     if (!isLeader(party, req.user._id))
       return res
         .status(403)
@@ -98,7 +101,7 @@ const leaveParty = async (req, res) => {
 
     if (userIsLeader && otherMembers.length > 0)
       return res.status(400).json({
-        error: 'Transfer leadership before leaving',
+        error: `Leader can't leave the party. Archive party instead`,
       });
 
     party.members = otherMembers;

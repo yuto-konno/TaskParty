@@ -63,7 +63,8 @@ const completeTask = async (taskId, isCompleted) => {
   });
 
   if (!response.ok) {
-    throw Object.assign(new Error("Unable to update task"), {
+    const data = await response.json().catch(() => ({}));
+    throw Object.assign(new Error(data.error || "Unable to update task"), {
       status: response.status,
     });
   }
@@ -92,6 +93,7 @@ const YourParties = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
 
   useEffect(() => {
@@ -157,6 +159,7 @@ const YourParties = () => {
     if (!task || task.isCompleted) return;
 
     setError("");
+    setErrors((prev) => ({ ...prev, [taskId]: undefined }));
     setDueTodayTasks((prev) =>
       prev.map((t) => (t._id === taskId ? { ...t, isCompleted: true } : t)),
     );
@@ -164,6 +167,7 @@ const YourParties = () => {
     try {
       await completeTask(taskId, true);
       playCue("quest-completed.wav");
+      setErrors((prev) => ({ ...prev, [taskId]: undefined }));
 
       try {
         const partyData = await fetchParties();
@@ -185,11 +189,13 @@ const YourParties = () => {
             : currentTask,
         ),
       );
-      setError(
-        requestError.status === 401
-          ? sessionErrorMessage
-          : "Unable to update the task. Please try again.",
-      );
+      setErrors((prev) => ({
+        ...prev,
+        [taskId]:
+          requestError.status === 401
+            ? sessionErrorMessage
+            : requestError.message,
+      }));
     }
   };
 
@@ -317,6 +323,7 @@ const YourParties = () => {
                     partyName={task.partyName}
                     points={task.xp}
                     isCompleted={task.isCompleted}
+                    error={errors[task._id]}
                     onComplete={() => handleCompleteTask(task._id)}
                   />
                 ))
