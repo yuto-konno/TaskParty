@@ -1,0 +1,114 @@
+### DONT COMMIT any lines above #### TEST AREA after changed, change it on your local environment
+
+@baseUrl           = http://localhost:5000
+@authToken         = {{tokenLeader.response.body.$.token}}
+@authTokenMember   = {{tokenMember.response.body.$.token}}
+@authTokenStranger = {{tokenMemberNoPt.response.body.$.token}}
+@partyId           = 6abe0db2329e03dd2f11b777
+### Example: @partyId         = 6abde7c853c01cb3d37af9a1
+@party2Id           = <party2 _id>
+### Example: @party2Id         = 6abde7c853c01cb3d37af9a2
+@partyArchivedId           = 6abe0db2329e03dd2f11b787
+### Example: @partyArchivedId         = 6abde7c853c01cb3d37af9aa
+@partyIdErr           = 6abde7c853c01cb3d37af123
+### Example: @partyIdErr         = 6abde7c853c01cb3d37af123
+@taskId            = 6abe0db2329e03dd2f11b77a
+### Example: @taskId         = 6abde7c853c01cb3d37af99c
+@inviteCode        = 123456788
+@inviteCodePt2        = 123456789
+@inviteCodePtArchived        = 123456780
+
+#### TEST AREA
+
+### [API1001] get token demo - party1 leader
+# @name tokenLeader
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "pass1password1" }
+
+### [API1001] get token demo - party1 member
+# @name tokenMember
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "thach@test.com", "password": "pass2password2" }
+
+### [API1001] get token demo - party2 member
+# @name tokenMemberPt2
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "yuto@test.com", "password": "pass4password4" }
+
+### [API1001] get token demo - no party member
+# @name tokenMemberNoPt
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "quan@test.com", "password": "pass5password5" }
+
+### [API6001] Get Members (members[0] = leader Tai, [1] = Thach, [2] = Malcolm)
+# @name members
+GET {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6002] Remove Member -- leader removes Malcolm (run [API6001] first)
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[2]._id}}"] }
+
+###
+
+### [API6002] Remove Member -- leader removes self -> 400
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[0]._id}}"] }
+
+###
+
+### [API6002] Remove Member -- removeIds not an array -> 400
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "removeIds": "{{members.response.body.$.member[2]._id}}" }
+
+###
+
+### [API6002] Remove Member -- non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "removeIds": ["{{members.response.body.$.member[2]._id}}"] }
+
+###
+
+### [API6004] Leave Party -- leader with other members -> 400
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/leaveParty
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API6004] Leave Party -- regular member (Thach leaves; reseed to undo)
+POST {{baseUrl}}/api/party/detail/{{partyId}}/member/leaveParty
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6005] Archive Party -- non-leader -> 403
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member/archive
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API6005] Archive Party -- leader
+PUT {{baseUrl}}/api/party/detail/{{partyId}}/member/archive
+Authorization: Bearer {{authToken}}

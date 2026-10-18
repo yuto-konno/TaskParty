@@ -3,15 +3,13 @@ import { useNavigate } from "react-router-dom";
 
 import { Header, Heading, Link, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
-import { getLevelInfo } from "./detail/constants";
 
 import "./styles.css";
 import PartyCard from "./_components/PartyCard/PartyCard";
 import DueTaskCard from "./_components/DueTaskCard/DueTaskCard";
 import PartyActionCard from "./_components/PartyActionCard/PartyActionCard";
 import JoinPartyModal from "./_components/JoinPartyModal/JoinPartyModal";
-
-const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+import { API_BASE_URL } from "../../utils/constants";
 
 const getAuthToken = () => {
   const token = localStorage.getItem("token");
@@ -35,7 +33,7 @@ const fetchParties = async () => {
     });
   }
 
-  return response.json();
+  return await response.json();
 };
 
 // GET /api/party/tasks
@@ -50,7 +48,7 @@ const fetchDueTasks = async () => {
     });
   }
 
-  return response.json();
+  return await response.json();
 };
 
 // PUT /api/party/tasks
@@ -65,7 +63,8 @@ const completeTask = async (taskId, isCompleted) => {
   });
 
   if (!response.ok) {
-    throw Object.assign(new Error("Unable to update task"), {
+    const data = await response.json().catch(() => ({}));
+    throw Object.assign(new Error(data.error || "Unable to update task"), {
       status: response.status,
     });
   }
@@ -77,6 +76,13 @@ const sessionErrorMessage =
   "Your session is missing or has expired. Please sign in again.";
 
 const YourParties = () => {
+  const navItems = [
+    { label: "Party", to: "/party", end: true },
+    { label: "Archive", to: "/archive" },
+    { label: "Manual", to: "/manual" },
+    { label: "Accessibility", to: "/accessibility" },
+  ];
+
   usePageTitle("Your parties");
 
   const navigate = useNavigate();
@@ -87,6 +93,7 @@ const YourParties = () => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [errors, setErrors] = useState({});
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
 
   useEffect(() => {
@@ -107,12 +114,12 @@ const YourParties = () => {
         setDueTodayTasks(taskData.data?.tasksDueToday ?? []);
       } catch (requestError) {
         if (!isActive) return;
-
-        setError(
-          requestError.status === 401
-            ? sessionErrorMessage
-            : "Unable to load your parties. Please try again.",
-        );
+        if (requestError.status == 401) {
+          localStorage.removeItem("token");
+          navigate("/");
+        } else {
+          setError("Unable to load your parties. Please try again.");
+        }
       } finally {
         if (isActive) setLoading(false);
       }
@@ -124,13 +131,6 @@ const YourParties = () => {
       isActive = false;
     };
   }, []);
-
-  const navItems = [
-    { label: "Party", to: "/party", end: true },
-    { label: "Archive", to: "/archive" },
-    { label: "Manual", to: "/manual" },
-    { label: "Accessibility", to: "/accessibility" },
-  ];
 
   const playCue = (file) => {
     let sound = {};
@@ -159,6 +159,7 @@ const YourParties = () => {
     if (!task || task.isCompleted) return;
 
     setError("");
+    setErrors((prev) => ({ ...prev, [taskId]: undefined }));
     setDueTodayTasks((prev) =>
       prev.map((t) => (t._id === taskId ? { ...t, isCompleted: true } : t)),
     );
@@ -166,6 +167,7 @@ const YourParties = () => {
     try {
       await completeTask(taskId, true);
       playCue("quest-completed.wav");
+      setErrors((prev) => ({ ...prev, [taskId]: undefined }));
 
       try {
         const partyData = await fetchParties();
@@ -187,18 +189,20 @@ const YourParties = () => {
             : currentTask,
         ),
       );
-      setError(
-        requestError.status === 401
-          ? sessionErrorMessage
-          : "Unable to update the task. Please try again.",
-      );
+      setErrors((prev) => ({
+        ...prev,
+        [taskId]:
+          requestError.status === 401
+            ? sessionErrorMessage
+            : requestError.message,
+      }));
     }
   };
 
   if (loading) {
     return (
       <>
-        <Header logoHref="/" navItems={navItems} />
+        <Header navItems={navItems} />
         <main className="yp_page">
           <section className="yp_content" aria-labelledby="your-parties-title">
             <Heading as="h1" size="xl" id="your-parties-title">
@@ -215,7 +219,7 @@ const YourParties = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={navItems} userInitials={user?.initials} />
+      <Header navItems={navItems} userInitials={user?.initials} />
 
       <main className="yp_page">
         <section className="yp_content" aria-labelledby="your-parties-title">
@@ -246,21 +250,20 @@ const YourParties = () => {
           {/* Party cards — data from GET /api/party */}
           <div className="yp_party_grid">
             {parties.map((party) => {
-              const levelInfo = getLevelInfo(party.currentXp);
               return (
                 <PartyCard
                   key={party._id}
                   name={party.name}
                   currentLevel={party.level}
-                  xpTotal={levelInfo.currentXP}
+                  xpTotal={party.levelXp}
                   openQuestCount={party.quests.totalOpenQuest}
                   yourQuestCount={party.quests.totalMyQuest}
                   nextDueLabel={party.quests.nextDue}
                   nextLevel={
-                    party.reward && !levelInfo.isMaxLevel
+                    party.reward
                       ? {
                           level: party.reward.nextLevel,
-                          xpRequired: levelInfo.nextLevelXP,
+                          xpRequired: party.nextLevelXP,
                           reward: party.reward.description,
                         }
                       : null
@@ -293,6 +296,10 @@ const YourParties = () => {
           <JoinPartyModal
             isOpen={isJoinModalOpen}
             onClose={() => setIsJoinModalOpen(false)}
+            onJoined={(partyId) => {
+              setIsJoinModalOpen(false);
+              navigate(`/party/detail/${partyId}`);
+            }}
           />
 
           {/* Due today — data from GET /api/party/tasks */}
@@ -312,9 +319,11 @@ const YourParties = () => {
                   <DueTaskCard
                     key={task._id}
                     title={task.title}
+                    description={task.description}
                     partyName={task.partyName}
                     points={task.xp}
                     isCompleted={task.isCompleted}
+                    error={errors[task._id]}
                     onComplete={() => handleCompleteTask(task._id)}
                   />
                 ))

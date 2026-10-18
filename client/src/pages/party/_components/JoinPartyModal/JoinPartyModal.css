@@ -53,10 +53,11 @@
   text-align: center;
 }
 
-.jpm_not_found {
+.jpm_error {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
   padding: 8px 16px;
   border: 1px solid var(--color-error);
   border-radius: var(--radius-md);

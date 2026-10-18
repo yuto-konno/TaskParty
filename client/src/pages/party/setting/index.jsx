@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
 import {
   Button,
   Heading,
@@ -11,8 +11,9 @@ import {
 import { usePageTitle } from "../../../hooks/usePageTitle";
 import PartyPreview from "./_components/PartyPreview/PartyPreview";
 import RewardField from "./_components/RewardField/RewardField";
-import { PARTY_TYPE_OPTIONS } from "./constants";
+import { PARTY_TYPE_OPTIONS } from "../constants";
 import "./styles.css";
+import { API_BASE_URL } from "../../../utils/constants";
 
 const createInitialRewards = (party) =>
   (party?.levels ?? []).map(({ level, xpRequired, reward }) => ({
@@ -38,6 +39,7 @@ const calculateLevel = (xpTotal, rewards) => {
 
 const PartySetting = () => {
   const { partyId } = useParams();
+  const [, , reloadData] = useOutletContext();
   const navigate = useNavigate();
 
   const [savedParty, setSavedParty] = useState(null);
@@ -47,6 +49,7 @@ const PartySetting = () => {
   );
   const [rewards, setRewards] = useState([]);
   const [partyNameError, setPartyNameError] = useState("");
+  const [formError, setFormError] = useState("");
   const [showRewardHelp, setShowRewardHelp] = useState(false);
   const [showSavedConfirmation, setShowSavedConfirmation] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -68,7 +71,7 @@ const PartySetting = () => {
 
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}/setting`,
+          `${API_BASE_URL}/api/party/detail/${partyId}/setting`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -120,7 +123,7 @@ const PartySetting = () => {
     setPartyName(value);
     setShowSavedConfirmation(false);
 
-    if (partyNameError && value.trim()) {
+    if (partyNameError && value) {
       setPartyNameError("");
     }
   };
@@ -142,7 +145,7 @@ const PartySetting = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const trimmedPartyName = partyName.trim();
+    const trimmedPartyName = partyName;
 
     if (!trimmedPartyName) {
       setPartyNameError("Enter a name for your party.");
@@ -154,11 +157,12 @@ const PartySetting = () => {
 
     setSaving(true);
     setPartyNameError("");
+    setFormError("");
     setShowSavedConfirmation(false);
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/party/detail/${partyId}/setting`,
+        `${API_BASE_URL}/api/party/detail/${partyId}/setting`,
         {
           method: "PUT",
           headers: {
@@ -171,7 +175,7 @@ const PartySetting = () => {
             levels: rewards.map(({ level, xpRequired, reward }) => ({
               level,
               xpRequired,
-              reward: reward.trim(),
+              reward: reward,
             })),
             showContributionToEveryone:
               savedParty?.showContributionToEveryone ?? false,
@@ -182,7 +186,7 @@ const PartySetting = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        setPartyNameError(data.error || "Failed to save party settings.");
+        setFormError(data.error || "Failed to save party settings.");
         return;
       }
 
@@ -191,9 +195,10 @@ const PartySetting = () => {
       setPartyType(data.partyType);
       setRewards(createInitialRewards(data));
       setShowSavedConfirmation(true);
+      reloadData();
     } catch (error) {
       console.error(error);
-      setPartyNameError("Network error. Please try again.");
+      setFormError("Network error. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -401,7 +406,7 @@ const PartySetting = () => {
                   className="ps_actionButton"
                   disabled={saving || loading}
                 >
-                  {saving ? "Saving..." : "Save changes"}
+                  Save changes
                 </Button>
               </div>
 
@@ -414,6 +419,16 @@ const PartySetting = () => {
                   Changes to {savedParty?.name} saved.
                 </Text>
               )}
+
+              {formError && (
+                <Text
+                  role="alert"
+                  className="ps_fieldError"
+                >
+                  {formError}
+                </Text>
+              )}
+              
             </aside>
           </div>
         </form>

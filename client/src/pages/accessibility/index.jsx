@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Header, Heading, Text } from "../../components";
 import { useContrast } from "../../hooks/useContrast";
 import { usePageTitle } from "../../hooks/usePageTitle";
@@ -6,6 +6,8 @@ import "./styles.css";
 import ScreenReader from "./_components/ScreenReader/ScreenReader";
 import Display from "./_components/Display/Display";
 import Sound from "./_components/Sound/Sound";
+import { API_BASE_URL } from "../../utils/constants";
+import { useLargerText } from "../../hooks/useLargerText";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party", end: true },
@@ -14,11 +16,10 @@ const NAV_ITEMS = [
   { label: "Accessibility", to: "/accessibility" },
 ];
 
-// TODO: API
-// GET /api/settings
+// GET /api/accessibility
 const fetchPreferences = async () => {
   const token = localStorage.getItem("token");
-  const res = await fetch(import.meta.env.VITE_API_URL + "/api/settings", {
+  const res = await fetch(`${API_BASE_URL}/api/accessibility`, {
     headers: { Authorization: "Bearer " + token },
   });
   if (!res.ok) throw new Error("Failed to load preferences");
@@ -28,12 +29,13 @@ const fetchPreferences = async () => {
 const Accessibility = () => {
   usePageTitle("Accessibility");
 
-  const { isContrast, toggleContrast } = useContrast();
+  const { isContrast, applyContrast } = useContrast();
+  const { isLargerText, applyLargerText } = useLargerText();
 
   const [loaded, setLoaded] = useState(false);
   const [sound, setSound] = useState(null);
   const [contrast, setContrast] = useState(null);
-  const [largerText, setLargerText] = useState(null);
+  const [largerText, setLargerText] = useState(false);
   const [screenReader, setScreenReader] = useState(null);
   const [initials, setInitials] = useState("");
 
@@ -53,19 +55,12 @@ const Accessibility = () => {
 
   useEffect(() => {
     if (contrast === null) return;
-    const shouldBeContrast = contrast === "high";
-    if (shouldBeContrast !== isContrast) toggleContrast();
+    applyContrast(contrast === "high");
   }, [contrast]);
 
-  // TODO create hook for larger text later
   useEffect(() => {
     if (largerText === null) return;
-    const root = document.documentElement;
-    if (largerText) {
-      root.classList.add("larger-text");
-    } else {
-      root.classList.remove("larger-text");
-    }
+    applyLargerText(largerText === true);
   }, [largerText]);
 
   const playCue = (file) => {
@@ -74,12 +69,11 @@ const Accessibility = () => {
     audio.play();
   };
 
-  // PUT /api/settings — persist a change to the database.
-  // Also mirrors sound/reader prefs into localStorage so party-detail screen can read.
+  // PUT /api/accessibility — persist a change to the database.
   const savePreferences = async (partialUpdate) => {
     const token = localStorage.getItem("token");
     try {
-      await fetch(import.meta.env.VITE_API_URL + "/api/settings", {
+      await fetch(`${API_BASE_URL}/api/accessibility`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -88,7 +82,6 @@ const Accessibility = () => {
         body: JSON.stringify(partialUpdate),
       });
 
-      // Bridge: other screens read these from localStorage
       if (partialUpdate.sound) {
         localStorage.setItem("soundPrefs", JSON.stringify(partialUpdate.sound));
       }
@@ -127,11 +120,7 @@ const Accessibility = () => {
 
   return (
     <>
-      <Header
-        logoHref="/"
-        navItems={NAV_ITEMS}
-        userInitials={initials}
-      />
+      <Header navItems={NAV_ITEMS} userInitials={initials} />
 
       <main className="ac_container">
         <Heading as="h1" size="xl" className="ac_pageTitle">

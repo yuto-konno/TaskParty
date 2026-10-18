@@ -1,11 +1,14 @@
-import { forwardRef } from "react";
+﻿import { forwardRef } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import clsx from "clsx";
 import Logo from "../Logo/Logo";
 import Avatar from "../Avatar/Avatar";
 import Button from "../Button/Button";
+import { signOut } from "../../utils/auth";
 import "./Header.css";
 import PropTypes from "prop-types";
+import { useContrast } from "../../hooks/useContrast";
+import { useLargerText } from "../../hooks/useLargerText";
 
 /**
  * Header component — top navigation bar used across all screens.
@@ -21,7 +24,7 @@ const Header = forwardRef(function Header(
   {
     navItems = [],
     userInitials,
-    logoHref = "/",
+    logoHref = "/party",
     className,
     rightSlot,
     ...props
@@ -29,11 +32,19 @@ const Header = forwardRef(function Header(
   ref,
 ) {
   const navigate = useNavigate();
+  const { applyContrast } = useContrast();
+  const { applyLargerText } = useLargerText();
 
+  const handleSignOut = () => {
+    signOut({ applyContrast, applyLargerText });
+    navigate("/");
+  };
+
+  const logoUrl = logoHref ?? (userInitials ? "/party" : "/");
   return (
     <header ref={ref} className={clsx("header_root", className)} {...props}>
       <div className="header_inner">
-        <Logo href={logoHref} size="md" className="header_logo" />
+        <Logo href={logoUrl} size="md" className="header_logo" />
 
         {navItems.length > 0 && (
           <nav className="header_nav" aria-label="Main navigation">
@@ -68,7 +79,7 @@ const Header = forwardRef(function Header(
                     variant="secondary"
                     size="sm"
                     className="header_signout"
-                    onClick={() => navigate("/")}
+                    onClick={handleSignOut}
                   >
                     Sign out
                   </Button>

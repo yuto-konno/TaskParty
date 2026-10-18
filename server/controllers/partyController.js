@@ -4,6 +4,7 @@ import {
   isLeader,
   isMember,
   computeLevel,
+  getLevelProgress,
   timeAgo,
   generateInviteCode,
   formatDateLabel,
@@ -112,13 +113,13 @@ const createParty = async (req, res) => {
 };
 
 // GET /api/party [protect]
-export const getParties = async (req, res) => {
+const getParties = async (req, res) => {
   try {
+    await Party.archiveExpired();
     const parties = await Party.find({
       'members.userId': req.user._id,
       isArchived: false,
     }).populate('members.userId', 'displayName');
-
     const partyIds = parties.map((party) => party._id);
     const tasks = await Task.find({ partyId: { $in: partyIds } }).sort({
       dueDate: 1,
@@ -138,21 +139,23 @@ export const getParties = async (req, res) => {
         (task) => task.status !== 'completed'
       );
       const myTasks = partyTasks.filter(
-        (task) =>
-          task.status === 'in_progress' &&
-          task.claimedBy?.toString() === req.user._id.toString()
+        (task) => task.claimedBy?.toString() === req.user._id.toString()
       );
       const nextDueTask = activeTasks.find((task) => task.dueDate);
-      const level = computeLevel(party.xpTotal, party.levels);
-      const nextLevel = [...party.levels]
-        .sort((a, b) => a.level - b.level)
-        .find((entry) => entry.level > level);
+      const {
+        currentLevel: level,
+        currentXP: levelXp,
+        nextLevelXP,
+        nextLevelEntry: nextLevel,
+      } = getLevelProgress(party.xpTotal, party.levels);
 
       return {
         _id: party._id,
         name: party.name,
         level,
         currentXp: party.xpTotal,
+        levelXp,
+        nextLevelXP,
         quests: {
           totalOpenQuest: activeTasks.length,
           totalMyQuest: myTasks.length,
@@ -197,7 +200,7 @@ export const getParties = async (req, res) => {
 };
 
 // GET /api/party/tasks [protect]
-export const getDueTodayTasks = async (req, res) => {
+const getDueTodayTasks = async (req, res) => {
   try {
     const parties = await Party.find({
       'members.userId': req.user._id,
@@ -223,6 +226,7 @@ export const getDueTodayTasks = async (req, res) => {
           .map((task) => ({
             _id: task._id,
             title: task.title,
+            description: task.description,
             partyName: task.partyId.name,
             isAssigned: true,
             assignedTo: task.claimedBy,
@@ -239,25 +243,27 @@ export const getDueTodayTasks = async (req, res) => {
 
 // PUT /api/party/tasks [protect]
 // Body: { taskId, isCompleted }
-export const updateTaskComplete = async (req, res) => {
+const updateTaskComplete = async (req, res) => {
   try {
     const { taskId, isCompleted } = req.body;
 
     if (!taskId) return res.status(400).json({ error: 'taskId is required' });
-    if (typeof isCompleted !== 'boolean')
-      return res.status(400).json({ error: 'isCompleted must be a boolean' });
-    if (!mongoose.isValidObjectId(taskId))
-      return res.status(404).json({ error: 'Task not found' });
 
     const task = await Task.findById(taskId);
     if (!task) return res.status(404).json({ error: 'Task not found' });
 
     const party = await Party.findById(task.partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
+
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
+
     if (!isMember(party, req.user._id))
       return res.status(403).json({ error: 'Access denied: not a member' });
+
     if (!task.claimedBy)
       return res.status(400).json({ error: 'Task has not been claimed' });
+
     if (task.claimedBy.toString() !== req.user._id.toString())
       return res
         .status(403)
@@ -276,7 +282,7 @@ export const updateTaskComplete = async (req, res) => {
       await task.save();
       await party.save();
     } else if (!isCompleted && wasCompleted) {
-      task.status = 'in_progress';
+      task.status = 'open';
       task.completedAt = null;
       party.xpTotal = Math.max(0, party.xpTotal - task.points);
       member.xpContributed = Math.max(0, member.xpContributed - task.points);
@@ -291,7 +297,7 @@ export const updateTaskComplete = async (req, res) => {
     return res.status(500).json({ error: 'Server error' });
   }
 };
-// Backend calculates XP, level, contribution. Frontend only displays the result.
+
 const getPartyTasks = async (req, res) => {
   try {
     const { partyId } = req.params;
@@ -310,7 +316,7 @@ const getPartyTasks = async (req, res) => {
       .populate('createdBy', 'displayName')
       .sort({ dueDate: 1 });
 
-    // ── XP contribution (Backend calculates, Frontend only displays) ──────────
+    // XP contribution (Backend calculates, Frontend only displays)
     const currentMember = party.members.find(
       (m) => m.userId._id.toString() === req.user._id.toString()
     );
@@ -322,21 +328,15 @@ const getPartyTasks = async (req, res) => {
         ? Math.round(party.xpTotal / party.members.length)
         : 0;
 
-    // ── Level calculation ─────────────────────────────────────────────────────
-    const currentLevel = computeLevel(party.xpTotal, party.levels);
-    const nextLevelEntry = party.levels.find((l) => l.level > currentLevel);
-    const cumulativeXpForCurrentLevel = party.levels
-      .filter((l) => l.level <= currentLevel)
-      .reduce((sum, l) => sum + l.xpRequired, 0);
-    const currentXP =
-      party.xpTotal -
-      (cumulativeXpForCurrentLevel -
-        (party.levels.find((l) => l.level === currentLevel)?.xpRequired || 0));
+    //  Level calculation
+    const { currentLevel, currentXP, nextLevelXP, nextLevelEntry, isMaxLevel } =
+      getLevelProgress(party.xpTotal, party.levels);
 
-    // ── Format quests ─────────────────────────────────────────────────────────
+    // Format quests
     const quests = tasks.map((t) => ({
       _id: t._id,
       title: t.title,
+      description: t.description,
       status: t.status === 'completed' ? 'completed' : 'uncompleted',
       assignedTo: t.claimedBy ? t.claimedBy._id : null,
       assignedToName: t.claimedBy
@@ -348,7 +348,7 @@ const getPartyTasks = async (req, res) => {
       xp: t.points,
     }));
 
-    // ── Recent activity (top 10, sorted by updatedAt DESC) ───────────────────
+    // Recent activity (top 10, sorted by updatedAt DESC)
     const recentTasks = await Task.find({ partyId })
       .populate('claimedBy', 'displayName')
       .populate('createdBy', 'displayName')
@@ -361,9 +361,10 @@ const getPartyTasks = async (req, res) => {
       if (t.status === 'completed' && t.claimedBy) {
         action = 'completed';
         actor = t.claimedBy;
-      } else if (t.status === 'in_progress' && t.claimedBy) {
-        action = 'claimed';
-        actor = t.claimedBy;
+      } else if (t.updatedAt - t.createdAt > 1000) {
+        // Modified after creation (e.g. unticked/reopened) — not a fresh create.
+        action = 'reopened';
+        actor = t.claimedBy || t.createdBy;
       } else {
         action = 'created';
         actor = t.createdBy;
@@ -387,15 +388,18 @@ const getPartyTasks = async (req, res) => {
       party: {
         _id: party._id,
         name: party.name,
+        isArchived: party.isArchived,
+        isLeader: isLeader(party, req.user._id),
+        partyType: party.partyType,
         memberCount: party.members.length,
         totalXP: party.xpTotal,
         createdAt: party.createdAt,
         levelInfo: {
           currentLevel,
-          currentXP: Math.max(0, currentXP),
-          nextLevelXP: nextLevelEntry ? nextLevelEntry.xpRequired : 0,
+          currentXP,
+          nextLevelXP,
           rewardAtNextLevel: nextLevelEntry ? nextLevelEntry.reward : '',
-          isMaxLevel: currentLevel >= 10,
+          isMaxLevel,
         },
       },
       quests,
@@ -407,29 +411,29 @@ const getPartyTasks = async (req, res) => {
   }
 };
 
-// Body: { taskId, status: 'open' | 'in_progress' | 'completed' }
+// Body: { taskId, status: 'open' |  'completed' }
 const updatePartyTask = async (req, res) => {
   try {
     const { partyId } = req.params;
     const { taskId, status } = req.body;
 
     if (!taskId) return res.status(400).json({ error: 'taskId required' });
-    if (!['open', 'in_progress', 'completed'].includes(status))
+    if (!['open', 'completed'].includes(status))
       return res
         .status(400)
-        .json({ error: 'status must be open, in_progress, or completed' });
+        .json({ error: 'status must be open or completed' });
 
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
 
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
+
     if (!isMember(party, req.user._id))
       return res.status(403).json({ error: 'Access denied: not a member' });
 
-    // Only leader can uncheck (set back to open or in_progress)
-    if (
-      (status === 'open' || status === 'in_progress') &&
-      !isLeader(party, req.user._id)
-    )
+    // Only leader can uncheck (set back to open)
+    if (status === 'open' && !isLeader(party, req.user._id))
       return res
         .status(403)
         .json({ error: 'Only the party leader can uncheck tasks' });
@@ -441,8 +445,20 @@ const updatePartyTask = async (req, res) => {
         .status(400)
         .json({ error: 'Task does not belong to this party' });
 
-    const wasCompleted = task.status === 'completed';
+    // If completing an already-assigned quest, only the assignee can tick it (or leader can do on behalf)
     const willComplete = status === 'completed';
+    if (
+      willComplete &&
+      task.claimedBy &&
+      task.claimedBy.toString() !== req.user._id.toString() &&
+      !isLeader(party, req.user._id)
+    ) {
+      return res.status(403).json({
+        error: 'Only the assigned member can complete this quest.',
+      });
+    }
+
+    const wasCompleted = task.status === 'completed';
 
     task.status = status;
 
@@ -463,10 +479,6 @@ const updatePartyTask = async (req, res) => {
       // Capture the claimant before clearing it so XP is deducted from the right member
       const memberId = task.claimedBy?.toString() || req.user._id.toString();
       task.completedAt = null;
-      if (status === 'open') {
-        task.claimedBy = null;
-        task.claimedAt = null;
-      }
       party.xpTotal = Math.max(0, party.xpTotal - task.points);
       const memberEntry = party.members.find(
         (m) => m.userId.toString() === memberId
@@ -476,12 +488,6 @@ const updatePartyTask = async (req, res) => {
           0,
           memberEntry.xpContributed - task.points
         );
-    } else if (status === 'open') {
-      task.claimedBy = null;
-      task.claimedAt = null;
-    } else if (status === 'in_progress' && !task.claimedBy) {
-      task.claimedBy = req.user._id;
-      task.claimedAt = new Date();
     }
 
     await task.save();
@@ -503,6 +509,9 @@ const deletePartyTask = async (req, res) => {
 
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
+
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
 
     if (!isLeader(party, req.user._id))
       return res
@@ -541,11 +550,10 @@ const deletePartyTask = async (req, res) => {
   }
 };
 
-// Body: { title, description?, points, dueDate?, assignTo? }
 const createPartyTask = async (req, res) => {
   try {
     const { partyId } = req.params;
-    const { title, description, points, dueDate, assignTo } = req.body;
+    const { title, description, points, dueDate, claimedBy } = req.body;
 
     if (!title) return res.status(400).json({ error: 'title is required' });
     if (![10, 25, 50, 100].includes(Number(points)))
@@ -556,14 +564,31 @@ const createPartyTask = async (req, res) => {
     const party = await Party.findById(partyId);
     if (!party) return res.status(404).json({ error: 'Party not found' });
 
+    if (party.isArchived)
+      return res.status(410).json({ error: 'Party is archived' });
+
     if (!isLeader(party, req.user._id))
       return res
         .status(403)
         .json({ error: 'Only the party leader can create tasks' });
 
+    // Reject if a quest with the same name already exists in this party (case-insensitive).
+    const trimmedTitle = title.trim();
+    const duplicate = await Task.findOne({
+      partyId,
+      title: {
+        $regex: `^${trimmedTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`,
+        $options: 'i',
+      },
+    });
+    if (duplicate)
+      return res.status(409).json({
+        error: 'A quest with this name already exists in this party.',
+      });
+
     const taskData = {
       partyId,
-      title,
+      title: trimmedTitle,
       description: description || '',
       points: Number(points),
       createdBy: req.user._id,
@@ -571,23 +596,21 @@ const createPartyTask = async (req, res) => {
       dueDate: dueDate ? new Date(dueDate) : null,
     };
 
-    if (assignTo) {
+    if (claimedBy) {
       const assignedMember = party.members.find(
-        (m) => m.userId.toString() === assignTo.toString()
+        (m) => m.userId.toString() === claimedBy.toString()
       );
       if (!assignedMember)
         return res
           .status(400)
-          .json({ error: 'assignTo user is not a member of this party' });
-      taskData.status = 'in_progress';
-      taskData.claimedBy = assignTo;
+          .json({ error: 'claimedBy user is not a member of this party' });
+      taskData.claimedBy = claimedBy;
       taskData.claimedAt = new Date();
     }
 
     const task = await Task.create(taskData);
     await task.populate('claimedBy', 'displayName');
     await task.populate('createdBy', 'displayName');
-
     return res.status(201).json(task);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -624,78 +647,8 @@ const getTaskMembers = async (req, res) => {
   }
 };
 
-// POST /api/party/create
-export const createParty = async (req, res) => {
-  try {
-    const { name, partyType, levels } = req.body;
-
-    const trimmedName = typeof name === 'string' ? name.trim() : '';
-    const trimmedPartyType =
-      typeof partyType === 'string' ? partyType.trim() : '';
-
-    if (!trimmedName) {
-      return res.status(400).json({ error: 'Party name is required' });
-    }
-
-    if (!trimmedPartyType) {
-      return res.status(400).json({ error: 'Party type is required' });
-    }
-
-    if (!Array.isArray(levels) || levels.length !== 9) {
-      return res.status(400).json({
-        error: 'levels must contain exactly 9 entries (level 2-10)',
-      });
-    }
-
-    for (let i = 0; i < levels.length; i++) {
-      const expectedLevel = i + 2;
-      const xpRequired = Number(levels[i].xpRequired);
-
-      if (levels[i].level !== expectedLevel) {
-        return res.status(400).json({
-          error: `levels[${i}].level must be ${expectedLevel}`,
-        });
-      }
-
-      if (!Number.isFinite(xpRequired) || xpRequired < 1) {
-        return res.status(400).json({
-          error: `levels[${i}].xpRequired must be a positive number`,
-        });
-      }
-
-      if (i > 0 && xpRequired <= Number(levels[i - 1].xpRequired)) {
-        return res.status(400).json({
-          error: 'xpRequired must be strictly increasing',
-        });
-      }
-    }
-
-    const party = await Party.create({
-      name: trimmedName,
-      partyType: trimmedPartyType,
-      levels,
-      inviteCode: generateInviteCode(),
-      members: [
-        {
-          userId: req.user._id,
-          role: 'leader',
-          xpContributed: 0,
-        },
-      ],
-    });
-
-    return res.status(201).json(party);
-  } catch (error) {
-    if (error?.name === 'ValidationError') {
-      return res.status(400).json({ error: error.message });
-    }
-
-    return res.status(500).json({ error: error.message });
-  }
-};
-
 // GET /api/party/archive
-export const getArchivedParties = async (req, res) => {
+const getArchivedParties = async (req, res) => {
   try {
     const parties = await Party.find({
       'members.userId': req.user._id,
@@ -703,7 +656,6 @@ export const getArchivedParties = async (req, res) => {
     })
       .populate('members.userId', 'displayName')
       .sort({ archivedAt: -1 });
-
     const partiesData = await Promise.all(
       parties.map(async (party) => {
         const totalQuest = await Task.countDocuments({
@@ -748,4 +700,8 @@ export {
   deletePartyTask,
   createPartyTask,
   getTaskMembers,
+  getArchivedParties,
+  getParties,
+  updateTaskComplete,
+  getDueTodayTasks,
 };

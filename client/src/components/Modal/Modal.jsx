@@ -62,37 +62,37 @@ const Modal = ({
   return (
     isOpen && (
       <div
-        className='modal_backdrop'
-        role='presentation'
-        aria-hidden='false'
+        className="modal_backdrop"
+        role="presentation"
+        aria-hidden="false"
         onClick={handleBackdropClick}
       >
         <div
-          role='dialog'
-          aria-modal='true'
-          aria-labelledby='modal_title_id'
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal_title_id"
           className={clsx("modal_panel", `modal_${size}`, className)}
         >
-          {/* ── Header ── */}
-          <div className='modal_header'>
-            <Heading as='h2' id='modal_title_id' className='modal_title'>
+          {/*  Header  */}
+          <div className="modal_header">
+            <Heading as="h2" id="modal_title_id" className="modal_title">
               {title}
             </Heading>
             <IconButton
-              variant='ghost'
-              size='sm'
-              shape='square'
-              aria-label='Close modal'
+              variant="ghost"
+              size="sm"
+              shape="square"
+              aria-label="Close modal"
               onClick={onClose}
-              type='button'
-              className='modal_close_btn'
+              type="button"
+              className="modal_close_btn"
             >
-              <Icon name='close' size='sm' />
+              <Icon name="close" size="sm" />
             </IconButton>
           </div>
 
-          {/* ── Body ── */}
-          <div className='modal_body'>{children}</div>
+          {/*  Body  */}
+          <div className="modal_body">{children}</div>
         </div>
       </div>
     )

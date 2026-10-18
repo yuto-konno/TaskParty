@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import AuthSection from "./_components/AuthSection/AuthSection";
@@ -9,10 +9,12 @@ import "./styles.css";
 
 const Home = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const redirectMessage = location.state?.message;
 
   const [activeSection, setActiveSection] = useState("signin");
 
-  usePageTitle(activeSection === "signin" ? "Sign in" : "Sign up");
+  usePageTitle(activeSection === "signup" ? "Sign up" : "Sign in");
 
   const handleSignInSuccess = () => {
     navigate("/party");
@@ -35,14 +37,19 @@ const Home = () => {
               id="auth-main-title"
               className="auth_title"
             >
-              Everything is better with a
-              <span className="auth_title_accent">party</span>.
+              Everything is better with a{" "}
+              <span className="auth_title_accent"> party</span>
             </Heading>
 
             <Text size="lg" variant="muted" className="auth_subtitle">
               Share a task list with your peers to earn XP to level up and get
               the rewards together.
             </Text>
+            {redirectMessage && (
+              <Text variant="error" className="auth_redirect_notice">
+                {redirectMessage}
+              </Text>
+            )}
           </section>
 
           <div className="auth_sections">
@@ -51,7 +58,9 @@ const Home = () => {
               title="Sign in"
               description="Come back to your parties!"
               isOpen={activeSection === "signin"}
-              onToggle={() => setActiveSection("signin")}
+              onToggle={() =>
+                setActiveSection((prev) => (prev === "signin" ? null : "signin"))
+              }
             >
               <SignIn onSuccess={handleSignInSuccess} />
             </AuthSection>
@@ -63,7 +72,9 @@ const Home = () => {
               }
               description="Get your name on the list and start a party yourself."
               isOpen={activeSection === "signup"}
-              onToggle={() => setActiveSection("signup")}
+              onToggle={() =>
+                setActiveSection((prev) => (prev === "signup" ? null : "signup"))
+              }
             >
               <CreateAccount onSuccess={handleCreateAccountSuccess} />
             </AuthSection>

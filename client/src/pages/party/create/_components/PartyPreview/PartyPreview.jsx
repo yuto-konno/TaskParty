@@ -3,9 +3,9 @@ import { Badge, Heading, Text } from "../../../../../components";
 import "./styles.css";
 
 const PartyPreview = ({ partyName, nextReward }) => {
-  const trimmedPartyName = partyName.trim();
+  const trimmedPartyName = partyName;
   const hasPartyName = trimmedPartyName.length > 0;
-  const hasNextReward = Boolean(nextReward?.reward?.trim());
+  const hasNextReward = Boolean(nextReward?.reward);
 
   const displayName = hasPartyName ? trimmedPartyName : "Party Name";
   const nextRewardLevel = nextReward?.level ?? 2;

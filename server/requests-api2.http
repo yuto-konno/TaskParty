@@ -1,0 +1,176 @@
+### DONT COMMIT any lines above #### TEST AREA after changed, change it on your local environment
+
+@baseUrl           = http://localhost:5000
+@authToken         = {{tokenLeader.response.body.$.token}}
+@authTokenMember   = {{tokenMember.response.body.$.token}}
+@authTokenStranger = {{tokenMemberNoPt.response.body.$.token}}
+@partyId           = 6abe0db2329e03dd2f11b777
+### Example: @partyId         = 6abde7c853c01cb3d37af9a1
+@party2Id           = <party2 _id>
+### Example: @party2Id         = 6abde7c853c01cb3d37af9a2
+@partyArchivedId           = 6abe0db2329e03dd2f11b787
+### Example: @partyArchivedId         = 6abde7c853c01cb3d37af9aa
+@partyIdErr           = 6abde7c853c01cb3d37af123
+### Example: @partyIdErr         = 6abde7c853c01cb3d37af123
+@taskId            = 6abe0db2329e03dd2f11b77a
+### Example: @taskId         = 6abde7c853c01cb3d37af99c
+@inviteCode        = 123456788
+@inviteCodePt2        = 123456789
+@inviteCodePtArchived        = 123456780
+
+#### TEST AREA
+
+### [API1001] get token demo - party1 leader
+# @name tokenLeader
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "tai@test.com", "password": "pass1password1" }
+
+### [API1001] get token demo - party1 member
+# @name tokenMember
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "thach@test.com", "password": "pass2password2" }
+
+### [API1001] get token demo - party2 member
+# @name tokenMemberPt2
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "yuto@test.com", "password": "pass4password4" }
+
+### [API1001] get token demo - no party member
+# @name tokenMemberNoPt
+POST {{baseUrl}}/api/auth/signIn
+Content-Type: application/json
+
+{ "email": "quan@test.com", "password": "pass5password5" }
+
+
+### [API2001-1] No token -> 401
+GET {{baseUrl}}/api/party
+Accept: application/json
+
+
+### [API2001-2] Bad token -> 401
+GET {{baseUrl}}/api/party
+Authorization: Bearer invalidtoken123
+
+
+### [API2001] Get Parties
+GET {{baseUrl}}/api/party
+Authorization: Bearer {{authToken}}
+
+###
+
+### [API2004] Get Tasks Due Today
+GET {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+
+###
+
+### [API2005] Complete Task
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
+
+###
+
+### [API2005] Uncomplete Task
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": false }
+
+###
+
+### [API2005] No token -> 401
+PUT {{baseUrl}}/api/party/tasks
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
+
+###
+
+### [API2005] Nonexistent task -> 404
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "taskId": "000000000000000000000000", "isCompleted": true }
+
+###
+
+### [API2005] User is not claimant -> 403
+PUT {{baseUrl}}/api/party/tasks
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{ "taskId": "{{taskId}}", "isCompleted": true }
+
+
+### [API2002] Check Join Code - 400 no code
+POST {{baseUrl}}/api/party/join/checkCode
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+
+### [API2002] Check Join Code - 404 wrong code
+POST {{baseUrl}}/api/party/join/checkCode
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "code": "11223344" }
+
+### [API2002] Check Join Code - 409 already member
+POST {{baseUrl}}/api/party/join/checkCode
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "code": "{{inviteCode}}" }
+
+### [API2002] Check Join Code - 200 valid code
+POST {{baseUrl}}/api/party/join/checkCode
+Authorization: Bearer {{authTokenStranger}}
+Content-Type: application/json
+
+{ "code": "{{inviteCode}}" }
+
+### [API2003] Join Party - 400 no partyid
+POST {{baseUrl}}/api/party/join
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+
+### [API2003] Join Party - 404 party notfound
+POST {{baseUrl}}/api/party/join
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "partyId": "{{partyIdErr}}" }
+
+### [API2003] Join Party - 410 archived
+POST {{baseUrl}}/api/party/join
+Authorization: Bearer {{authTokenStranger}}
+Content-Type: application/json
+
+{ "partyId": "{{partyArchivedId}}" }
+
+### [API2003] Join Party - 409 already member
+POST {{baseUrl}}/api/party/join
+Authorization: Bearer {{authTokenMember}}
+Content-Type: application/json
+
+{ "partyId": "{{partyId}}" }
+
+### [API2003] Join Party - 200 joined
+POST {{baseUrl}}/api/party/join
+Authorization: Bearer {{authTokenStranger}}
+Content-Type: application/json
+
+{ "partyId": "{{partyId}}" }

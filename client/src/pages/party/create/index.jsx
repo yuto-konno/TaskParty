@@ -17,19 +17,20 @@ import {
   DEFAULT_PARTY_TYPE,
   PARTY_TYPE_OPTIONS,
   TOTAL_REWARD_XP,
-} from "./constants";
+} from "../constants";
 import "./styles.css";
+import { API_BASE_URL } from "../../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },
-  { label: "Activity", to: "/" },
+  { label: "Archive", to: "/archive" },
   { label: "Manual", to: "/manual" },
   { label: "Accessibility", to: "/accessibility" },
 ];
 
 const CreateParty = () => {
   usePageTitle("Create a party");
-
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
   const navigate = useNavigate();
 
   const [partyName, setPartyName] = useState("");
@@ -40,8 +41,7 @@ const CreateParty = () => {
   const [showRewardHelp, setShowRewardHelp] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const firstReward =
-    rewards.find(({ reward }) => reward.trim().length > 0) ?? null;
+  const firstReward = rewards.find(({ reward }) => reward.length > 0) ?? null;
 
   const leftRewards = rewards.slice(0, 5);
   const rightRewards = rewards.slice(5);
@@ -49,7 +49,7 @@ const CreateParty = () => {
   const handlePartyNameChange = (event) => {
     setPartyName(event.target.value);
 
-    if (partyNameError && event.target.value.trim()) {
+    if (partyNameError && event.target.value) {
       setPartyNameError("");
     }
   };
@@ -69,7 +69,7 @@ const CreateParty = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const trimmedPartyName = partyName.trim();
+    const trimmedPartyName = partyName;
 
     if (!trimmedPartyName) {
       setPartyNameError("Enter a name for your party.");
@@ -83,25 +83,22 @@ const CreateParty = () => {
     setPartyNameError("");
 
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/party/create`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            name: trimmedPartyName,
-            partyType,
-            levels: rewards.map(({ level, xpRequired, reward }) => ({
-              level,
-              xpRequired,
-              reward: reward.trim(),
-            })),
-          }),
+      const response = await fetch(`${API_BASE_URL}/api/party/create`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
         },
-      );
+        body: JSON.stringify({
+          name: trimmedPartyName,
+          partyType,
+          levels: rewards.map(({ level, xpRequired, reward }) => ({
+            level,
+            xpRequired,
+            reward: reward,
+          })),
+        }),
+      });
 
       if (!response.ok) {
         const data = await response.json();
@@ -120,7 +117,7 @@ const CreateParty = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
+      <Header navItems={NAV_ITEMS} userInitials={user?.displayName} />
 
       <main className="cp_main" aria-labelledby="create-party-title">
         <header className="cp_pageIntro">

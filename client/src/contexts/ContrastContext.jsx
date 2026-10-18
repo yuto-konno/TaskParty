@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect } from "react";
+﻿import { createContext, useState, useEffect } from "react";
 
 export const ContrastContext = createContext(null);
 
@@ -19,20 +19,17 @@ export function ContrastProvider({ children }) {
     const root = document.documentElement;
     if (isContrast) {
       root.classList.add("contrast");
+      localStorage.setItem("tp-contrast", "true");
     } else {
       root.classList.remove("contrast");
-    }
-    try {
-      localStorage.setItem("tp-contrast", String(isContrast));
-    } catch {
-      // ignore
+      localStorage.removeItem("tp-contrast");
     }
   }, [isContrast]);
 
-  const toggleContrast = () => setIsContrast((prev) => !prev);
+  const applyContrast = (value) => setIsContrast(Boolean(value));
 
   return (
-    <ContrastContext.Provider value={{ isContrast, toggleContrast }}>
+    <ContrastContext.Provider value={{ isContrast, applyContrast }}>
       {children}
     </ContrastContext.Provider>
   );

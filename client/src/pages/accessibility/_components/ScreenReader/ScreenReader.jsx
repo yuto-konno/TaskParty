@@ -20,19 +20,6 @@ const ScreenReaderPanel = ({ screenReader, setScreenReader }) => {
         />
       </div>
 
-      <div className="ac_row">
-        <div className="ac_rowText">
-          <Text bold className="ac_rowLabel">Announce other members&apos; activity</Text>
-          <Text variant="muted" size="sm" className="ac_rowDesc">
-            Tells you when someone else completes a quest while you&apos;re on the board.
-          </Text>
-        </div>
-        <Toggle
-          label="Announce other members' activity"
-          checked={screenReader.announceOtherMembersActivity}
-          onChange={(e) => setScreenReader({ ...screenReader, announceOtherMembersActivity: e.target.checked })}
-        />
-      </div>
     </section>
   );
 };

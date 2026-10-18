@@ -15,9 +15,18 @@ import settingRoutes from './routes/api/settingRoutes.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load defaults, then allow the local .env to override them.
-dotenv.config({ path: path.resolve(__dirname, 'config.env') });
-dotenv.config({ path: path.resolve(__dirname, '.env'), override: true });
+// Load environment variables
+
+// Load default configurations from config.env first
+// These variables will be set in process.env
+dotenv.config({ path: './config.env' });
+
+// Load variables from .env if it exists.
+// By default (without 'override: true'), dotenv will NOT overwrite any environment variables
+// that are already set. So, if a variable is in both config.env and .env,
+// the value from config.env will be used.
+// .env is primarily for adding variables not present in config.env (e.g., secrets).
+dotenv.config({ path: './.env', override: true }); // Loads from default '.env' path
 
 // MongoDB Connection
 connectDB();
@@ -38,7 +47,6 @@ app.get('/api/status', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/party', partyRoutes);
-app.use('/api/settings', settingRoutes);
 app.use('/api/accessibility', settingRoutes);
 
 app.use('/api', (req, res) => {

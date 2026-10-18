@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Button, Header, Heading, Text } from "../../components";
 import { usePageTitle } from "../../hooks/usePageTitle";
 import ArchivedPartyCard from "./_components/ArchivedPartyCard/ArchivedPartyCard";
 import "./styles.css";
+import { API_BASE_URL } from "../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party", end: true },
@@ -22,33 +23,30 @@ const formatArchivedDate = (value) => {
   }).format(date);
 };
 
-// TODO: API
 // GET /api/party/archive
 const fetchArchivedParties = async () => {
   const token = localStorage.getItem("token");
 
-  const response = await fetch(
-    `${import.meta.env.VITE_API_URL}/api/party/archive`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+  const response = await fetch(`${API_BASE_URL}/api/party/archive`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
     },
-  );
-
-  const data = await response.json();
+  });
 
   if (!response.ok) {
     throw new Error(data.error || "Failed to load archived parties.");
   }
 
-  return data;
+  return await response.json();
 };
 
 const Archive = () => {
   usePageTitle("Archive");
+  const user = JSON.parse(localStorage.getItem("user") || "{}");
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const archivedName = location.state?.archivedName;
   const [parties, setParties] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -101,11 +99,11 @@ const Archive = () => {
 
   return (
     <>
-      <Header logoHref="/" navItems={NAV_ITEMS} userInitials="LT" />
+      <Header navItems={NAV_ITEMS} userInitials={user?.displayName} />
 
       <main className="ar_main" aria-labelledby="archive-title">
         <Heading as="h1" size="xl" id="archive-title">
-          Archive
+          Archive (Can't be undone)
         </Heading>
 
         <Button
@@ -113,10 +111,16 @@ const Archive = () => {
           variant="secondary"
           size="lg"
           className="ar_backButton"
-          onClick={() => navigate("/party")}
+          onClick={() => navigate(-1)}
         >
           Back
         </Button>
+
+        {archivedName && (
+          <Text role="status" aria-live="polite" className="ar_confirmBanner">
+            &ldquo;{archivedName}&rdquo; has been archived.
+          </Text>
+        )}
 
         {loading ? (
           <Text role="status" variant="muted" className="ar_emptyState">

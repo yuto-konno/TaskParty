@@ -2,7 +2,9 @@ import PropTypes from "prop-types";
 import { Avatar, Text, Badge, Button } from "../../../../../../components";
 import "./MemberList.css";
 
-const MemberList = ({ party, members, onRemove }) => {
+const MemberList = ({ isLeader, party, members, onRemove, errors }) => {
+  const currentUser = members.find((e) => e.isCurrentUser);
+  const isCurrentUserLeader = currentUser.role == "leader";
   return (
     <>
       <div className="mbr_header">
@@ -13,6 +15,11 @@ const MemberList = ({ party, members, onRemove }) => {
           {party.name} • {party.memberCount} members
         </Text>
       </div>
+      {errors?.removeMember && (
+        <Text as="div" variant="error" bold>
+          {errors.removeMember}
+        </Text>
+      )}
       <ul className="mbr_ul">
         {members.map((person) => (
           <div className="mbr_card" key={person._id}>
@@ -33,7 +40,7 @@ const MemberList = ({ party, members, onRemove }) => {
               ) : (
                 <Badge variant="member">Member</Badge>
               )}
-              {!person.isCurrentUser && (
+              {isCurrentUserLeader && !person.isCurrentUser && (
                 <Button
                   onClick={() => onRemove(person._id)}
                   variant="secondary"
@@ -51,12 +58,14 @@ const MemberList = ({ party, members, onRemove }) => {
 };
 
 MemberList.propTypes = {
+  isLeader: PropTypes.bool,
   party: PropTypes.shape({
     name: PropTypes.string.isRequired,
     memberCount: PropTypes.number.isRequired,
   }).isRequired,
   members: PropTypes.array.isRequired,
   onRemove: PropTypes.func.isRequired,
+  errors: PropTypes.object,
 };
 
 export default MemberList;

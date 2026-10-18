@@ -1,8 +1,8 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { Outlet, useParams } from "react-router-dom";
+import { Navigate, Outlet, useParams } from "react-router-dom";
 import { Header } from "../../../components";
-import { getLevelInfo } from "./constants";
 import "./styles.css";
+import { API_BASE_URL } from "../../../utils/constants";
 
 const NAV_ITEMS = [
   { label: "Party", to: "/party" },
@@ -14,10 +14,9 @@ const NAV_ITEMS = [
 // GET /api/party/detail/:partyId
 const fetchActivityData = async (partyId) => {
   const token = localStorage.getItem("token");
-  const res = await fetch(
-    import.meta.env.VITE_API_URL + "/api/party/detail/" + partyId,
-    { headers: { Authorization: "Bearer " + token } },
-  );
+  const res = await fetch(`${API_BASE_URL}/api/party/detail/${partyId}`, {
+    headers: { Authorization: "Bearer " + token },
+  });
   if (!res.ok) throw new Error("Failed to load party data");
   const data = await res.json();
   return {
@@ -134,13 +133,13 @@ const ActivityLayout = () => {
     return () => clearInterval(intervalId);
   }, [partyId, checkAndAnnounceActivity]);
 
+  if (!loading && !error && data?.party?.isArchived) {
+    return <Navigate to="/archive" replace />;
+  }
+  
   return (
     <>
-      <Header
-        logoHref="/"
-        navItems={NAV_ITEMS}
-        userInitials={user.displayName}
-      />
+      <Header navItems={NAV_ITEMS} userInitials={user.displayName} />
       {loading && <p>Loading…</p>}
       {error && <p>Error: {error}</p>}
       {!loading && !error && data && (
